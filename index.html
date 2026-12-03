@@ -253,7 +253,7 @@ footer a{color:var(--sub)}
 <ul class="perks"><li>A full reading for each of the next 7 days</li><li>Money, love, work and health for every day</li><li>Your best day to make a move</li><li>The day to take it easy</li></ul>
 <button type="button" class="buy" id="pay-go">Pay $3</button>
 <button type="button" class="ghostb" id="pay-x">Not now</button>
-<p class="fine">Preview mode: no payment is taken.</p>
+<p class="fine" id="pay-fine">Secure checkout. Sales tax is handled by our payment partner.</p>
 </div>
 </div>
 
@@ -500,13 +500,21 @@ $('f-go').addEventListener('click',async()=>{if(!fFile)return;$('f-go').disabled
 $('f-again').addEventListener('click',()=>{$('f-res').hidden=true;$('f-in').value='';$('f-in').click()});
 
 // unlock (preview)
+// Paste the Polar checkout link here. In Polar, set the success URL to: https://endox27.github.io/todaysluck/?paid={CHECKOUT_ID}
 const PAY_URL='';
 function closePay(){$('pay').hidden=true;$('m-buy').focus()}
-$('m-buy').addEventListener('click',()=>{if(PAY_URL){window.open(PAY_URL,'_blank','noopener');return}$('pay').hidden=false;$('pay-go').focus()});
+$('m-buy').addEventListener('click',()=>{$('pay').hidden=false;$('pay-go').focus()});
+if(!PAY_URL)$('pay-fine').textContent='Preview mode: no payment is taken.';
 $('pay-x').addEventListener('click',closePay);
 $('pay').addEventListener('click',e=>{if(e.target===$('pay'))closePay()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('pay').hidden)closePay()});
-$('pay-go').addEventListener('click',()=>{$('pay').hidden=true;unlocked=true;showFull();$('m-hero').scrollIntoView({block:'start'})});
+function unlockNow(){$('pay').hidden=true;unlocked=true;if(curBirth)showFull();$('m-hero').scrollIntoView({block:'start'})}
+$('pay-go').addEventListener('click',()=>{if(PAY_URL){try{localStorage.setItem('pendingPay',String(Date.now()))}catch{}location.href=PAY_URL;return}unlockNow()});
+// returning from checkout: ?paid=<checkout id>
+{const q=new URLSearchParams(location.search),paid=q.get('paid');
+ if(paid&&/^[A-Za-z0-9_-]{6,80}$/.test(paid)){const until=Date.now()+7*864e5;try{localStorage.setItem('unlock',JSON.stringify({id:paid,until}));localStorage.removeItem('pendingPay')}catch{}history.replaceState(null,'',location.pathname)}
+ let u=null;try{u=JSON.parse(localStorage.getItem('unlock')||'null')}catch{}
+ if(u&&u.until>Date.now()){unlocked=true;$('m-relock').parentElement.hidden=true;if(paid){const n=$('note');n.textContent='Thank you! Your next 7 days are unlocked below.'}}}
 $('m-relock').addEventListener('click',e=>{e.preventDefault();unlocked=false;$('m-locked').hidden=false;$('m-open').hidden=true});
 
 let saved=null;try{saved=localStorage.getItem('birth')}catch{}
