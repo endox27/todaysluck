@@ -410,27 +410,50 @@ const CARD_THEMES={11:'xmas'};
 function cardTheme(){return CARD_THEMES[new Date().getMonth()]||''}
 function drawXmas(g,L,F){
  const W=1080,H=1920,rr=(x,y,w,h,r)=>{g.beginPath();if(g.roundRect)g.roundRect(x,y,w,h,r);else g.rect(x,y,w,h);g.fill()};
- const bg=g.createLinearGradient(0,0,W*.4,H);bg.addColorStop(0,'#0e3b2c');bg.addColorStop(.55,'#145a3f');bg.addColorStop(1,'#8c1730');g.fillStyle=bg;g.fillRect(0,0,W,H);
- const glow=g.createRadialGradient(820,330,10,820,330,620);glow.addColorStop(0,'rgba(255,214,120,.35)');glow.addColorStop(1,'rgba(255,214,120,0)');g.fillStyle=glow;g.fillRect(0,0,W,1100);
+ const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#121c47');bg.addColorStop(.45,'#3a1d5c');bg.addColorStop(.8,'#8e1b36');bg.addColorStop(1,'#b3243c');g.fillStyle=bg;g.fillRect(0,0,W,H);
  let sd=L.score*97+13;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
- for(let i=0;i<140;i++){const x=rnd()*W,y=rnd()*H,r=1.5+rnd()*5;g.fillStyle=`rgba(255,255,255,${.25+rnd()*.6})`;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
- // hanging ornaments
- [[770,150,'#e23b4e'],[880,250,'#f3c74f'],[985,120,'#f4f1ea']].forEach(([x,len,c])=>{g.strokeStyle='rgba(243,199,79,.8)';g.lineWidth=4;g.beginPath();g.moveTo(x,0);g.lineTo(x,len);g.stroke();
-  g.fillStyle='#d9b247';rr(x-14,len-6,28,22,6);const o=g.createRadialGradient(x-18,len+52,6,x,len+68,58);o.addColorStop(0,'#fff');o.addColorStop(.25,c);o.addColorStop(1,'rgba(0,0,0,.35)');g.fillStyle=o;g.beginPath();g.arc(x,len+70,56,0,7);g.fill()});
- const gold='#f3d27a',white='#ffffff',soft='rgba(255,255,255,.72)';
+ for(let i=0;i<150;i++){const x=rnd()*W,y=rnd()*H,r=1.5+rnd()*5;g.fillStyle=`rgba(255,255,255,${.25+rnd()*.6})`;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+ // moon
+ const mx=860,my=300,mg=g.createRadialGradient(mx,my,60,mx,my,330);mg.addColorStop(0,'rgba(255,236,170,.45)');mg.addColorStop(1,'rgba(255,236,170,0)');g.fillStyle=mg;g.fillRect(500,0,580,700);
+ g.fillStyle='#fff1c2';g.beginPath();g.arc(mx,my,175,0,7);g.fill();
+ // sleigh, Santa and reindeer in silhouette across the moon
+ const sil='#2b1838';g.fillStyle=sil;g.strokeStyle=sil;g.lineCap='round';g.lineJoin='round';
+ const deer=(x,y,s,nose)=>{g.beginPath();g.ellipse(x,y,46*s,19*s,-.12,0,7);g.fill();g.lineWidth=7*s;
+  [[-30,10,-62,34],[-20,12,-52,42],[30,8,66,28],[38,6,74,18]].forEach(([a,b,c,d])=>{g.beginPath();g.moveTo(x+a*s,y+b*s);g.lineTo(x+c*s,y+d*s);g.stroke()});
+  g.beginPath();g.moveTo(x-36*s,y-6*s);g.lineTo(x-58*s,y-42*s);g.lineTo(x-44*s,y-48*s);g.lineTo(x-22*s,y-12*s);g.fill();
+  g.beginPath();g.ellipse(x-66*s,y-46*s,17*s,9*s,.25,0,7);g.fill();
+  g.lineWidth=5*s;g.beginPath();g.moveTo(x-52*s,y-54*s);g.lineTo(x-44*s,y-84*s);g.moveTo(x-46*s,y-72*s);g.lineTo(x-30*s,y-80*s);g.moveTo(x-56*s,y-56*s);g.lineTo(x-62*s,y-82*s);g.stroke();
+  g.beginPath();g.moveTo(x+44*s,y-6*s);g.lineTo(x+56*s,y-16*s);g.stroke();
+  if(nose){const ng=g.createRadialGradient(x-82*s,y-44*s,1,x-82*s,y-44*s,26*s);ng.addColorStop(0,'rgba(255,70,70,.9)');ng.addColorStop(1,'rgba(255,70,70,0)');g.fillStyle=ng;g.beginPath();g.arc(x-82*s,y-44*s,26*s,0,7);g.fill();g.fillStyle='#ff3b3b';g.beginPath();g.arc(x-82*s,y-44*s,7*s,0,7);g.fill();g.fillStyle=sil}};
+ deer(720,268,.95,true);deer(830,300,.95,false);
+ const sx=965,sy=330;g.lineWidth=7;g.beginPath();g.moveTo(sx-70,sy+44);g.lineTo(sx+60,sy+44);g.moveTo(sx-70,sy+44);g.quadraticCurveTo(sx-92,sy+40,sx-84,sy+22);g.stroke();
+ g.beginPath();g.moveTo(sx-55,sy-2);g.lineTo(sx+58,sy-12);g.lineTo(sx+62,sy+32);g.lineTo(sx-48,sy+32);g.fill();
+ g.beginPath();g.arc(sx+10,sy-26,28,0,7);g.fill();g.beginPath();g.arc(sx-4,sy-62,16,0,7);g.fill();
+ g.beginPath();g.moveTo(sx-20,sy-70);g.lineTo(sx+12,sy-74);g.lineTo(sx+36,sy-96);g.fill();g.beginPath();g.arc(sx+38,sy-98,7,0,7);g.fill();
+ g.beginPath();g.arc(sx+46,sy-24,24,0,7);g.fill();
+ g.lineWidth=2.5;g.beginPath();g.moveTo(sx-18,sy-34);g.quadraticCurveTo(sx-100,sy-20,830-40,300-30);g.moveTo(830-40,300-30);g.lineTo(720-40,268-30);g.stroke();
+ const gold='#f3d27a',white='#ffffff';
  // logo
  const lg=g.createLinearGradient(100,150,190,240);lg.addColorStop(0,'#f3d27a');lg.addColorStop(1,'#e23b4e');g.fillStyle=lg;rr(100,150,90,90,26);
  g.fillStyle='#fff';g.beginPath();g.moveTo(145,170);g.quadraticCurveTo(149,191,170,195);g.quadraticCurveTo(149,199,145,220);g.quadraticCurveTo(141,199,120,195);g.quadraticCurveTo(141,191,145,170);g.fill();
  g.textAlign='left';g.fillStyle=white;g.font='800 52px '+F;g.fillText('Today’s Luck',215,212);
- g.fillStyle=gold;g.font='700 40px '+F;g.fillText('Merry Christmas  ·  '+L.date,100,420);
- g.save();g.shadowColor='rgba(0,0,0,.35)';g.shadowBlur=30;g.fillStyle=white;g.font='800 330px '+F;g.fillText(String(L.score),86,720);g.restore();
- const w=g.measureText(String(L.score)).width;g.font='800 330px '+F;const w2=g.measureText(String(L.score)).width;g.fillStyle=gold;g.font='700 54px '+F;g.fillText('/ 100',100+w2+10,720);
- g.fillStyle=white;g.font='800 76px '+F;{let line='',y=880;for(const word of L.h.split(' ')){const t=line?line+' '+word:word;if(g.measureText(t).width>880&&line){g.fillText(line,100,y);line=word;y+=90}else line=t}g.fillText(line,100,y)}
- [['Lucky color',L.color],['Lucky numbers',L.nums],['Best time',L.hours],['Keyword',L.kw]].forEach(([a,b],i)=>{const x=100+(i%2)*450,y=1100+Math.floor(i/2)*200;g.fillStyle='rgba(255,255,255,.13)';rr(x,y,430,170,40);g.strokeStyle='rgba(243,210,122,.45)';g.lineWidth=2;g.beginPath();if(g.roundRect)g.roundRect(x,y,430,170,40);g.stroke();g.fillStyle=gold;g.font='600 34px '+F;g.fillText(a,x+40,y+66);g.fillStyle=white;g.font='700 52px '+F;g.fillText(b,x+40,y+132)});
- // snowy hill with trees
- g.fillStyle='#f6f8fb';g.beginPath();g.moveTo(0,1720);g.quadraticCurveTo(300,1610,600,1690);g.quadraticCurveTo(860,1755,W,1660);g.lineTo(W,H);g.lineTo(0,H);g.fill();
- [[860,1705,.62],[960,1690,.48],[780,1715,.42]].forEach(([x,y,k])=>{g.fillStyle='#145a3f';for(let t=0;t<3;t++){const ww=(150-t*34)*k,top=y-(90+t*70)*k;g.beginPath();g.moveTo(x,top-60*k);g.lineTo(x+ww/2,top+40*k);g.lineTo(x-ww/2,top+40*k);g.fill()}g.fillStyle=gold;g.beginPath();g.arc(x,y-(90+2*70)*k-62*k,12*k,0,7);g.fill()});
- g.fillStyle='#145a3f';g.font='700 38px '+F;g.fillText(SITE?SITE.replace(/^https?:\/\//,'').replace(/\/$/,''):'Your free daily luck',100,1820);
+ g.fillStyle=gold;g.font='700 40px '+F;g.fillText('Merry Christmas',100,560);g.fillStyle='rgba(255,255,255,.7)';g.font='600 36px '+F;g.fillText(L.date,100,610);
+ g.save();g.shadowColor='rgba(0,0,0,.35)';g.shadowBlur=30;g.fillStyle=white;g.font='800 300px '+F;g.fillText(String(L.score),86,890);g.restore();
+ g.font='800 300px '+F;const w2=g.measureText(String(L.score)).width;g.fillStyle=gold;g.font='700 54px '+F;g.fillText('/ 100',100+w2+10,890);
+ g.fillStyle=white;g.font='800 72px '+F;{let line='',y=1010;for(const word of L.h.split(' ')){const t=line?line+' '+word:word;if(g.measureText(t).width>880&&line){g.fillText(line,100,y);line=word;y+=86}else line=t}g.fillText(line,100,y)}
+ [['Lucky color',L.color],['Lucky numbers',L.nums],['Best time',L.hours],['Keyword',L.kw]].forEach(([a,b],i)=>{const x=100+(i%2)*450,y=1095+Math.floor(i/2)*180;g.fillStyle='rgba(255,255,255,.13)';rr(x,y,430,155,36);g.strokeStyle='rgba(243,210,122,.45)';g.lineWidth=2;g.beginPath();if(g.roundRect)g.roundRect(x,y,430,155,36);g.stroke();g.fillStyle=gold;g.font='600 32px '+F;g.fillText(a,x+38,y+60);g.fillStyle=white;g.font='700 48px '+F;g.fillText(b,x+38,y+120)});
+ // snow ground
+ g.fillStyle='#f6f8fb';g.beginPath();g.moveTo(0,1730);g.quadraticCurveTo(320,1640,620,1700);g.quadraticCurveTo(860,1750,W,1690);g.lineTo(W,H);g.lineTo(0,H);g.fill();
+ // decorated tree
+ g.save();g.translate(880,1745);g.scale(.68,.68);g.translate(-880,-1735);const tx=880,base=1735;[[0,250,150],[1,205,120],[2,155,95]].forEach(([i,ww,hh])=>{const top=base-110-i*85-hh;g.fillStyle=i%2?'#1d6a45':'#227a4f';g.beginPath();g.moveTo(tx,top);g.lineTo(tx+ww/2,top+hh+40);g.lineTo(tx-ww/2,top+hh+40);g.fill()});
+ g.fillStyle='#6b3b1f';g.fillRect(tx-18,base-75,36,40);
+ g.strokeStyle=gold;g.lineWidth=5;g.beginPath();g.moveTo(tx-90,base-150);g.quadraticCurveTo(tx,base-110,tx+100,base-160);g.moveTo(tx-70,base-245);g.quadraticCurveTo(tx,base-205,tx+75,base-250);g.stroke();
+ [[-60,-120,'#e23b4e'],[40,-128,'#f3d27a'],[-20,-185,'#5fc3ff'],[55,-215,'#e23b4e'],[-50,-265,'#f3d27a'],[15,-300,'#ffffff'],[-5,-235,'#e23b4e']].forEach(([dx,dy,c])=>{g.fillStyle=c;g.beginPath();g.arc(tx+dx,base+dy,11,0,7);g.fill()});
+ const star=(x,y,r)=>{g.beginPath();for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,rad=k%2?r*.45:r;g.lineTo(x+Math.cos(a)*rad,y+Math.sin(a)*rad)}g.closePath();g.fill()};
+ g.save();g.shadowColor='rgba(255,220,120,.9)';g.shadowBlur=30;g.fillStyle=gold;star(tx,base-395,30);g.restore();g.restore();
+ // gifts
+ [[740,1700,64,52,'#e23b4e','#f3d27a'],[805,1712,46,40,'#3d6bff','#fff'],[960,1705,56,46,'#f3d27a','#e23b4e']].forEach(([x,y,w,h,c,rb])=>{g.fillStyle=c;g.fillRect(x,y,w,h);g.fillStyle=rb;g.fillRect(x+w/2-5,y,10,h);g.fillRect(x,y+h/2-5,w,10)});
+ g.fillStyle='#8e1b36';g.font='700 38px '+F;g.fillText(SITE?SITE.replace(/^https?:\/\//,'').replace(/\/$/,''):'Your free daily luck',100,1830);
 }
 async function makeImg(){
  try{await document.fonts.ready}catch{}
