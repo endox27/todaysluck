@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Today’s Luck</title>
+<meta name="description" content="Your free daily horoscope. Enter your birthday and see today's luck for money, love, work and health.">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/brands.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/solid.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/fontawesome.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+/* VOICE: light, friendly, calm; a daily ritual that takes ten seconds
+   IDEA: a single pretty luck card, like a widget on a phone home screen
+   PICTURE: one soft gradient card holding the score; everything else is white space and white cards
+   COLOUR and TYPE: near-white ground, ink navy, one gradient that shifts with the score; Plus Jakarta Sans
+   LAYOUT: one 480px column, left-aligned text, generous spacing */
+:root{color-scheme:light;--bg:#f6f5fa;--card:#fff;--ink:#1f1d3a;--sub:#6f6c8a;--line:#ecebf3;--fill:#f1f0f7;--accent:#5b4bff;--f:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);-webkit-font-smoothing:antialiased;overflow-x:clip}
+main{max-width:480px;margin:0 auto;padding:max(24px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:18px}
+h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
+p{margin:0}
+a{color:var(--accent)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:2px}
+header{display:flex;align-items:center;gap:10px}
+header svg{flex:none}
+header h1{font-size:22px;font-weight:800}
+header p{margin-left:auto;font-size:13px;color:var(--sub)}
+
+/* birthday */
+.dob{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.2fr);gap:8px;background:var(--card);border-radius:20px;padding:10px;box-shadow:0 1px 2px rgba(31,29,58,.05)}
+select{font:inherit;font-size:16px;font-weight:600;appearance:none;-webkit-appearance:none;background:var(--fill) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%236f6c8a' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 12px center;color:var(--ink);border:0;border-radius:12px;min-height:46px;padding:0 28px 0 12px;width:100%;cursor:pointer}
+.go{grid-column:1/-1;min-height:48px;border:0;border-radius:12px;background:var(--ink);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.go:active,.buy:active,.ic:active{transform:scale(.98)}
+.note{color:var(--sub);font-size:13px;text-align:center}
+
+#res,section,#m-locked,#m-open,#f-res{display:flex;flex-direction:column;gap:14px}
+.seg{display:grid;grid-template-columns:1fr 1fr 1fr;background:#e9e8f1;border-radius:14px;padding:4px}
+.seg button{font:inherit;font-size:14px;font-weight:700;border:0;background:none;color:var(--sub);min-height:38px;border-radius:10px;cursor:pointer}
+.seg button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(31,29,58,.12)}
+
+/* the luck card */
+.fc{position:relative;overflow:hidden;border-radius:28px;padding:24px 22px 20px;color:var(--ink);background:linear-gradient(150deg,#ffd9c7 0%,#ffc7dc 48%,#dccfff 100%);box-shadow:0 18px 40px -24px rgba(91,75,255,.45)}
+.fc::after{content:"";position:absolute;width:220px;height:220px;right:-70px;top:-80px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.75),rgba(255,255,255,0) 70%);pointer-events:none}
+.fc[data-tier="3"]{background:linear-gradient(150deg,#ffe0a8 0%,#ffc2b4 50%,#ffb3d4 100%)}
+.fc[data-tier="1"]{background:linear-gradient(150deg,#cfe8ff 0%,#d8d6ff 55%,#f0d4ff 100%)}
+.fc[data-tier="0"]{background:linear-gradient(150deg,#d7f3ea 0%,#d4e6ff 55%,#e2d9ff 100%)}
+.fc>*{position:relative}
+.date{font-size:13px;font-weight:600;color:rgba(31,29,58,.62)}
+.big{display:flex;align-items:baseline;gap:6px;margin-top:6px}
+.big span{font-size:84px;font-weight:800;line-height:.95;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.big small{font-size:16px;font-weight:700;color:rgba(31,29,58,.55)}
+.fc h2{font-size:26px;font-weight:800;margin-top:8px}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:18px}
+.chips div{background:rgba(255,255,255,.62);border-radius:14px;padding:9px 12px;backdrop-filter:blur(6px)}
+.chips div>span{display:block;font-size:11px;font-weight:600;color:rgba(31,29,58,.6)}
+.chips b{display:block;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:0;box-shadow:0 0 0 1.5px rgba(31,29,58,.15)}
+.brand{margin-top:14px;font-size:12px;font-weight:700;color:rgba(31,29,58,.5)}
+
+/* white cards */
+.paper{background:var(--card);border-radius:22px;padding:20px;box-shadow:0 1px 2px rgba(31,29,58,.05)}
+.paper h3{font-size:18px;font-weight:800;margin-bottom:8px}
+.paper p{font-size:15px;line-height:1.65}
+.ov p+p{margin-top:10px;color:var(--sub)}
+.areas{padding:4px 20px}
+.area{display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;padding:14px 0}
+.area+.area{border-top:1px solid var(--line)}
+.area b{display:block;font-size:14px;font-weight:800;margin-bottom:2px}
+.ti{width:38px;height:38px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c);font-size:16px;font-weight:800}
+.slip{background:var(--ink);color:#fff;border-radius:22px;padding:18px 20px}
+.slip span{display:block;font-size:12px;font-weight:700;color:#b9b4ff;margin-bottom:4px}
+.slip p{font-size:18px;font-weight:700;line-height:1.4}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.kv div{background:var(--fill);border-radius:12px;padding:8px 10px}
+.kv span{display:block;font-size:11px;font-weight:600;color:var(--sub)}.kv b{font-size:14px}
+
+/* share */
+.cap{color:var(--sub);font-size:13px;font-weight:600;text-align:center}
+.share{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.ic{width:46px;height:46px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:0;background:var(--card);color:var(--ink);font-size:18px;cursor:pointer;padding:0;box-shadow:0 1px 3px rgba(31,29,58,.1)}
+.ic[data-n]{color:#fff;box-shadow:none}
+.ic[data-n=instagram]{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%)}
+.ic[data-n=tiktok],.ic[data-n=x-twitter],.ic[data-n=threads]{background:#000}
+.ic[data-n=whatsapp]{background:#25d366}.ic[data-n=facebook-f]{background:#1877f2}.ic[data-n=reddit-alien]{background:#ff4500}.ic[data-n=telegram]{background:#26a5e4}
+#share-img{display:block;width:180px;margin:0 auto;border-radius:14px}
+#share-text{width:100%;font:inherit;font-size:15px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px}
+
+/* 7 days */
+.seven{text-align:center}
+.seven .mini{color:var(--sub);font-size:13px;font-weight:600}
+.seven h3{margin:4px 0 6px;font-size:22px}
+.seven>p{color:var(--sub)}
+.buy{display:block;width:100%;min-height:52px;border:0;border-radius:14px;background:var(--accent);color:#fff;font:inherit;font-weight:700;margin-top:16px;cursor:pointer}
+.fine{font-size:12px;color:var(--sub);margin-top:8px}
+.cr{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;background:none;border:0;font:inherit;color:inherit;padding:12px 0;cursor:pointer}
+.cr+.cr,.dp+.cr{border-top:1px solid var(--line)}
+.two{display:flex;flex-direction:column;font-weight:700}.two .t{font-size:13px;font-weight:500;color:var(--sub)}
+.r{display:flex;align-items:center;gap:8px;color:var(--sub)}
+.pill{font-variant-numeric:tabular-nums;font-weight:800;font-size:14px;min-width:44px;text-align:center;padding:4px 10px;border-radius:999px;background:var(--fill)}
+.hi .pill{background:var(--accent);color:#fff}.hi .t{color:var(--accent)}
+.chev{transition:transform .2s}.cr[aria-expanded=true] .chev{transform:rotate(90deg)}
+.dp{background:var(--fill);border-radius:16px;padding:16px;margin-bottom:12px;display:flex;flex-direction:column;gap:8px;text-align:left}
+.dp .h{font-weight:800;font-size:17px}.dp .sub{color:var(--sub);font-size:13px}
+.dp .mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;background:#fff;border-radius:12px;padding:10px}
+.dp .mini div>span{display:block;font-size:11px;color:var(--sub)}.dp .mini b{font-size:14px}
+.dp b.l{font-size:14px;margin-top:4px}
+
+/* face reading */
+.face{text-align:center}.face>p{color:var(--sub)}
+.upl{display:flex;flex-direction:column;align-items:center;gap:10px;margin:16px 0 4px;cursor:pointer}
+.ring{width:150px;height:150px;border-radius:50%;display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--fill);border:2px dashed #d4d1e6}
+.ring img{width:100%;height:100%;object-fit:cover}
+.pick{font-weight:700;color:var(--accent)}
+.face .fine{font-size:13px}
+.buy:disabled{opacity:.45;cursor:default}
+.frc{text-align:center}
+.fph,.fcv{width:220px;height:220px;border-radius:24px;object-fit:cover;display:block;margin:0 auto;box-shadow:0 0 0 4px rgba(255,255,255,.7)}
+.ftx{color:rgba(31,29,58,.75);font-size:15px;margin:8px 6px 0}
+.frc .chips{text-align:left}
+.mchip{display:inline-block;font-size:12px;font-weight:700;background:var(--fill);color:var(--sub);border-radius:999px;padding:2px 9px;margin:4px 0}
+.ghostbuy{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(31,29,58,.1);margin-top:0}
+
+/* pay popup */
+.modal{position:fixed;inset:0;background:rgba(31,29,58,.4);display:flex;align-items:center;justify-content:center;padding:20px;z-index:20}
+.sheet{width:100%;max-width:360px;background:var(--card);border-radius:26px;padding:26px 22px 14px;text-align:center;display:flex;flex-direction:column;gap:12px;box-shadow:0 30px 70px rgba(31,29,58,.35)}
+.sheet h2{font-size:22px;font-weight:800}
+.price{font-size:52px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.perks{list-style:none;margin:0;padding:0;text-align:left;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.perks li{display:grid;grid-template-columns:24px 1fr}
+.perks li::before{content:"✓";color:var(--accent);font-weight:800}
+.sheet .buy{margin-top:4px}
+.ghostb{border:0;background:none;color:var(--sub);font:inherit;font-weight:600;min-height:44px;cursor:pointer}
+footer{text-align:center;color:var(--sub);font-size:13px;padding-top:8px}
+footer a{color:var(--sub)}
+@media (prefers-reduced-motion:reduce){.chev{transition:none}}
+@media (max-width:370px){.big span{font-size:72px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb199"/><stop offset=".5" stop-color="#ff8fbf"/><stop offset="1" stop-color="#9b8cff"/></linearGradient></defs><rect width="30" height="30" rx="9" fill="url(#lg)"/><path d="M15 6.5c.9 4.6 2.4 6.1 7 7-4.6.9-6.1 2.4-7 7-.9-4.6-2.4-6.1-7-7 4.6-.9 6.1-2.4 7-7z" fill="#fff"/></svg>
+<h1>Today’s Luck</h1>
+<p>Free daily horoscope</p>
+</header>
+
+<section id="entry">
+<form class="dob" id="form" novalidate>
+<label class="sr" for="bm">Month</label><select id="bm"><option value="">Month</option></select>
+<label class="sr" for="bd">Day</label><select id="bd"><option value="">Day</option></select>
+<label class="sr" for="by">Year</label><select id="by"><option value="">Year</option></select>
+<button class="go" type="submit">See my luck</button>
+</form>
+<p class="note" id="note" aria-live="polite">Your birthday stays on this device.</p>
+</section>
+
+<div id="res" hidden>
+<div class="seg" role="tablist" aria-label="Reading">
+<button type="button" role="tab" data-p="today" aria-selected="true">Today</button>
+<button type="button" role="tab" data-p="week" aria-selected="false">This week</button>
+<button type="button" role="tab" data-p="face" aria-selected="false">Face reading</button>
+</div>
+
+<section id="p-today" aria-live="polite">
+<article class="fc" id="t-hero">
+<p class="date" id="t-date"></p>
+<div class="big"><span id="t-score"></span><small>/ 100</small></div>
+<h2 id="t-head"></h2>
+<div class="chips"><div><span>Lucky color</span><b id="t-color"></b></div><div><span>Lucky numbers</span><b id="t-nums"></b></div><div><span>Best time</span><b id="t-hours"></b></div><div><span>Keyword</span><b id="t-kw"></b></div></div>
+<p class="brand" id="t-brand">Today’s Luck</p>
+</article>
+
+<div class="paper ov"><h3>Your day</h3><p id="t-sum"></p><p id="t-flow"></p></div>
+<div class="paper areas">
+<div class="area"><span class="ti" style="--c:#1f9d5b"><i class="fa-solid fa-coins"></i></span><div><b>Money</b><p id="t-money"></p></div></div>
+<div class="area"><span class="ti" style="--c:#e03e6b"><i class="fa-solid fa-heart"></i></span><div><b>Love</b><p id="t-love"></p></div></div>
+<div class="area"><span class="ti" style="--c:#4a4bd6"><i class="fa-solid fa-briefcase"></i></span><div><b>Work</b><p id="t-work"></p></div></div>
+<div class="area"><span class="ti" style="--c:#1597a8"><i class="fa-solid fa-leaf"></i></span><div><b>Health</b><p id="t-health"></p></div></div>
+</div>
+<div class="slip"><span>Advice of the day</span><p id="t-adv"></p></div>
+<p class="cap">Share your luck</p>
+<div class="share" id="share"></div>
+<p class="note" id="share-note" aria-live="polite" hidden></p>
+<img id="share-img" alt="Your Today’s Luck card as an image" hidden>
+<textarea id="share-text" rows="3" readonly hidden aria-label="Result text to copy"></textarea>
+</section>
+
+<section id="p-week" hidden>
+<div class="paper ov"><p id="w-range" style="color:var(--sub);font-size:13px;font-weight:600"></p><h3 id="w-head" style="font-size:22px;margin-top:4px"></h3><p id="w-sum"></p>
+<div class="kv"><div><span>Best day</span><b id="w-best"></b></div><div><span>Take it easy</span><b id="w-low"></b></div><div><span>Keyword</span><b id="w-kw"></b></div></div></div>
+<div class="paper areas">
+<div class="area"><span class="ti" style="--c:#1f9d5b"><i class="fa-solid fa-coins"></i></span><div><b>Money</b><p id="w-money"></p></div></div>
+<div class="area"><span class="ti" style="--c:#e03e6b"><i class="fa-solid fa-heart"></i></span><div><b>Love</b><p id="w-love"></p></div></div>
+<div class="area"><span class="ti" style="--c:#4a4bd6"><i class="fa-solid fa-briefcase"></i></span><div><b>Work</b><p id="w-work"></p></div></div>
+<div class="area"><span class="ti" style="--c:#1597a8"><i class="fa-solid fa-leaf"></i></span><div><b>Health</b><p id="w-health"></p></div></div>
+</div>
+</section>
+
+<section id="p-face" hidden>
+<div class="paper face">
+<h3>AI face reading</h3>
+<p>Upload a selfie. AI measures your face and reads it the way traditional face readers do.</p>
+<label class="upl" for="f-in">
+<span class="ring"><img id="f-img" alt="Your selfie" hidden><svg id="f-ph" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#8a86a8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
+<span class="pick" id="f-pick">Take or choose a selfie</span>
+</label>
+<input type="file" id="f-in" accept="image/*" capture="user" class="sr">
+<p class="fine">Face the camera in good light. Your photo stays on this device. It is never uploaded or saved.</p>
+<button type="button" class="buy" id="f-go" disabled>Read my face</button>
+<p class="fine" id="f-msg" aria-live="polite"></p>
+</div>
+<div id="f-res" hidden>
+<article class="fc frc">
+<canvas id="f-cv" class="fcv" width="480" height="480" role="img" aria-label="Your selfie with the face points the AI found" hidden></canvas><img id="f-img2" alt="Your selfie" class="fph" hidden>
+<p class="date" style="margin-top:14px">Your face type</p>
+<h2 id="f-type"></h2>
+<p class="ftx" id="f-desc"></p>
+<div class="chips"><div><span>Face reading score</span><b id="f-score"></b></div><div><span>Balance</span><b id="f-bal"></b></div></div>
+<p class="brand">Face reading by Today’s Luck</p>
+<p class="ftx" id="f-mode" style="font-size:12px;opacity:.8"></p>
+</article>
+<div class="paper areas" id="f-zones"></div>
+<div class="slip"><span>Your lucky feature</span><p id="f-lucky"></p></div>
+<button type="button" class="buy ghostbuy" id="f-again">Try another photo</button>
+<p class="note">For entertainment only. Face reading is a traditional art, not science.</p>
+</div>
+</section>
+
+<section id="p-seven">
+<div class="paper seven" id="m-hero">
+<p class="mini" id="m-range"></p>
+<h3>Your next 7 days</h3>
+<p>A full reading for each day, plus your best day to make a move.</p>
+<div id="m-locked"><button type="button" class="buy" id="m-buy">Unlock 7 days for $3</button><p class="fine">One-time purchase</p></div>
+<div id="m-open" hidden><div id="m-full" style="text-align:left;margin-top:12px"></div><p class="fine">Preview of the unlocked view. <a href="#" id="m-relock">Show locked view</a></p></div>
+</div>
+</section>
+</div>
+
+<footer>For entertainment only<br><a href="about.html">About</a> &nbsp;·&nbsp; <a href="privacy.html">Privacy</a> &nbsp;·&nbsp; <a href="terms.html">Terms</a></footer>
+</main>
+
+<div class="modal" id="pay" hidden role="dialog" aria-modal="true" aria-labelledby="pay-h">
+<div class="sheet">
+<h2 id="pay-h">Your next 7 days</h2>
+<p class="price">$3</p>
+<ul class="perks"><li>A full reading for each of the next 7 days</li><li>Money, love, work and health for every day</li><li>Your best day to make a move</li><li>The day to take it easy</li></ul>
+<button type="button" class="buy" id="pay-go">Pay $3</button>
+<button type="button" class="ghostb" id="pay-x">Not now</button>
+<p class="fine">Preview mode: no payment is taken.</p>
+</div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const AREAS=['money','love','work','health'];
+const isXmas=(d=>d.getMonth()===11||(d.getMonth()===0&&d.getDate()<=6))(new Date()),XT=[['#6a2c91','#230d3f'],['#1e4fa8','#0a1a4a'],['#1f8a55','#08361f'],['#d7263d','#6e0816']];
+const TIERS=[['#8e78ff','#4a4fd8'],['#36d1dc','#5b86e5'],['#ff6cab','#7366ff'],['#ffb347','#ff5f6d']],tierOf=s=>s>=85?3:s>=75?2:s>=65?1:0;
+const COLORS=[['Green','#34c759'],['Red','#ff3b30'],['Yellow','#ffcc00'],['White','#ffffff'],['Navy','#1d3a8a'],['Purple','#af52de'],['Pink','#ff2d55'],['Orange','#ff9500']];
+const R=[
+{base:70,h:'A day among equals',s:"You and the day are on the same wavelength. Confidence comes easily, and so does competition.",money:"Split costs clearly and skip impulse buys made to keep up with others.",love:"Friendly talk goes further than grand gestures.",work:"Team up. A peer may have the piece you are missing.",health:"You have energy to move. Stop before you overdo it."},
+{base:76,h:'A day to express',s:"Your energy flows outward. Good for making, speaking and showing your work.",money:"Spending on a skill or tool beats spending for mood.",love:"Say the kind thing you have been holding back.",work:"Share a draft or pitch an idea.",health:"Output drains you. Plan a real break and an early night."},
+{base:80,h:'A day to gather',s:"You are in control today. Practical results are within reach if you stay focused.",money:"A good day to review your budget and collect what you are owed.",love:"Plan something concrete, even a simple meal.",work:"Finish the task with a visible result first.",health:"Eat at regular times, even when busy."},
+{base:60,h:'A day to stay steady',s:"The day presses on you a little. Rules and duties feel heavier, and patience pays.",money:"Hold off on big decisions and read the fine print.",love:"Listen first. A short reply can sound sharper than you mean.",work:"Check details twice and meet the deadline you already have.",health:"Loosen your shoulders, breathe slowly and rest."},
+{base:84,h:'A day of support',s:"The day is on your side. Help, learning and good advice come your way.",money:"Gather information now and decide a little later.",love:"Let someone take care of you.",work:"Study, ask a mentor or tidy your notes.",health:"A calm walk and enough water suit you."}];
+const MORE={"money":[["Check who pays for what before the plan starts.","A small saving today is easier than a big one later."],["Compare two options before paying for either.","An idea of yours may be worth writing down and pricing."],["Look for a bill or subscription you can trim.","Record today's spending while you still remember it."],["Keep receipts and avoid lending in a hurry.","Wait one night before any large purchase."],["Read before you buy. Free advice may save you money.","Ask how someone experienced would budget this."]],"love":[["Give a friend room to have a different opinion.","A little humor settles rivalry quickly."],["A short message sent first can open a long talk.","Show appreciation with a specific example."],["Be on time and keep a small promise.","Ask what the other person would actually enjoy."],["Pause before answering when you feel rushed.","Quiet company may help more than solutions."],["Accept an offer of help without apologizing.","Thank someone who has supported you."]],"work":[["Agree on roles early.","Compare notes with a classmate or colleague."],["Try a rough first version before polishing.","Explain your idea in two simple sentences."],["Pick one measurable goal for today.","Close an open task before starting another."],["Write down instructions so nothing is missed.","Ask early if a deadline looks tight."],["Read the source material again.","Save a useful tip where you can find it later."]],"health":[["Stretch between tasks.","Match your own pace, not someone else's."],["Drink some water and rest your voice.","Leave a quiet hour for yourself."],["Take a short walk after a meal.","Tidy one spot to clear your head."],["Keep the evening light and simple.","Step outside for a few minutes of fresh air."],["Go to bed at your usual time.","Spend a little time without a screen."]]};
+const OPENERS=["Small choices carry weight today.","The morning sets the tone, so start gently.","Something you postponed asks for attention.","A quiet day can still move you forward.","Pay attention to the second idea, not the first.","Today rewards people who keep their word.","An ordinary moment may turn out to matter.","Your timing is better than you think.","Keep your plans simple and your mind open.","Notice who makes you feel at ease today.","Old habits are easy to follow today. Choose the useful ones.","A message or meeting could shift your mood.","Patience in the afternoon pays off by evening.","You may see a familiar problem from a new angle.","Let one thing go so another can grow."];
+const TIPS={"money":["Write down three things you spent on today.","A forgotten refund or point balance may be worth checking.","Shop with a list and stick to it.","Cook one meal at home instead of ordering.","Unsubscribe from one sale newsletter.","Set aside a small amount, even a coin, for later.","Wait before replying to any money request.","Compare prices once, then decide without regret.","A shared expense needs a clear agreement.","Avoid buying something just because it is on sale.","Look at your bank app with calm eyes, not worry.","A small gift costs little and means a lot today.","Pay a small bill now so it stops taking up space in your head.","Ask a price before you agree, not after.","Free things today can be the best things."],"love":["Remember a detail someone told you last week.","Ask a question and really wait for the answer.","A warm greeting in the morning goes a long way.","Do not read too much into a short reply.","Share a song, a photo or a joke with someone you like.","Say thank you out loud, not just in your head.","Make time for one real conversation.","Let an old misunderstanding rest for today.","Compliment effort, not only results.","A walk together beats a long message.","Be honest, but choose soft words.","Someone may need you to simply listen.","Plan a small thing to look forward to together.","Reach out to someone you have not talked to in a while.","Smile first. It changes the whole room."],"work":["Start with the task you most want to avoid.","Work in short blocks with real breaks.","Clear your desk before you start.","Write tomorrow's top task before you finish today.","Say no to one thing that is not yours to do.","Ask for feedback before you are fully done.","Turn off notifications for one focused hour.","Double check names, numbers and dates.","Help a colleague and you will learn something too.","Break a big task into three small steps.","Reply to the email you have been putting off.","Learn one new shortcut or method today.","Keep meetings short and end with a clear next step.","Review what went well this week, not only what went wrong.","Save your best energy for the hardest hour."],"health":["Drink a glass of water as soon as you wake up.","Roll your shoulders and unclench your jaw.","Take the stairs once today.","Eat something green with lunch.","Look far into the distance to rest your eyes.","Go to bed fifteen minutes earlier than usual.","Take five slow breaths before a stressful moment.","Stand up and walk around every hour.","Skip the late night snack today.","Spend a few minutes in daylight.","Stretch your back before you sleep.","Keep your phone out of reach at bedtime.","Choose warm drinks to settle your stomach.","Laugh at something silly. It counts as rest.","Listen to your body when it asks for a pause."]};
+const KEYWORDS=["Balance","Courage","Patience","Gratitude","Focus","Kindness","Renewal","Clarity","Trust","Rhythm","Openness","Steadiness","Curiosity","Harmony","Discipline","Generosity","Rest","Growth","Honesty","Lightness","Connection","Timing","Simplicity","Resilience","Warmth","Order","Play","Listening","Preparation","Hope"];
+const ADVICE=["Finish one thing completely before starting the next.","Speak a little slower than usual.","Keep one promise you made to yourself.","Do not compare your day with anyone else's.","Leave ten minutes earlier than you need to.","Write down one good thing before you sleep.","Ask for help once. It is a strength.","Tidy one small space. Your mind will follow.","Let someone else have the last word.","Choose the kind answer over the clever one.","Put your phone away during meals.","Say yes to a small invitation.","Start the day with a clear first step.","Do not rush a decision that can wait a day.","Spend some time outside, even briefly.","Read something that has nothing to do with work.","Forgive a small mistake, including your own.","Check your plans once in the evening.","Return something you borrowed.","Give your full attention to one person.","Hold your opinion until you hear the whole story.","Try a different route or a new place.","Keep your evening calm and your morning will be easier.","Trust a quiet feeling that keeps coming back.","Let today be good enough.","Clean up a digital mess, like old photos or files.","Make one plan for the weekend.","Wear something that makes you feel confident.","Notice what drains you and do a little less of it.","End the day by thanking someone."];
+const WEEK=[[{"h":"A week with the wind behind you","s":"Your energy and the week’s energy line up well. Plans you start now have a good chance of taking root, so aim a little higher than usual and say yes to the opportunities that feel right."},{"h":"A bright, open week","s":"People respond well to you this week. It is a good time to ask for what you need, reconnect with friends and move a stalled project forward."},{"h":"A week to make your move","s":"Momentum is on your side. Pick the one goal that matters most and give it your best hours. Small wins early in the week build into something bigger by the weekend."}],[{"h":"A solid, rewarding week","s":"Most things go smoothly if you keep a steady pace. Effort you put in now pays back in practical ways, and a pleasant surprise may come midweek."},{"h":"A week of good connections","s":"Conversations carry more weight than usual. A friend, colleague or family member may offer the idea or help you were looking for."},{"h":"A week to build","s":"This is not a week for big leaps but for steady progress. Finish what you started, tidy loose ends and you will end the week feeling ahead."}],[{"h":"A mixed but manageable week","s":"Good days and slow days take turns. Keep your schedule flexible, save demanding tasks for your best day and do not judge the whole week by one rough morning."},{"h":"A week to pace yourself","s":"Your energy rises and falls this week. Plan rest as seriously as work, and you will get through your list without burning out."},{"h":"A week of small adjustments","s":"Nothing dramatic, but small changes matter. Fix a habit, update a plan or clear a backlog, and next week will feel lighter."}],[{"h":"A week to slow down","s":"The week’s energy pushes against yours, so things may take longer than planned. Keep promises small, double check details and give yourself extra time."},{"h":"A week for patience","s":"Not every door opens on the first knock this week. Stay calm, avoid big decisions when tired and lean on people you trust."},{"h":"A quiet, inward week","s":"This is a good week to rest, reflect and prepare rather than push. What you plan quietly now will be easier to carry out later."}]];
+const WTIPS={"money":["Review your subscriptions and cancel one you no longer use.","A good week to set a simple budget for the month ahead.","Avoid lending money in a rush. Agree on terms first.","An unexpected expense is possible, so keep a small cushion.","Compare prices before any purchase over a day’s pay.","Money conversations go better midweek than on Monday.","Put a little aside, even if it feels too small to matter.","A side idea could bring in extra income later. Write it down.","Skip impulse buys late at night.","Pay off a small balance to clear your mind."],"love":["Plan one evening with no phones and real conversation.","Someone may want more of your attention. Notice the signs.","Singles may meet someone through a friend this week.","Let go of a small argument before the weekend.","A thoughtful message works better than a big gesture.","Make time for family, even a short call.","Say what you need clearly instead of hoping it is noticed.","Shared laughter fixes more than long talks this week.","Be patient if someone is slow to reply.","Try something new together, even something simple."],"work":["Set three goals for the week and protect time for them.","A colleague’s feedback may be more useful than it sounds.","Keep notes in meetings. Details matter later in the week.","Finish old tasks before taking on new ones.","Your ideas land best when shared in writing.","Ask for help early on anything with a tight deadline.","Learning something new pays off sooner than you expect.","Avoid office gossip and stay focused on results.","A good week to update your resume or portfolio.","Plan Friday as a catch-up day."],"health":["Aim for regular bedtimes all week.","Add a short walk to at least four days.","Drink more water than you think you need.","Watch for tension in your neck and shoulders.","Cook at home a few nights this week.","Take a real break on the weekend, away from screens.","Stretch for five minutes each morning.","Cut back on caffeine after lunch.","Spend time outdoors whenever you can.","Listen to your body and rest when you feel run down."]};
+['When everyone around you wants the same thing, the smart move is to cooperate rather than compete. Share credit generously and you will find more people on your side than you expected.','Ideas come easily today, but not all of them need to be acted on right away. Pick the one that excites you most, give it a voice and let the rest wait for another day.','Effort turns into real results now. Small, concrete steps work better than big plans, and finishing even one task will give you momentum for the rest of the day.','This is not a day to force things. Follow the rules, keep the promises you already made and let others lead where it makes sense. The pressure eases soon, so save big moves for later.','Lean on the people and resources around you. A simple question could save you hours, and good news may arrive from a direction you did not expect.'].forEach((d,i)=>R[i].d=d);
+const AM=["Mornings may start slowly, so ease in with something simple.","Your sharpest hours come early, so tackle the hardest task first.","The morning may bring a small surprise or a change of plan.","Start the day with a short list and you will feel in control.","A quiet morning gives you room to think clearly.","Early conversations set a helpful tone for the rest of the day."];
+const PM=["By afternoon things pick up speed, so stay flexible.","The afternoon is your best window for meetings and decisions.","Energy may dip after lunch, so save routine work for then.","The afternoon brings a chance to fix something that went wrong earlier.","Someone may ask for your help in the afternoon. Say yes if you can.","The middle of the day is good for errands and loose ends."];
+const EVE=["In the evening, slow down and enjoy simple comforts.","The evening is a good time to reach out to someone you care about.","Wrap up early tonight. The rest will pay off tomorrow.","A relaxed evening helps you see the whole day more clearly.","Plans you make tonight have a good chance of working out.","End the day with something that makes you laugh."];
+const CAT=['Friends and teamwork','Speaking up and creating','Money and deals','Careful planning','Learning and asking for help'];
+
+const mod=(a,n)=>((a%n)+n)%n;
+function hsh(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}h^=h>>>13;h=Math.imul(h,1274126177);h^=h>>>16;return h>>>0}
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function pillar(y,m,d){const i=mod(Math.round(Date.UTC(y,m-1,d)/864e5)+2440588+49,60);return{s:i%10,b:i%12}}
+function read(birth,day){
+ const me=pillar(...birth),t=pillar(day.getFullYear(),day.getMonth()+1,day.getDate());
+ const rel=mod(Math.floor(t.s/2)-Math.floor(me.s/2),5),diff=mod(t.b-me.b,12),love=mod(me.b+t.b,12)===1;
+ let adj=0,mood='';
+ if(love){adj=10;mood='The day is especially kind to you.'}
+ else if(diff===4||diff===8){adj=7;mood='Helpful people are likely to cross your path.'}
+ else if(diff===6){adj=-12;mood='Plans may hit a few bumps, so leave extra room.'}
+ else if(diff===0){adj=3;mood='The day feels familiar and steady.'}
+ const key=birth.join('-')+'|'+day.getFullYear()+'-'+(day.getMonth()+1)+'-'+day.getDate();
+ const score=Math.max(35,Math.min(99,R[rel].base+adj+(me.s===t.s?-2:(t.s%2!==me.s%2?3:0))+mod(hsh(key),9)-4));
+ return{rel,mood,score,key,love}
+}
+function daily(birth,day){
+ const r=read(birth,day),x=R[r.rel],h=k=>hsh(r.key+'|'+k),pick=(a,k)=>a[h(k)%a.length];
+ let a=1+h('n1')%9,b=1+h('n2')%9;if(b===a)b=b%9+1;
+ const s=7+(h('hr')%8)*2,f=n=>(n%12||12)+' '+(n<12?'AM':'PM');
+ const o={score:r.score,h:x.h,summary:pick(OPENERS,'op')+' '+x.s+' '+x.d+(r.mood?' '+r.mood:''),flow:pick(AM,'am')+' '+pick(PM,'pm')+' '+pick(EVE,'ev'),color:COLORS[h('lc')%COLORS.length],nums:[a,b].sort((p,q)=>p-q).join(', '),hours:f(s)+'–'+f(s+2),kw:pick(KEYWORDS,'kw'),advice:pick(ADVICE,'ad')};
+ AREAS.forEach(k=>o[k]=pick([x[k],...MORE[k][r.rel]],k)+' '+pick(TIPS[k],k+'2'));
+ return o
+}
+const colorNode=c=>{const s=el('span'),d=el('span','dot');d.style.background=c[1];s.append(d,c[0]);return s};
+const fmtL=d=>d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+const fmtS=d=>d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+const fmtD=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+
+let curBirth=null,allM=[],unlocked=false,lastR=null,resultText='',shareText='';
+const SITE=(location.protocol==='https:'&&!/claude/.test(location.hostname))?location.origin+location.pathname:'';
+const E=encodeURIComponent,withU=(t,u)=>t+(u?' '+u:'');
+const NETS=[['X','x-twitter',(t,u)=>'https://x.com/intent/tweet?text='+E(t)+(u?'&url='+E(u):'')],['Threads','threads',(t,u)=>'https://www.threads.net/intent/post?text='+E(withU(t,u))],['WhatsApp','whatsapp',(t,u)=>'https://wa.me/?text='+E(withU(t,u))],['Facebook','facebook-f',(t,u)=>'https://www.facebook.com/sharer/sharer.php?u='+E(u)],['Reddit','reddit-alien',(t,u)=>'https://www.reddit.com/submit?title='+E(t)+(u?'&url='+E(u):'')],['Telegram','telegram',(t,u)=>'https://t.me/share/url?url='+E(u||'')+'&text='+E(t)]];
+
+function render(birth){
+ curBirth=birth;const now=new Date(),o=daily(birth,now);
+ $('t-hero').dataset.tier=tierOf(o.score);$('t-brand').textContent=isXmas?'Today’s Luck · Happy holidays':'Today’s Luck';$('t-date').textContent=fmtL(now);$('t-score').textContent=o.score;$('t-head').textContent=o.h;$('t-sum').textContent=o.summary;$('t-flow').textContent=o.flow;
+ $('t-color').replaceChildren(colorNode(o.color));$('t-nums').textContent=o.nums;$('t-hours').textContent=o.hours;$('t-kw').textContent=o.kw;
+ AREAS.forEach(k=>$('t-'+k).textContent=o[k]);$('t-adv').textContent=o.advice;
+ // week
+ const ws=new Date(now.getFullYear(),now.getMonth(),now.getDate()-now.getDay()),days=[0,1,2,3,4,5,6].map(i=>new Date(ws.getFullYear(),ws.getMonth(),ws.getDate()+i)),sc=days.map(d=>read(birth,d).score),avg=sc.reduce((a,b)=>a+b,0)/7;
+ const wk=birth.join('-')+'|w'+ws.getFullYear()+'-'+(ws.getMonth()+1)+'-'+ws.getDate(),wp=(arr,tag)=>arr[hsh(wk+'|'+tag)%arr.length],W=wp(WEEK[avg>=78.1?0:avg>=76.4?1:avg>=75?2:3],'h'),wd=d=>d.toLocaleDateString('en-US',{weekday:'long'});
+ $('w-range').textContent=fmtD(days[0])+' – '+fmtD(days[6]);$('w-head').textContent=W.h;$('w-sum').textContent=W.s;
+ $('w-best').textContent=wd(days[sc.indexOf(Math.max(...sc))]);$('w-low').textContent=wd(days[sc.indexOf(Math.min(...sc))]);$('w-kw').textContent=wp(KEYWORDS,'wkw');
+ AREAS.forEach(k=>$('w-'+k).textContent=wp(WTIPS[k],k));
+ // next 7 days
+ const m0=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1);
+ allM=[...Array(7)].map((_,i)=>{const d=new Date(m0.getFullYear(),m0.getMonth(),m0.getDate()+i),q=read(birth,d);return{d,s:q.score,c:q.love?'Love and dates':CAT[q.rel]}});
+ $('m-range').textContent=fmtD(allM[0].d)+' – '+fmtD(allM[6].d);
+ if(unlocked)showFull();
+ // share
+ resultText=`My luck today: ${o.score}/100. ${o.h}. Keyword: ${o.kw}.`;shareText=withU(resultText,SITE);
+ lastR={tier:tierOf(o.score),hours:o.hours,score:o.score,h:o.h,kw:o.kw,color:o.color[0],nums:o.nums,date:now.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})};
+ buildShare();$('share-img').hidden=true;$('share-text').hidden=true;$('share-note').hidden=true;
+}
+function monthLocked(){
+ $('m-list').replaceChildren(...allM.map((x,i)=>{const r=el('div','row'),l=el('div','two');
+  l.append(el('span',i?'lk':'',fmtS(x.d)),el('span','t',i?'Good for: '+x.c:'Free preview · '+daily(curBirth,x.d).h));
+  r.append(l,i?el('i','fa-solid fa-lock lk'):el('span','pill',x.s));return r}));
+}
+function dayPanel(d){
+ const o=daily(curBirth,d),p=el('div','dp'),mini=el('div','mini');
+ [['Lucky color',colorNode(o.color)],['Lucky numbers',o.nums],['Best time',o.hours],['Keyword',o.kw]].forEach(([a,b])=>{const w=el('div'),v=el('b');v.append(b);w.append(el('span','',a),v);mini.append(w)});
+ p.append(el('p','sub',fmtL(d)),el('p','h',o.score+'/100 · '+o.h),el('p','',o.summary),el('p','',o.flow),mini);
+ [['Money','money'],['Love','love'],['Work','work'],['Health','health'],['Advice','advice']].forEach(([a,k])=>p.append(el('b','l',a),el('p','',o[k])));
+ return p
+}
+function showFull(){
+ const top=[...allM].sort((a,b)=>b.s-a.s||a.d-b.d).slice(0,1).map(x=>+x.d),low=[...allM].sort((a,b)=>a.s-b.s||a.d-b.d).slice(0,1).map(x=>+x.d);
+ $('m-full').replaceChildren(...allM.map(x=>{const hi=top.includes(+x.d),lo=low.includes(+x.d),b=el('button','cr'+(hi?' hi':''));b.type='button';b.setAttribute('aria-expanded','false');
+  const l=el('div','two');l.append(el('span','',fmtS(x.d)),el('span','t',hi?'★ Best day · '+x.c:lo?'Take it easy':'Good for: '+x.c));
+  const r=el('span','r');r.append(el('span','pill',x.s),el('span','chev','›'));b.append(l,r);
+  b.addEventListener('click',()=>{const open=b.getAttribute('aria-expanded')==='true';$('m-full').querySelectorAll('.dp').forEach(n=>n.remove());$('m-full').querySelectorAll('.cr').forEach(n=>n.setAttribute('aria-expanded','false'));if(!open){b.after(dayPanel(x.d));b.setAttribute('aria-expanded','true')}});
+  return b}));
+ $('m-locked').hidden=true;$('m-open').hidden=false;
+}
+function note(t){$('share-note').textContent=t;$('share-note').hidden=false}
+function buildShare(){
+ const s=$('share'),ib=(label,cls,n,fn)=>{const b=el('button','ic');b.type='button';b.title=label;b.setAttribute('aria-label',label);if(n)b.dataset.n=n;b.append(el('i',cls));b.addEventListener('click',fn);return b};
+ s.replaceChildren(ib('Instagram','fa-brands fa-instagram','instagram',()=>shareImg('Instagram')),ib('TikTok','fa-brands fa-tiktok','tiktok',()=>shareImg('TikTok')));
+ NETS.filter(n=>SITE||n[0]!=='Facebook').forEach(([name,ic,f])=>{const a=el('a','ic');a.dataset.n=ic;a.href=f(resultText,SITE);a.target='_blank';a.rel='noopener';a.title=name;a.setAttribute('aria-label','Share on '+name);a.append(el('i','fa-brands fa-'+ic));s.append(a)});
+ s.append(ib('Save image','fa-solid fa-download','',saveImg),ib('Copy','fa-solid fa-link','',copyText));
+ if(navigator.share)s.append(ib('More','fa-solid fa-share-nodes','',nativeShare));
+}
+function copyText(){const fail=()=>{const t=$('share-text');t.value=shareText;t.hidden=false;t.select();note('Select and copy the text above.')};
+ try{navigator.clipboard.writeText(shareText).then(()=>note('Copied.'),fail)}catch{fail()}}
+function wrap(g,t,x,y,w,lh){let line='';for(const word of t.split(' ')){const test=line?line+' '+word:word;if(g.measureText(test).width>w&&line){g.fillText(line,x,y);line=word;y+=lh}else line=test}g.fillText(line,x,y)}
+async function makeImg(){
+ try{await document.fonts.ready}catch{}
+ const c=document.createElement('canvas');c.width=1080;c.height=1920;const g=c.getContext('2d'),L=lastR,F="'Plus Jakarta Sans',-apple-system,'Helvetica Neue',Arial,sans-serif";
+ const G=[['#d7f3ea','#d4e6ff','#e2d9ff'],['#cfe8ff','#d8d6ff','#f0d4ff'],['#ffd9c7','#ffc7dc','#dccfff'],['#ffe0a8','#ffc2b4','#ffb3d4']][L.tier];
+ const gr=g.createLinearGradient(0,0,1080,1920);gr.addColorStop(0,G[0]);gr.addColorStop(.5,G[1]);gr.addColorStop(1,G[2]);g.fillStyle=gr;g.fillRect(0,0,1080,1920);
+ const rg=g.createRadialGradient(900,260,10,900,260,520);rg.addColorStop(0,'rgba(255,255,255,.8)');rg.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=rg;g.fillRect(0,0,1080,1100);
+ const rr=(x,y,w,h,r)=>{g.beginPath();if(g.roundRect)g.roundRect(x,y,w,h,r);else g.rect(x,y,w,h);g.fill()};
+ const ink='#1f1d3a',soft='rgba(31,29,58,.6)';
+ // logo badge
+ const lg=g.createLinearGradient(100,150,190,240);lg.addColorStop(0,'#ffb199');lg.addColorStop(.5,'#ff8fbf');lg.addColorStop(1,'#9b8cff');g.fillStyle=lg;rr(100,150,90,90,26);
+ g.fillStyle='#fff';g.beginPath();g.moveTo(145,170);g.quadraticCurveTo(149,191,170,195);g.quadraticCurveTo(149,199,145,220);g.quadraticCurveTo(141,199,120,195);g.quadraticCurveTo(141,191,145,170);g.fill();
+ g.textAlign='left';g.fillStyle=ink;g.font='800 52px '+F;g.fillText('Today’s Luck',215,212);
+ g.fillStyle=soft;g.font='600 40px '+F;g.fillText(L.date,100,420);
+ g.fillStyle=ink;g.font='800 330px '+F;g.fillText(String(L.score),86,720);
+ const w=g.measureText(String(L.score)).width;g.fillStyle='rgba(31,29,58,.5)';g.font='700 54px '+F;g.fillText('/ 100',100+w+10,720);
+ g.fillStyle=ink;g.font='800 76px '+F;g.textAlign='left';
+ {let line='',y=880;for(const word of L.h.split(' ')){const t=line?line+' '+word:word;if(g.measureText(t).width>880&&line){g.fillText(line,100,y);line=word;y+=90}else line=t}g.fillText(line,100,y)}
+ [['Lucky color',L.color],['Lucky numbers',L.nums],['Best time',L.hours],['Keyword',L.kw]].forEach(([a,b],i)=>{const x=100+(i%2)*450,y=1120+Math.floor(i/2)*200;g.fillStyle='rgba(255,255,255,.65)';rr(x,y,430,170,40);g.fillStyle=soft;g.font='600 34px '+F;g.fillText(a,x+40,y+66);g.fillStyle=ink;g.font='700 52px '+F;g.fillText(b,x+40,y+132)});
+ g.fillStyle=soft;g.font='700 38px '+F;g.fillText(SITE?SITE.replace(/^https?:\/\//,'').replace(/\/$/,''):'Your free daily horoscope',100,1780);
+ return new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error('image')),'image/png'))
+}
+function showImg(blob,msg){const url=URL.createObjectURL(blob),img=$('share-img');img.src=url;img.hidden=false;const a=el('a');a.href=url;a.download='todays-luck.png';document.body.append(a);a.click();a.remove();note(msg)}
+async function saveImg(){try{showImg(await makeImg(),'Image ready. If it did not download, press and hold the picture to save it.')}catch{note('Could not create the image on this device.')}}
+async function shareImg(app){try{const blob=await makeImg(),f=new File([blob],'todays-luck.png',{type:'image/png'});
+ if(navigator.share&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Today’s Luck',text:shareText});note(`Pick ${app} in the share menu to post it to your story.`);return}catch(e){if(e&&e.name==='AbortError')return}}
+ showImg(blob,`Save the picture, then open ${app} and post it to your story.`)}catch{note('Could not create the image on this device.')}}
+async function nativeShare(){try{const data={title:'Today’s Luck',text:shareText};
+ try{const f=new File([await makeImg()],'todays-luck.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]}))data.files=[f];else if(SITE)data.url=SITE}catch{}
+ await navigator.share(data)}catch(e){if(e&&e.name==='AbortError')return;note('Sharing is not available here.')}}
+
+// birthday entry
+const MN=['January','February','March','April','May','June','July','August','September','October','November','December'],p2=n=>String(n).padStart(2,'0');
+MN.forEach((m,i)=>$('bm').add(new Option(m,p2(i+1))));for(let d=1;d<=31;d++)$('bd').add(new Option(d,p2(d)));for(let y=new Date().getFullYear();y>=1900;y--)$('by').add(new Option(y,y));
+const val=()=>$('by').value&&$('bm').value&&$('bd').value?$('by').value+'-'+$('bm').value+'-'+$('bd').value:'';
+const setVal=v=>{const q=v.split('-');$('by').value=q[0];$('bm').value=q[1];$('bd').value=q[2]};
+function today(){const d=new Date();return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())}
+function parse(v){const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(v||'');return m&&+m[1]>=1900&&v<=today()&&new Date(+m[1],+m[2]-1,+m[3]).getDate()===+m[3]?[+m[1],+m[2],+m[3]]:null}
+function tab(p){document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.p===p)));['today','week','face'].forEach(k=>$('p-'+k).hidden=k!==p)}
+function show(b){render(b);$('res').hidden=false}
+$('form').addEventListener('submit',e=>{e.preventDefault();const v=val(),b=parse(v);
+ if(!b){$('note').textContent='Please choose a valid month, day and year.';return}
+ try{localStorage.setItem('birth',v)}catch{}
+ $('note').textContent='Your birthday stays on this device.';show(b)});
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.p)));
+
+// face reading (runs only in the browser)
+const FTYPES=[['The Leader','A strong, steady face. People look to you when a decision needs to be made.'],['The Charmer','An open, welcoming face. People relax around you within minutes.'],['The Sage','A calm, thoughtful face. Friends come to you when they need good advice.'],['The Dreamer','A soft, expressive face. Your ideas tend to run ahead of everyone else’s.'],['The Builder','A grounded, patient face. You turn plans into real, lasting results.'],['The Free Spirit','A lively, curious face. New places and new people keep finding you.']];
+const FZ=[['Forehead','Career','#4a5bd6',['In face reading, a forehead like yours points to early career luck and clear thinking.','Your forehead suggests you do your best work once you commit to one goal.','Face readers link a forehead like yours to steady promotions rather than sudden jumps.','Your forehead hints that a mentor will matter in your next career step.']],
+['Eyes','People','#e8517a',['Your eyes suggest you read people well. Trust your first impression this year.','Eyes like yours are linked to loyal friendships that last for years.','Face readers say eyes like yours draw people who want to confide in you.','Your eyes point to a warm heart that sometimes hides behind a calm look.']],
+['Nose','Money','#2fae6a',['Your nose is linked to careful saving and slow, steady wealth.','Face readers connect a nose like yours with money that comes through people you know.','Your nose suggests your best income comes from a skill you keep improving.','A nose like yours points to good luck with long-term plans for your money.']],
+['Mouth','Words','#d9a441',['Your mouth suggests your words carry weight. Speak up when it counts.','Face readers link a mouth like yours with a talent for making people laugh.','Your mouth points to honest speech that people learn to trust.','A mouth like yours is linked to good news that arrives through conversation.']],
+['Chin','Later life','#24a3b5',['Your chin suggests a comfortable, well-supported later life.','Face readers connect a chin like yours with a strong circle of family and friends.','Your chin points to patience that pays off a little more each year.','A chin like yours is linked to a home that is always full of visitors.']]];
+const FLUCK=['Your eyes','Your smile','Your forehead','Your eyebrows','Your cheeks'];
+let fFile=null;
+$('f-in').addEventListener('change',()=>{const f=$('f-in').files&&$('f-in').files[0];if(!f)return;if(!/^image\//.test(f.type)){$('f-msg').textContent='Please choose a photo file.';return}
+ fFile=f;const u=URL.createObjectURL(f);$('f-img').src=u;$('f-img').hidden=false;$('f-ph').style.display='none';$('f-pick').textContent='Change photo';$('f-go').disabled=false;$('f-msg').textContent=''});
+async function faceRead(file){
+ const url=URL.createObjectURL(file),img=new Image();await new Promise((r,j)=>{img.onload=r;img.onerror=j;img.src=url});
+ const S=96,c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d'),m=Math.min(img.width,img.height);
+ g.drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,S,S);const d=g.getImageData(0,0,S,S).data;
+ const L=i=>d[i]*.3+d[i+1]*.59+d[i+2]*.11;let h=2166136261,diff=0,n=0,sum=0;
+ for(let y=0;y<S;y++)for(let x=0;x<S;x++){const i=(y*S+x)*4,l=L(i);sum+=l;if(x>S*.2&&x<S/2){diff+=Math.abs(l-L((y*S+(S-1-x))*4));n++}if((x*3+y)%5===0){h^=Math.round(l/6);h=Math.imul(h,16777619)}}
+ const seed=h>>>0,bal=Math.max(60,Math.min(99,Math.round(100-diff/n*.9))),pk=(a,k)=>a[hsh(seed+'|'+k)%a.length];
+ return{url,type:pk(FTYPES,'t'),bal,score:Math.max(70,Math.min(99,Math.round(bal*.5+45+hsh(seed+'s')%8))),zones:FZ.map(z=>[z[0],z[1],z[2],pk(z[3],z[0])]),lucky:pk(FLUCK,'l')}
+}
+// real AI face reading: MediaPipe Face Landmarker, runs on the device
+const MP='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
+let lmk=null;
+async function getLandmarker(){if(lmk)return lmk;const m=await import(MP);const fs=await m.FilesetResolver.forVisionTasks(MP+'/wasm');
+ lmk=await m.FaceLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task'},runningMode:'IMAGE',numFaces:1});return lmk}
+function loadImg(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>res({img:i,url:u});i.onerror=rej;i.src=u})}
+const pct=x=>Math.round(x*100);
+function measure(P,iw,ih){
+ const p=i=>({x:P[i].x*iw,y:P[i].y*ih}),D=(a,b)=>{const A=p(a),B=p(b);return Math.hypot(A.x-B.x,A.y-B.y)},mid=(a,b)=>{const A=p(a),B=p(b);return{x:(A.x+B.x)/2,y:(A.y+B.y)/2}},dd=(A,B)=>Math.hypot(A.x-B.x,A.y-B.y);
+ const W=D(234,454),H=D(10,152),brow=mid(105,334),top=p(10),nb=p(2),ch=p(152);
+ const u=dd(top,brow),m=dd(brow,nb),l=dd(nb,ch),t=u+m+l;
+ const eyeW=(D(33,133)+D(362,263))/2,gap=D(133,362),open=(D(159,145)+D(386,374))/2/eyeW;
+ const tilt=((p(133).y-p(33).y)+(p(362).y-p(263).y))/2/eyeW;
+ const browH=(D(105,159)+D(334,386))/2/H,nose=D(98,327)/gap,mouthW=D(61,291),mouth=mouthW/gap,lips=D(0,17)/mouthW;
+ const corner=((p(13).y+p(14).y)/2-(p(61).y+p(291).y)/2)/mouthW,jaw=D(172,397)/W;
+ const A=p(10),B=p(152),len=dd(A,B),side=q=>((B.x-A.x)*(A.y-q.y)-(A.x-q.x)*(B.y-A.y))/len;
+ const asym=[[33,263],[133,362],[61,291],[234,454],[172,397],[105,334],[98,327]].map(([i,j])=>{const a=Math.abs(side(p(i))),b=Math.abs(side(p(j)));return Math.abs(a-b)/(a+b)}),bal=Math.max(60,Math.min(99,Math.round(100-asym.reduce((x,y)=>x+y,0)/asym.length*400)));
+ return{ratio:H/W,jaw,zones:[u/t,m/t,l/t],spacing:gap/eyeW,open,tilt,browH,nose,mouth,lips,corner,bal}
+}
+function interpret(M){
+ const r=M.ratio,z=M.zones.map(pct),f2=x=>x.toFixed(2),out=[];
+ let shape,st;
+ if(M.jaw<.74){shape='Heart-shaped face';st='A heart-shaped face points to creativity and quick thinking. Ideas come to you easily, and people enjoy your energy.'}
+ else if(r<1.25&&M.jaw>.86){shape='Square face';st='A square face points to willpower and steady leadership. You keep going when others give up.'}
+ else if(r<1.25){shape='Round face';st='A round face is linked to warmth and good relationships. People feel at ease with you, and help often comes through friends.'}
+ else if(r>1.45){shape='Long face';st='A long face is linked to ambition and careful planning. Your best results come from long-term goals.'}
+ else{shape='Oval face';st='An oval face is the classic sign of balance. You adapt quickly and get along with almost everyone.'}
+ out.push(['Face shape','#7a69c6',shape+' · length '+f2(r)+'× width',st]);
+ const zi=z.indexOf(Math.max(...z)),even=Math.max(...z)-Math.min(...z)<6;
+ out.push(['Three zones','#d9a441','Forehead '+z[0]+'% · Middle '+z[1]+'% · Lower '+z[2]+'%',even?'Your three face zones are almost equal. Face readers see this as a rare sign of balanced luck through every stage of life.':['Your forehead zone is the largest. It rules your early years and your mind: strong career luck through learning and planning.','Your middle zone is the largest. It rules your 30s and 40s: ambition and money luck build up in midlife.','Your lower zone is the largest. It rules later life: a stable home, loyal people and comfort that grows with age.'][zi]]);
+ out.push(['Eyes','#e8517a','Spacing '+f2(M.spacing)+' · openness '+f2(M.open),(M.spacing>1.15?'Your eyes are set wide apart: you see the big picture and accept people easily. ':M.spacing<.95?'Your eyes are set close together: you focus deeply and notice details others miss. ':'Your eyes are evenly spaced: a good balance of focus and open-mindedness. ')+(M.open>.3?'Large, open eyes are linked to warmth and strong feelings that draw people to you.':'Calm, narrower eyes are linked to an observant mind. You think before you act.')+(M.tilt>.05?' The outer corners lift upward, a classic sign of optimism.':'')]);
+ out.push(['Eyebrows','#4a5bd6','Brow height '+f2(M.browH*10),M.browH>.085?'Your brows sit high above your eyes: patient and easygoing, you give people room to be themselves.':'Your brows sit close to your eyes: decisive and quick to act when a chance appears.']);
+ out.push(['Nose · Money','#2fae6a','Width '+f2(M.nose)+'× eye gap',M.nose>1.1?'A wide nose is the classic money nose in face reading: strong earning power and a generous hand.':M.nose<.95?'A slim nose points to careful saving and good judgment with money.':'A balanced nose points to steady income and sensible spending.']);
+ out.push(['Mouth · Love','#e86a5a','Width '+f2(M.mouth)+'× eye gap · fullness '+f2(M.lips),(M.mouth>1.6?'A wide mouth is linked to generosity and a gift for speaking. ':M.mouth<1.35?'A smaller mouth points to careful words and a person who keeps secrets well. ':'A balanced mouth points to honest, well-timed words. ')+(M.lips>.33?'Full lips are linked to warmth and affection in love.':'Defined lips are linked to loyalty and clear promises in love.')+(M.corner>.02?' Your mouth corners turn upward, a sign of good fortune.':'')]);
+ out.push(['Jaw · Later life','#24a3b5','Jaw '+f2(M.jaw)+'× face width',M.jaw>.86?'A strong jaw points to willpower and a secure later life.':M.jaw<.74?'A tapered chin points to a lively later life full of new interests.':'A balanced jaw points to steady relationships and a calm later life.']);
+ const type=zi===0?(r>1.4?['The Sage','A thoughtful face with a strong forehead. Friends come to you for advice, and learning brings you luck.']:['The Dreamer','An expressive face with a bright forehead. Your ideas run ahead of everyone else’s.']):zi===1?(M.jaw>.84?['The Leader','A strong, steady face with a powerful middle zone. People follow you when a decision must be made.']:['The Charmer','An open, balanced face. People relax around you, and opportunities come through them.']):(M.jaw>.84?['The Builder','A grounded face with a strong lower zone. You turn plans into lasting results.']:['The Free Spirit','A lively face with a warm lower zone. New places and new people keep finding you.']);
+ const lucky=M.corner>.02?'Your smile':M.open>.3?'Your eyes':zi===0?'Your forehead':M.nose>1.1?'Your nose':'Your balanced features';
+ const score=Math.max(72,Math.min(98,Math.round(62+M.bal*.25+(even?4:0)+(M.corner>.02?3:0)+(M.tilt>.05?2:0))));
+ return{out,type,lucky,score}
+}
+function drawMesh(img,P){const cv=$('f-cv'),g=cv.getContext('2d'),iw=img.naturalWidth,ih=img.naturalHeight;
+ let x0=1,y0=1,x1=0,y1=0;P.forEach(q=>{x0=Math.min(x0,q.x);y0=Math.min(y0,q.y);x1=Math.max(x1,q.x);y1=Math.max(y1,q.y)});
+ const cx=(x0+x1)/2*iw,cy=(y0+y1)/2*ih,sz=Math.max((x1-x0)*iw,(y1-y0)*ih)*1.35;
+ g.clearRect(0,0,480,480);g.drawImage(img,cx-sz/2,cy-sz/2,sz,sz,0,0,480,480);g.fillStyle='rgba(31,29,58,.12)';g.fillRect(0,0,480,480);
+ const X=q=>(q.x*iw-(cx-sz/2))/sz*480,Y=q=>(q.y*ih-(cy-sz/2))/sz*480;
+ g.fillStyle='rgba(255,255,255,.95)';P.forEach((q,i)=>{if(i<468){g.beginPath();g.arc(X(q),Y(q),1.3,0,7);g.fill()}});
+ g.strokeStyle='rgba(255,255,255,.7)';g.lineWidth=1.5;g.setLineDash([6,5]);[(P[105].y+P[334].y)/2,P[2].y].forEach(y=>{const yy=(y*ih-(cy-sz/2))/sz*480;g.beginPath();g.moveTo(20,yy);g.lineTo(460,yy);g.stroke()});g.setLineDash([]);
+ cv.hidden=false;$('f-img2').hidden=true}
+function showFace(R,mode){$('f-type').textContent=R.type[0];$('f-desc').textContent=R.type[1];$('f-score').textContent=R.score+'/100';$('f-bal').textContent=R.bal+'/100';
+ $('f-zones').replaceChildren(...R.zones.map(([a,col,mm,t])=>{const w=el('div','area'),ic=el('span','ti');ic.style.setProperty('--c',col);ic.textContent=a[0];const x=el('div');x.append(el('b','',a));if(mm)x.append(el('span','mchip',mm));x.append(el('p','',t));w.append(ic,x);return w}));
+ $('f-lucky').textContent=R.lucky+'. Show it off today.';$('f-mode').textContent=mode;$('f-res').hidden=false;$('f-msg').textContent='';$('f-res').scrollIntoView({block:'start'})}
+$('f-go').addEventListener('click',async()=>{if(!fFile)return;$('f-go').disabled=true;
+ let L=null;try{$('f-msg').textContent=lmk?'Reading your face…':'Loading the AI face model…';L=await getLandmarker()}catch{L=null}
+ try{
+  if(L){$('f-msg').textContent='Reading your face…';const {img}=await loadImg(fFile);const res=L.detect(img),P=res&&res.faceLandmarks&&res.faceLandmarks[0];
+   if(!P){$('f-msg').textContent='No face found. Try a clear photo facing the camera, in good light.';$('f-go').disabled=false;return}
+   const M=measure(P,img.naturalWidth,img.naturalHeight),I=interpret(M);drawMesh(img,P);
+   showFace({type:I.type,score:I.score,bal:M.bal,zones:I.out,lucky:I.lucky},'AI found 478 face points and measured your proportions on this device.')}
+  else{const r=await faceRead(fFile);$('f-img2').src=r.url;$('f-img2').hidden=false;$('f-cv').hidden=true;
+   showFace({type:r.type,score:r.score,bal:r.bal,zones:r.zones.map(([a,b,col,t])=>[a+' · '+b,col,'',t]),lucky:r.lucky},'The AI model could not load here, so this is a basic reading. On the live site the AI measures your face.')}
+ }catch{$('f-msg').textContent='Could not read this photo. Try another one.'}
+ $('f-go').disabled=false});
+$('f-again').addEventListener('click',()=>{$('f-res').hidden=true;$('f-in').value='';$('f-in').click()});
+
+// unlock (preview)
+const PAY_URL='';
+function closePay(){$('pay').hidden=true;$('m-buy').focus()}
+$('m-buy').addEventListener('click',()=>{if(PAY_URL){window.open(PAY_URL,'_blank','noopener');return}$('pay').hidden=false;$('pay-go').focus()});
+$('pay-x').addEventListener('click',closePay);
+$('pay').addEventListener('click',e=>{if(e.target===$('pay'))closePay()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('pay').hidden)closePay()});
+$('pay-go').addEventListener('click',()=>{$('pay').hidden=true;unlocked=true;showFull();$('m-hero').scrollIntoView({block:'start'})});
+$('m-relock').addEventListener('click',e=>{e.preventDefault();unlocked=false;$('m-locked').hidden=false;$('m-open').hidden=true});
+
+let saved=null;try{saved=localStorage.getItem('birth')}catch{}
+const sb=parse(saved);if(sb){setVal(saved);show(sb)}
+}
+</script>
+</body>
+</html>
