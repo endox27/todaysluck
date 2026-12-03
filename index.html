@@ -88,7 +88,7 @@ select{font:inherit;font-size:16px;font-weight:600;appearance:none;-webkit-appea
 .ic[data-n=instagram]{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%)}
 .ic[data-n=tiktok],.ic[data-n=x-twitter],.ic[data-n=threads]{background:#000}
 .ic[data-n=whatsapp]{background:#25d366}.ic[data-n=facebook-f]{background:#1877f2}.ic[data-n=reddit-alien]{background:#ff4500}.ic[data-n=telegram]{background:#26a5e4}
-#share-img{display:block;width:180px;margin:0 auto;border-radius:14px}
+#share-img{display:block;width:240px;-webkit-touch-callout:default;margin:0 auto;border-radius:14px}
 #share-text{width:100%;font:inherit;font-size:15px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px}
 
 /* 7 days */
@@ -181,7 +181,7 @@ header p,.note,.cap,footer,footer a{color:rgba(255,255,255,.72)}
 <header>
 <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb199"/><stop offset=".5" stop-color="#ff8fbf"/><stop offset="1" stop-color="#9b8cff"/></linearGradient></defs><rect width="30" height="30" rx="9" fill="url(#lg)"/><path d="M15 6.5c.9 4.6 2.4 6.1 7 7-4.6.9-6.1 2.4-7 7-.9-4.6-2.4-6.1-7-7 4.6-.9 6.1-2.4 7-7z" fill="#fff"/></svg>
 <h1>Today’s Luck</h1>
-<p>Free daily horoscope</p>
+<p>Your free daily luck</p>
 </header>
 
 <section id="entry">
@@ -405,8 +405,36 @@ function buildShare(){
 function copyText(){const fail=()=>{const t=$('share-text');t.value=shareText;t.hidden=false;t.select();note('Select and copy the text above.')};
  try{navigator.clipboard.writeText(shareText).then(()=>note('Copied.'),fail)}catch{fail()}}
 function wrap(g,t,x,y,w,lh){let line='';for(const word of t.split(' ')){const test=line?line+' '+word:word;if(g.measureText(test).width>w&&line){g.fillText(line,x,y);line=word;y+=lh}else line=test}g.fillText(line,x,y)}
+// Seasonal share cards: one theme per month. December = Christmas; other months use the default card for now.
+const CARD_THEMES={11:'xmas'};
+function cardTheme(){return CARD_THEMES[new Date().getMonth()]||''}
+function drawXmas(g,L,F){
+ const W=1080,H=1920,rr=(x,y,w,h,r)=>{g.beginPath();if(g.roundRect)g.roundRect(x,y,w,h,r);else g.rect(x,y,w,h);g.fill()};
+ const bg=g.createLinearGradient(0,0,W*.4,H);bg.addColorStop(0,'#0e3b2c');bg.addColorStop(.55,'#145a3f');bg.addColorStop(1,'#8c1730');g.fillStyle=bg;g.fillRect(0,0,W,H);
+ const glow=g.createRadialGradient(820,330,10,820,330,620);glow.addColorStop(0,'rgba(255,214,120,.35)');glow.addColorStop(1,'rgba(255,214,120,0)');g.fillStyle=glow;g.fillRect(0,0,W,1100);
+ let sd=L.score*97+13;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+ for(let i=0;i<140;i++){const x=rnd()*W,y=rnd()*H,r=1.5+rnd()*5;g.fillStyle=`rgba(255,255,255,${.25+rnd()*.6})`;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+ // hanging ornaments
+ [[770,150,'#e23b4e'],[880,250,'#f3c74f'],[985,120,'#f4f1ea']].forEach(([x,len,c])=>{g.strokeStyle='rgba(243,199,79,.8)';g.lineWidth=4;g.beginPath();g.moveTo(x,0);g.lineTo(x,len);g.stroke();
+  g.fillStyle='#d9b247';rr(x-14,len-6,28,22,6);const o=g.createRadialGradient(x-18,len+52,6,x,len+68,58);o.addColorStop(0,'#fff');o.addColorStop(.25,c);o.addColorStop(1,'rgba(0,0,0,.35)');g.fillStyle=o;g.beginPath();g.arc(x,len+70,56,0,7);g.fill()});
+ const gold='#f3d27a',white='#ffffff',soft='rgba(255,255,255,.72)';
+ // logo
+ const lg=g.createLinearGradient(100,150,190,240);lg.addColorStop(0,'#f3d27a');lg.addColorStop(1,'#e23b4e');g.fillStyle=lg;rr(100,150,90,90,26);
+ g.fillStyle='#fff';g.beginPath();g.moveTo(145,170);g.quadraticCurveTo(149,191,170,195);g.quadraticCurveTo(149,199,145,220);g.quadraticCurveTo(141,199,120,195);g.quadraticCurveTo(141,191,145,170);g.fill();
+ g.textAlign='left';g.fillStyle=white;g.font='800 52px '+F;g.fillText('Today’s Luck',215,212);
+ g.fillStyle=gold;g.font='700 40px '+F;g.fillText('Merry Christmas  ·  '+L.date,100,420);
+ g.save();g.shadowColor='rgba(0,0,0,.35)';g.shadowBlur=30;g.fillStyle=white;g.font='800 330px '+F;g.fillText(String(L.score),86,720);g.restore();
+ const w=g.measureText(String(L.score)).width;g.font='800 330px '+F;const w2=g.measureText(String(L.score)).width;g.fillStyle=gold;g.font='700 54px '+F;g.fillText('/ 100',100+w2+10,720);
+ g.fillStyle=white;g.font='800 76px '+F;{let line='',y=880;for(const word of L.h.split(' ')){const t=line?line+' '+word:word;if(g.measureText(t).width>880&&line){g.fillText(line,100,y);line=word;y+=90}else line=t}g.fillText(line,100,y)}
+ [['Lucky color',L.color],['Lucky numbers',L.nums],['Best time',L.hours],['Keyword',L.kw]].forEach(([a,b],i)=>{const x=100+(i%2)*450,y=1100+Math.floor(i/2)*200;g.fillStyle='rgba(255,255,255,.13)';rr(x,y,430,170,40);g.strokeStyle='rgba(243,210,122,.45)';g.lineWidth=2;g.beginPath();if(g.roundRect)g.roundRect(x,y,430,170,40);g.stroke();g.fillStyle=gold;g.font='600 34px '+F;g.fillText(a,x+40,y+66);g.fillStyle=white;g.font='700 52px '+F;g.fillText(b,x+40,y+132)});
+ // snowy hill with trees
+ g.fillStyle='#f6f8fb';g.beginPath();g.moveTo(0,1720);g.quadraticCurveTo(300,1610,600,1690);g.quadraticCurveTo(860,1755,W,1660);g.lineTo(W,H);g.lineTo(0,H);g.fill();
+ [[860,1705,.62],[960,1690,.48],[780,1715,.42]].forEach(([x,y,k])=>{g.fillStyle='#145a3f';for(let t=0;t<3;t++){const ww=(150-t*34)*k,top=y-(90+t*70)*k;g.beginPath();g.moveTo(x,top-60*k);g.lineTo(x+ww/2,top+40*k);g.lineTo(x-ww/2,top+40*k);g.fill()}g.fillStyle=gold;g.beginPath();g.arc(x,y-(90+2*70)*k-62*k,12*k,0,7);g.fill()});
+ g.fillStyle='#145a3f';g.font='700 38px '+F;g.fillText(SITE?SITE.replace(/^https?:\/\//,'').replace(/\/$/,''):'Your free daily luck',100,1820);
+}
 async function makeImg(){
  try{await document.fonts.ready}catch{}
+ if(cardTheme()==='xmas'){const c=document.createElement('canvas');c.width=1080;c.height=1920;drawXmas(c.getContext('2d'),lastR,"'Plus Jakarta Sans',-apple-system,'Helvetica Neue',Arial,sans-serif");return new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error('image')),'image/png'))}
  const c=document.createElement('canvas');c.width=1080;c.height=1920;const g=c.getContext('2d'),L=lastR,F="'Plus Jakarta Sans',-apple-system,'Helvetica Neue',Arial,sans-serif";
  const G=[['#d7f3ea','#d4e6ff','#e2d9ff'],['#cfe8ff','#d8d6ff','#f0d4ff'],['#ffd9c7','#ffc7dc','#dccfff'],['#ffe0a8','#ffc2b4','#ffb3d4']][L.tier];
  const gr=g.createLinearGradient(0,0,1080,1920);gr.addColorStop(0,G[0]);gr.addColorStop(.5,G[1]);gr.addColorStop(1,G[2]);g.fillStyle=gr;g.fillRect(0,0,1080,1920);
@@ -423,11 +451,17 @@ async function makeImg(){
  g.fillStyle=ink;g.font='800 76px '+F;g.textAlign='left';
  {let line='',y=880;for(const word of L.h.split(' ')){const t=line?line+' '+word:word;if(g.measureText(t).width>880&&line){g.fillText(line,100,y);line=word;y+=90}else line=t}g.fillText(line,100,y)}
  [['Lucky color',L.color],['Lucky numbers',L.nums],['Best time',L.hours],['Keyword',L.kw]].forEach(([a,b],i)=>{const x=100+(i%2)*450,y=1120+Math.floor(i/2)*200;g.fillStyle='rgba(255,255,255,.65)';rr(x,y,430,170,40);g.fillStyle=soft;g.font='600 34px '+F;g.fillText(a,x+40,y+66);g.fillStyle=ink;g.font='700 52px '+F;g.fillText(b,x+40,y+132)});
- g.fillStyle=soft;g.font='700 38px '+F;g.fillText(SITE?SITE.replace(/^https?:\/\//,'').replace(/\/$/,''):'Your free daily horoscope',100,1780);
+ g.fillStyle=soft;g.font='700 38px '+F;g.fillText(SITE?SITE.replace(/^https?:\/\//,'').replace(/\/$/,''):'Your free daily luck',100,1780);
  return new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error('image')),'image/png'))
 }
 function showImg(blob,msg){const url=URL.createObjectURL(blob),img=$('share-img');img.src=url;img.hidden=false;const a=el('a');a.href=url;a.download='todays-luck.png';document.body.append(a);a.click();a.remove();note(msg)}
-async function saveImg(){try{showImg(await makeImg(),'Image ready. If it did not download, press and hold the picture to save it.')}catch{note('Could not create the image on this device.')}}
+const PHONE=matchMedia('(pointer:coarse)').matches;
+function showOnly(blob,msg){const img=$('share-img');img.src=URL.createObjectURL(blob);img.hidden=false;note(msg)}
+async function saveImg(){try{const blob=await makeImg();
+ if(PHONE){const f=new File([blob],'todays-luck.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});note('Tap “Save Image” (iPhone) or “Save to Photos/Gallery” to keep it in your photos.');return}catch(e){if(e&&e.name==='AbortError'){showOnly(blob,'Press and hold the picture below to save it to your photos.');return}}}
+  showOnly(blob,'Press and hold the picture below and choose “Save to Photos”.');return}
+ showImg(blob,'Image saved to your downloads.')}catch{note('Could not create the image on this device.')}}
 async function shareImg(app){try{const blob=await makeImg(),f=new File([blob],'todays-luck.png',{type:'image/png'});
  if(navigator.share&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Today’s Luck',text:shareText});note(`Pick ${app} in the share menu to post it to your story.`);return}catch(e){if(e&&e.name==='AbortError')return}}
  showImg(blob,`Save the picture, then open ${app} and post it to your story.`)}catch{note('Could not create the image on this device.')}}
