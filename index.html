@@ -237,7 +237,7 @@ footer a{color:var(--sub)}
 <p class="mini" id="m-range"></p>
 <h3>Your next 7 days</h3>
 <p>A full reading for each day, plus your best day to make a move.</p>
-<div id="m-locked"><button type="button" class="buy" id="m-buy">Unlock 7 days for $3</button><p class="fine">One-time purchase</p></div>
+<div id="m-locked"><button type="button" class="buy" id="m-buy">Unlock 7 days for $2.99</button><p class="fine">One-time purchase</p></div>
 <div id="m-open" hidden><div id="m-full" style="text-align:left;margin-top:12px"></div><p class="fine">Preview of the unlocked view. <a href="#" id="m-relock">Show locked view</a></p></div>
 </div>
 </section>
@@ -249,11 +249,11 @@ footer a{color:var(--sub)}
 <div class="modal" id="pay" hidden role="dialog" aria-modal="true" aria-labelledby="pay-h">
 <div class="sheet">
 <h2 id="pay-h">Your next 7 days</h2>
-<p class="price">$3</p>
+<p class="price">$2.99</p>
 <ul class="perks"><li>A full reading for each of the next 7 days</li><li>Money, love, work and health for every day</li><li>Your best day to make a move</li><li>The day to take it easy</li></ul>
-<button type="button" class="buy" id="pay-go">Pay $3</button>
+<button type="button" class="buy" id="pay-go">Pay $2.99</button>
 <button type="button" class="ghostb" id="pay-x">Not now</button>
-<p class="fine" id="pay-fine">Secure checkout. Sales tax is handled by our payment partner.</p>
+<p class="fine" id="pay-fine">Secure checkout with PayPal. Pay with PayPal, Apple Pay or a card.</p>
 </div>
 </div>
 
@@ -500,8 +500,8 @@ $('f-go').addEventListener('click',async()=>{if(!fFile)return;$('f-go').disabled
 $('f-again').addEventListener('click',()=>{$('f-res').hidden=true;$('f-in').value='';$('f-in').click()});
 
 // unlock (preview)
-// Paste the Polar checkout link here. In Polar, set the success URL to: https://endox27.github.io/todaysluck/?paid={CHECKOUT_ID}
-const PAY_URL='';
+// PayPal payment link. Its auto-return URL is https://endox27.github.io/todaysluck/?paid=paypal-7days
+const PAY_URL='https://www.paypal.com/ncp/payment/YYX8GZ4BT3RKJ';
 function closePay(){$('pay').hidden=true;$('m-buy').focus()}
 $('m-buy').addEventListener('click',()=>{$('pay').hidden=false;$('pay-go').focus()});
 if(!PAY_URL)$('pay-fine').textContent='Preview mode: no payment is taken.';
