@@ -204,8 +204,8 @@ footer a{color:var(--sub)}
 
 <section id="p-face" hidden>
 <div class="paper face">
-<h3>AI face reading</h3>
-<p>Upload a selfie. AI measures your face and reads it the way traditional face readers do.</p>
+<h3>Face reading</h3>
+<p>Upload a selfie. We measure your face and read it the way traditional face readers do.</p>
 <label class="upl" for="f-in">
 <span class="ring"><img id="f-img" alt="Your selfie" hidden><svg id="f-ph" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#8a86a8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
 <span class="pick" id="f-pick">Take or choose a selfie</span>
@@ -217,7 +217,7 @@ footer a{color:var(--sub)}
 </div>
 <div id="f-res" hidden>
 <article class="fc frc">
-<canvas id="f-cv" class="fcv" width="480" height="480" role="img" aria-label="Your selfie with the face points the AI found" hidden></canvas><img id="f-img2" alt="Your selfie" class="fph" hidden>
+<canvas id="f-cv" class="fcv" width="480" height="480" role="img" aria-label="Your selfie with the points found on your face" hidden></canvas><img id="f-img2" alt="Your selfie" class="fph" hidden>
 <p class="date" style="margin-top:14px">Your face type</p>
 <h2 id="f-type"></h2>
 <p class="ftx" id="f-desc"></p>
@@ -487,14 +487,14 @@ function showFace(R,mode){$('f-type').textContent=R.type[0];$('f-desc').textCont
  $('f-zones').replaceChildren(...R.zones.map(([a,col,mm,t])=>{const w=el('div','area'),ic=el('span','ti');ic.style.setProperty('--c',col);ic.textContent=a[0];const x=el('div');x.append(el('b','',a));if(mm)x.append(el('span','mchip',mm));x.append(el('p','',t));w.append(ic,x);return w}));
  $('f-lucky').textContent=R.lucky+'. Show it off today.';$('f-mode').textContent=mode;$('f-res').hidden=false;$('f-msg').textContent='';$('f-res').scrollIntoView({block:'start'})}
 $('f-go').addEventListener('click',async()=>{if(!fFile)return;$('f-go').disabled=true;
- let L=null;try{$('f-msg').textContent=lmk?'Reading your face…':'Loading the AI face model…';L=await getLandmarker()}catch{L=null}
+ let L=null;try{$('f-msg').textContent=lmk?'Reading your face…':'Getting ready…';L=await getLandmarker()}catch{L=null}
  try{
   if(L){$('f-msg').textContent='Reading your face…';const {img}=await loadImg(fFile);const res=L.detect(img),P=res&&res.faceLandmarks&&res.faceLandmarks[0];
    if(!P){$('f-msg').textContent='No face found. Try a clear photo facing the camera, in good light.';$('f-go').disabled=false;return}
    const M=measure(P,img.naturalWidth,img.naturalHeight),I=interpret(M);drawMesh(img,P);
-   showFace({type:I.type,score:I.score,bal:M.bal,zones:I.out,lucky:I.lucky},'AI found 478 face points and measured your proportions on this device.')}
+   showFace({type:I.type,score:I.score,bal:M.bal,zones:I.out,lucky:I.lucky},'We found 478 points on your face and measured your proportions on this device.')}
   else{const r=await faceRead(fFile);$('f-img2').src=r.url;$('f-img2').hidden=false;$('f-cv').hidden=true;
-   showFace({type:r.type,score:r.score,bal:r.bal,zones:r.zones.map(([a,b,col,t])=>[a+' · '+b,col,'',t]),lucky:r.lucky},'The AI model could not load here, so this is a basic reading. On the live site the AI measures your face.')}
+   showFace({type:r.type,score:r.score,bal:r.bal,zones:r.zones.map(([a,b,col,t])=>[a+' · '+b,col,'',t]),lucky:r.lucky},'The face reader could not load, so this is a basic reading. Try again on a stable connection.')}
  }catch{$('f-msg').textContent='Could not read this photo. Try another one.'}
  $('f-go').disabled=false});
 $('f-again').addEventListener('click',()=>{$('f-res').hidden=true;$('f-in').value='';$('f-in').click()});
