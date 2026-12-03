@@ -129,6 +129,8 @@ select{font:inherit;font-size:16px;font-weight:600;appearance:none;-webkit-appea
 /* pay popup */
 .modal{position:fixed;inset:0;background:rgba(31,29,58,.4);display:flex;align-items:center;justify-content:center;padding:20px;z-index:20}
 .sheet{width:100%;max-width:360px;background:var(--card);border-radius:26px;padding:26px 22px 14px;text-align:center;display:flex;flex-direction:column;gap:12px;box-shadow:0 30px 70px rgba(31,29,58,.35)}
+.sheet{max-height:92vh;overflow-y:auto}
+.ppbox{min-height:0;margin-top:4px}
 .sheet h2{font-size:22px;font-weight:800}
 .price{font-size:52px;font-weight:800;letter-spacing:-.04em;line-height:1}
 .perks{list-style:none;margin:0;padding:0;text-align:left;display:flex;flex-direction:column;gap:8px;font-size:15px}
@@ -251,7 +253,9 @@ footer a{color:var(--sub)}
 <h2 id="pay-h">Your next 7 days</h2>
 <p class="price">$2.99</p>
 <ul class="perks"><li>A full reading for each of the next 7 days</li><li>Money, love, work and health for every day</li><li>Your best day to make a move</li><li>The day to take it easy</li></ul>
-<button type="button" class="buy" id="pay-go">Pay $2.99</button>
+<div id="pp-box" class="ppbox"></div>
+<p class="fine" id="pp-wait">Loading secure checkout…</p>
+<button type="button" class="buy" id="pay-go" hidden>Pay $2.99 on PayPal</button>
 <button type="button" class="ghostb" id="pay-x">Not now</button>
 <p class="fine" id="pay-fine">Secure checkout with PayPal. Pay with PayPal, Apple Pay or a card.</p>
 </div>
@@ -503,7 +507,12 @@ $('f-again').addEventListener('click',()=>{$('f-res').hidden=true;$('f-in').valu
 // PayPal payment link. Its auto-return URL is https://endox27.github.io/todaysluck/?paid=paypal-7days
 const PAY_URL='https://www.paypal.com/ncp/payment/YYX8GZ4BT3RKJ';
 function closePay(){$('pay').hidden=true;$('m-buy').focus()}
-$('m-buy').addEventListener('click',()=>{$('pay').hidden=false;$('pay-go').focus()});
+const PP_SRC='https://www.paypal.com/sdk/js?client-id=BAAujF2Ek_0Fe1DikR0E2vm8n7qZwZteCl7RiPodgS5TDSLqKt035oiKij0lUB1yJHWXIrh1FnWQHPJDMA&components=hosted-buttons&disable-funding=venmo&currency=USD',PP_ID='YYX8GZ4BT3RKJ';let ppState=0;
+function ppFail(){ppState=2;$('pp-wait').hidden=true;$('pay-go').hidden=false}
+function loadPP(){if(ppState)return;ppState=1;const sc=document.createElement('script');sc.src=PP_SRC;
+ sc.onload=()=>{try{Promise.resolve(window.paypal.HostedButtons({hostedButtonId:PP_ID}).render('#pp-box')).then(()=>{$('pp-wait').hidden=true}).catch(ppFail)}catch(e){ppFail()}};
+ sc.onerror=ppFail;document.head.append(sc);setTimeout(()=>{if(ppState===1&&!$('pp-box').children.length)ppFail()},12000)}
+$('m-buy').addEventListener('click',()=>{$('pay').hidden=false;try{localStorage.setItem('pendingPay',String(Date.now()))}catch{}if(PAY_URL)loadPP();else{$('pp-wait').hidden=true;$('pay-go').hidden=false;$('pay-go').textContent='Unlock (preview)'}$('pay-x').focus()});
 if(!PAY_URL)$('pay-fine').textContent='Preview mode: no payment is taken.';
 $('pay-x').addEventListener('click',closePay);
 $('pay').addEventListener('click',e=>{if(e.target===$('pay'))closePay()});
