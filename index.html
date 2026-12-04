@@ -236,6 +236,7 @@ html.xmas,html.xmas body{background:#3f5fc4}
 .pnl .ic{width:54px;height:54px;font-size:21px}
 .pnl .note{color:#ffe3a3;margin:10px 6px 0}
 .pnl #share-img{width:180px;margin:10px auto 0}
+.safe{display:flex;align-items:center;justify-content:center;gap:7px;width:max-content;max-width:100%;margin:10px auto 2px;padding:7px 14px;border-radius:999px;background:#e6f6ee;color:#146c43;font-size:13.5px;font-weight:700}
 </style>
 <meta name="google-adsense-account" content="ca-pub-9174877581329975">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9174877581329975" crossorigin="anonymous"></script>
@@ -317,7 +318,8 @@ html.xmas,html.xmas body{background:#3f5fc4}
 <span class="pick" id="f-pick">Take or choose a selfie</span>
 </label>
 <input type="file" id="f-in" accept="image/*" capture="user" class="sr">
-<p class="fine">Face the camera in good light. Your photo stays on this device. It is never uploaded or saved.</p>
+<p class="safe"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>No worries: your photo is never saved or uploaded.</p>
+<p class="fine">Face the camera in good light.</p>
 <button type="button" class="buy" id="f-go" disabled>Read my face</button>
 <p class="fine" id="f-msg" aria-live="polite"></p>
 </div>
