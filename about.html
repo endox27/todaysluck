@@ -6,7 +6,7 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   // Owner's own visits are not counted: open the site once with ?owner=1 on each of your devices (?owner=0 undoes it).
-  (function(){try{var q=location.search;if(q.indexOf('owner=1')>-1)localStorage.setItem('tl_owner','1');if(q.indexOf('owner=0')>-1)localStorage.removeItem('tl_owner');if(localStorage.getItem('tl_owner')==='1')return}catch(e){}
+  (function(){try{var q=location.search;var Y='; path=/; max-age=315360000; SameSite=Lax';if(q.indexOf('owner=1')>-1){localStorage.setItem('tl_owner','1');document.cookie='tl_owner=1'+Y}if(q.indexOf('owner=0')>-1){localStorage.removeItem('tl_owner');document.cookie='tl_owner=; path=/; max-age=0'}var o=localStorage.getItem('tl_owner')==='1'||/(^|; )tl_owner=1/.test(document.cookie);if(o){localStorage.setItem('tl_owner','1');document.cookie='tl_owner=1'+Y;return}}catch(e){}
   var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-MBZ653HR';document.head.appendChild(s)})();
 </script><meta name="description" content="What Today’s Luck is and how the readings work.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">

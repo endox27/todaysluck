@@ -10,7 +10,7 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   // Owner's own visits are not counted: open the site once with ?owner=1 on each of your devices (?owner=0 undoes it).
-  (function(){try{var q=location.search;if(q.indexOf('owner=1')>-1)localStorage.setItem('tl_owner','1');if(q.indexOf('owner=0')>-1)localStorage.removeItem('tl_owner');if(localStorage.getItem('tl_owner')==='1')return}catch(e){}
+  (function(){try{var q=location.search;var Y='; path=/; max-age=315360000; SameSite=Lax';if(q.indexOf('owner=1')>-1){localStorage.setItem('tl_owner','1');document.cookie='tl_owner=1'+Y}if(q.indexOf('owner=0')>-1){localStorage.removeItem('tl_owner');document.cookie='tl_owner=; path=/; max-age=0'}var o=localStorage.getItem('tl_owner')==='1'||/(^|; )tl_owner=1/.test(document.cookie);if(o){localStorage.setItem('tl_owner','1');document.cookie='tl_owner=1'+Y;return}}catch(e){}
   var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-MBZ653HR';document.head.appendChild(s)})();
 </script>
 <meta name="description" content="Your free daily horoscope. Enter your birthday and see today's luck for money, love, work and health.">
@@ -829,6 +829,6 @@ let saved=null;try{saved=localStorage.getItem('birth')}catch{}
 const sb=parse(saved);if(sb){setVal(saved);show(sb)}
 }
 </script>
-<script>try{if(localStorage.getItem('tl_owner')==='1'){var h=document.querySelector('header'),sel=document.createElement('select');sel.className='lang';sel.setAttribute('data-noi18n','');sel.setAttribute('aria-label','Language');[['en','EN'],['ko','한국어'],['zh-Hant','繁中'],['zh-Hans','简中']].forEach(function(o){sel.add(new Option(o[1],o[0]))});sel.value=window.LANG||'en';sel.onchange=function(){setLang(sel.value)};h.appendChild(sel)}}catch(e){}</script>
+<script>try{(function(){var h1=document.querySelector('header h1'),n=0,t;if(h1)h1.addEventListener('click',function(){n++;clearTimeout(t);t=setTimeout(function(){n=0},1500);if(n>=5){n=0;var on=!(localStorage.getItem('tl_owner')==='1'||/(^|; )tl_owner=1/.test(document.cookie));if(on){localStorage.setItem('tl_owner','1');document.cookie='tl_owner=1; path=/; max-age=315360000; SameSite=Lax'}else{localStorage.removeItem('tl_owner');localStorage.removeItem('tl_lang');document.cookie='tl_owner=; path=/; max-age=0'}location.reload()}})})();if(localStorage.getItem('tl_owner')==='1'||/(^|; )tl_owner=1/.test(document.cookie)){var h=document.querySelector('header'),sel=document.createElement('select');sel.className='lang';sel.setAttribute('data-noi18n','');sel.setAttribute('aria-label','Language');[['en','EN'],['ko','한국어'],['zh-Hant','繁中'],['zh-Hans','简中']].forEach(function(o){sel.add(new Option(o[1],o[0]))});sel.value=window.LANG||'en';sel.onchange=function(){setLang(sel.value)};h.appendChild(sel)}}catch(e){}</script>
 </body>
 </html>
