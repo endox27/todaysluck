@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Today’s Luck</title>
+<script src="i18n.js"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -37,8 +38,8 @@ a{color:var(--accent)}
 :focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:2px}
 header{display:flex;align-items:center;gap:10px}
 header svg{flex:none}
-header h1{font-size:22px;font-weight:800}
-header p{margin-left:auto;font-size:13px;color:var(--sub)}
+header h1{font-size:22px;font-weight:800;white-space:nowrap}
+header p{margin-left:auto;font-size:13px;color:var(--sub);white-space:nowrap}
 
 /* birthday */
 .dob{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.2fr);gap:8px;background:var(--card);border-radius:20px;padding:10px;box-shadow:0 1px 2px rgba(31,29,58,.05)}
@@ -239,6 +240,8 @@ html.xmas,html.xmas body{background:#3f5fc4}
 .pnl .note{color:#ffe3a3;margin:10px 6px 0}
 .pnl #share-img{width:180px;margin:10px auto 0}
 .safe{display:flex;align-items:center;justify-content:center;gap:7px;width:max-content;max-width:100%;margin:10px auto 2px;padding:7px 14px;border-radius:999px;background:#e6f6ee;color:#146c43;font-size:13.5px;font-weight:700}
+.lang{flex:0 0 auto!important;width:auto!important;min-width:0!important;min-height:0!important;height:auto!important;margin:0!important;font-size:12px!important;appearance:none;-webkit-appearance:none;font:600 12px/1 inherit;font-family:inherit;color:#fff;background:rgba(255,255,255,.16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='white' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") no-repeat right 9px center;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 24px 7px 11px;cursor:pointer}
+.lang option{color:#222}
 </style>
 <meta name="google-adsense-account" content="ca-pub-9174877581329975">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9174877581329975" crossorigin="anonymous"></script>
@@ -249,6 +252,7 @@ html.xmas,html.xmas body{background:#3f5fc4}
 <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb199"/><stop offset=".5" stop-color="#ff8fbf"/><stop offset="1" stop-color="#9b8cff"/></linearGradient></defs><rect width="30" height="30" rx="9" fill="url(#lg)"/><path d="M15 6.5c.9 4.6 2.4 6.1 7 7-4.6.9-6.1 2.4-7 7-.9-4.6-2.4-6.1-7-7 4.6-.9 6.1-2.4 7-7z" fill="#fff"/></svg>
 <h1>Today’s Luck</h1>
 <p>Your free daily luck</p>
+<label class="sr" for="lang">Language</label><select id="lang" class="lang" data-noi18n onchange="setLang(this.value)"><option value="en">EN</option><option value="ko">한국어</option><option value="zh-Hant">繁中</option><option value="zh-Hans">简中</option></select>
 </header>
 
 <section id="entry">
@@ -378,7 +382,7 @@ html.xmas,html.xmas body{background:#3f5fc4}
 })();
 
 {
-const $=id=>document.getElementById(id);
+const $=id=>document.getElementById(id),T=window.T||(s=>s),LOC=window.LOC||'en-US';
 const AREAS=['money','love','work','health'];
 const isXmas=(d=>d.getMonth()===11||(d.getMonth()===0&&d.getDate()<=6))(new Date()),XT=[['#6a2c91','#230d3f'],['#1e4fa8','#0a1a4a'],['#1f8a55','#08361f'],['#d7263d','#6e0816']];
 const TIERS=[['#8e78ff','#4a4fd8'],['#36d1dc','#5b86e5'],['#ff6cab','#7366ff'],['#ffb347','#ff5f6d']],tierOf=s=>s>=85?3:s>=75?2:s>=65?1:0;
@@ -427,9 +431,9 @@ function daily(birth,day){
  return o
 }
 const colorNode=c=>{const s=el('span'),d=el('span','dot');d.style.background=c[1];s.append(d,c[0]);return s};
-const fmtL=d=>d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
-const fmtS=d=>d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
-const fmtD=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+const fmtL=d=>d.toLocaleDateString(LOC,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+const fmtS=d=>d.toLocaleDateString(LOC,{weekday:'short',month:'short',day:'numeric'});
+const fmtD=d=>d.toLocaleDateString(LOC,{month:'short',day:'numeric'});
 
 let curBirth=null,allM=[],unlocked=false,lastR=null,resultText='',shareText='';
 const SITE=(location.protocol==='https:'&&!/claude/.test(location.hostname))?location.origin+location.pathname:'';
@@ -444,7 +448,7 @@ function render(birth){
  AREAS.forEach(k=>$('t-'+k).textContent=o[k]);$('t-adv').textContent=o.advice;
  // week
  const ws=new Date(now.getFullYear(),now.getMonth(),now.getDate()-now.getDay()),days=[0,1,2,3,4,5,6].map(i=>new Date(ws.getFullYear(),ws.getMonth(),ws.getDate()+i)),sc=days.map(d=>read(birth,d).score),avg=sc.reduce((a,b)=>a+b,0)/7;
- const wk=birth.join('-')+'|w'+ws.getFullYear()+'-'+(ws.getMonth()+1)+'-'+ws.getDate(),wp=(arr,tag)=>arr[hsh(wk+'|'+tag)%arr.length],W=wp(WEEK[avg>=78.1?0:avg>=76.4?1:avg>=75?2:3],'h'),wd=d=>d.toLocaleDateString('en-US',{weekday:'long'});
+ const wk=birth.join('-')+'|w'+ws.getFullYear()+'-'+(ws.getMonth()+1)+'-'+ws.getDate(),wp=(arr,tag)=>arr[hsh(wk+'|'+tag)%arr.length],W=wp(WEEK[avg>=78.1?0:avg>=76.4?1:avg>=75?2:3],'h'),wd=d=>d.toLocaleDateString(LOC,{weekday:'long'});
  $('w-range').textContent=fmtD(days[0])+' – '+fmtD(days[6]);$('w-head').textContent=W.h;$('w-sum').textContent=W.s;
  $('w-kw').textContent=wp(KEYWORDS,'wkw');$('w-avg').textContent=Math.round(avg)+' / 100';
  AREAS.forEach(k=>$('w-'+k).textContent=wp(WTIPS[k],k));
@@ -454,8 +458,8 @@ function render(birth){
  $('m-range').textContent=fmtD(allM[0].d)+' – '+fmtD(allM[6].d);
  if(unlocked)showFull();
  // share
- resultText=`My luck today: ${o.score}/100. ${o.h}. Keyword: ${o.kw}.`;shareText=withU(resultText,SITE);
- lastR={tier:tierOf(o.score),hours:o.hours,score:o.score,h:o.h,kw:o.kw,color:o.color[0],nums:o.nums,date:now.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})};
+ resultText=T(`My luck today: ${o.score}/100. ${o.h}. Keyword: ${o.kw}.`);shareText=withU(resultText,SITE);
+ lastR={tier:tierOf(o.score),hours:T(o.hours),score:o.score,h:T(o.h),kw:T(o.kw),color:T(o.color[0]),nums:o.nums,date:now.toLocaleDateString(LOC,{month:'long',day:'numeric',year:'numeric'})};
  buildShare();prepCard();$('share-img').hidden=true;$('share-text').hidden=true;$('share-note').hidden=true;
 }
 function monthLocked(){
@@ -826,5 +830,6 @@ let saved=null;try{saved=localStorage.getItem('birth')}catch{}
 const sb=parse(saved);if(sb){setVal(saved);show(sb)}
 }
 </script>
+<script>try{document.getElementById('lang').value=window.LANG||'en'}catch(e){}</script>
 </body>
 </html>
