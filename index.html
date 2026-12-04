@@ -436,8 +436,9 @@ const SITE=(location.protocol==='https:'&&!/claude/.test(location.hostname))?loc
 const E=encodeURIComponent,withU=(t,u)=>t+(u?' '+u:'');
 const NETS=[['X','x-twitter',(t,u)=>'https://x.com/intent/tweet?text='+E(t)+(u?'&url='+E(u):'')],['Threads','threads',(t,u)=>'https://www.threads.com/intent/post?text='+E(withU(t,u))],['WhatsApp','whatsapp',(t,u)=>'https://wa.me/?text='+E(withU(t,u))],['Facebook','facebook-f',(t,u)=>'https://www.facebook.com/sharer/sharer.php?u='+E(u)],['Reddit','reddit-alien',(t,u)=>'https://www.reddit.com/submit?title='+E(t)+(u?'&url='+E(u):'')],['Telegram','telegram',(t,u)=>'https://t.me/share/url?url='+E(u||'')+'&text='+E(t)]];
 
+function track(n,p){try{if(typeof gtag==='function')gtag('event',n,p||{})}catch(e){}}
 function render(birth){
- curBirth=birth;const now=new Date(),o=daily(birth,now);
+ curBirth=birth;track('see_luck');const now=new Date(),o=daily(birth,now);
  $('t-hero').dataset.tier=tierOf(o.score);$('t-brand').textContent=isXmas?'Today’s Luck · Happy holidays':'Today’s Luck';$('t-date').textContent=fmtL(now);$('t-score').textContent=o.score;$('t-head').textContent=o.h;$('t-sum').textContent=o.summary;$('t-flow').textContent=o.flow;
  $('t-color').replaceChildren(colorNode(o.color));$('t-nums').textContent=o.nums;$('t-hours').textContent=o.hours;$('t-kw').textContent=o.kw;
  AREAS.forEach(k=>$('t-'+k).textContent=o[k]);$('t-adv').textContent=o.advice;
@@ -495,7 +496,7 @@ function storyHelp(app){const n=$('share-note');n.hidden=false;n.replaceChildren
  if(app==='Instagram'){const a=el('a');a.href='instagram://story-camera';a.textContent='Open Instagram';a.style.fontWeight='700';a.style.color='#fff';n.append(a)}}
 // Share the card picture itself to a network. Phones: share sheet with the image and caption (pick the app there).
 // Computers: networks can't take a picture through a link, so the card is saved first and the post window opens with the text.
-function shareNet(e,name,href){
+function shareNet(e,name,href){track('share_card',{method:name});
  if(PHONE&&canShareFile()){e.preventDefault();
   navigator.share({files:[cardFile],text:shareText}).then(()=>note(`Shared! If ${name} didn't open, pick it in the share menu next time.`)).catch(err=>{if(err&&err.name==='AbortError')return;window.open(href,'_blank','noopener')});
   note(`Choose ${name} in the share menu to post your card.`);return}
@@ -683,10 +684,10 @@ async function makeImg(){
 function showImg(blob,msg){const url=URL.createObjectURL(blob),img=$('share-img');img.src=url;img.hidden=false;const a=el('a');a.href=url;a.download='todays-luck.png';document.body.append(a);a.click();a.remove();note(msg)}
 const PHONE=matchMedia('(pointer:coarse)').matches;
 function showOnly(blob,msg){const img=$('share-img');img.src=URL.createObjectURL(blob);img.hidden=false;note(msg)}
-function saveImg(){
+function saveImg(){track('share_card',{method:'Save image'});
  if(PHONE&&canShareFile()){navigator.share({files:[cardFile]}).then(()=>note('Tap “Save Image” (iPhone) or “Save to Photos/Gallery” to keep it in your photos.')).catch(e=>{if(e&&e.name==='AbortError')return;getCard().then(b=>showOnly(b,'Press and hold the picture below and choose “Save to Photos”.'))});return}
  getCard().then(b=>{if(PHONE)showOnly(b,'Press and hold the picture below and choose “Save to Photos”.');else showImg(b,'Image saved to your downloads.')}).catch(()=>note('Could not create the image on this device.'))}
-function shareImg(app){
+function shareImg(app){track('share_card',{method:app});
  if(canShareFile()){navigator.share({files:[cardFile]}).then(()=>note(`Posted? If you picked ${app}, choose Story to share it there.`)).catch(e=>{if(e&&e.name==='AbortError')return;fallbackStory(app)});return}
  fallbackStory(app)}
 async function fallbackStory(app){try{const blob=await getCard();if(PHONE){showOnly(blob,'');storyHelp(app);const n=$('share-note');n.prepend(el('span'));n.firstChild.textContent='Press and hold the picture below to save it. '}else{showImg(blob,'');storyHelp(app)}}catch{note('Could not create the image on this device.')}}
@@ -776,7 +777,7 @@ function drawMesh(img,P){const cv=$('f-cv'),g=cv.getContext('2d'),iw=img.natural
  const X=q=>(q.x*iw-(cx-sz/2))/sz*480,Y=q=>(q.y*ih-(cy-sz/2))/sz*480;
  g.strokeStyle='rgba(255,255,255,.7)';g.lineWidth=1.5;g.setLineDash([6,5]);[(P[105].y+P[334].y)/2,P[2].y].forEach(y=>{const yy=(y*ih-(cy-sz/2))/sz*480;g.beginPath();g.moveTo(20,yy);g.lineTo(460,yy);g.stroke()});g.setLineDash([]);
  cv.hidden=false;$('f-img2').hidden=true}
-function showFace(R,mode){$('f-type').textContent=R.type[0];$('f-desc').textContent=R.type[1];$('f-score').textContent=R.score+'/100';$('f-bal').textContent=R.bal+'/100';
+function showFace(R,mode){track('face_reading');$('f-type').textContent=R.type[0];$('f-desc').textContent=R.type[1];$('f-score').textContent=R.score+'/100';$('f-bal').textContent=R.bal+'/100';
  $('f-zones').replaceChildren(...R.zones.map(([a,col,mm,t])=>{const w=el('div','area'),ic=el('span','ti');ic.style.setProperty('--c',col);ic.textContent=a[0];const x=el('div');x.append(el('b','',a));if(mm)x.append(el('span','mchip',mm));x.append(el('p','',t));w.append(ic,x);return w}));
  $('f-lucky').textContent=R.lucky+'. Show it off today.';$('f-mode').textContent=mode;$('f-res').hidden=false;$('f-msg').textContent='';$('f-res').scrollIntoView({block:'start'})}
 $('f-go').addEventListener('click',async()=>{if(!fFile)return;$('f-go').disabled=true;
@@ -801,7 +802,7 @@ function ppFail(){ppState=2;$('pp-wait').hidden=true;$('pay-go').hidden=false}
 function loadPP(){if(ppState)return;ppState=1;const sc=document.createElement('script');sc.src=PP_SRC;
  sc.onload=()=>{try{Promise.resolve(window.paypal.HostedButtons({hostedButtonId:PP_ID}).render('#pp-box')).then(()=>{$('pp-wait').hidden=true}).catch(ppFail)}catch(e){ppFail()}};
  sc.onerror=ppFail;document.head.append(sc);setTimeout(()=>{if(ppState===1&&!$('pp-box').children.length)ppFail()},12000)}
-$('m-buy').addEventListener('click',()=>{$('pay').hidden=false;try{localStorage.setItem('pendingPay',String(Date.now()))}catch{}if(PAY_URL)loadPP();else{$('pp-wait').hidden=true;$('pay-go').hidden=false;$('pay-go').textContent='Unlock (preview)'}$('pay-x').focus()});
+$('m-buy').addEventListener('click',()=>{track('unlock_click');$('pay').hidden=false;try{localStorage.setItem('pendingPay',String(Date.now()))}catch{}if(PAY_URL)loadPP();else{$('pp-wait').hidden=true;$('pay-go').hidden=false;$('pay-go').textContent='Unlock (preview)'}$('pay-x').focus()});
 if(!PAY_URL)$('pay-fine').textContent='Preview mode: no payment is taken.';
 $('pay-x').addEventListener('click',closePay);
 $('pay').addEventListener('click',e=>{if(e.target===$('pay'))closePay()});
@@ -810,14 +811,14 @@ function unlockNow(){$('pay').hidden=true;unlocked=true;if(curBirth)showFull();$
 $('pay-go').addEventListener('click',()=>{if(PAY_URL){try{localStorage.setItem('pendingPay',String(Date.now()))}catch{}location.href=PAY_URL;return}unlockNow()});
 // returning from checkout: ?paid=<checkout id>
 {const q=new URLSearchParams(location.search),paid=q.get('paid');
- if(paid&&/^[A-Za-z0-9_-]{6,80}$/.test(paid)){const until=Date.now()+7*864e5;try{localStorage.setItem('unlock',JSON.stringify({id:paid,until}));localStorage.removeItem('pendingPay')}catch{}history.replaceState(null,'',location.pathname)}
+ if(paid&&/^[A-Za-z0-9_-]{6,80}$/.test(paid)){track('purchase_return',{value:2.99,currency:'USD'});const until=Date.now()+7*864e5;try{localStorage.setItem('unlock',JSON.stringify({id:paid,until}));localStorage.removeItem('pendingPay')}catch{}history.replaceState(null,'',location.pathname)}
  let u=null;try{u=JSON.parse(localStorage.getItem('unlock')||'null')}catch{}
  if(u&&u.until>Date.now()){unlocked=true;$('m-relock').parentElement.hidden=true;if(paid){const n=$('note');n.textContent='Thank you! Your next 7 days are unlocked below.'}}}
 $('m-relock').addEventListener('click',e=>{e.preventDefault();unlocked=false;$('m-locked').hidden=false;$('m-open').hidden=true});
 
 
 document.body.append($('pnl'));
-function openPnl(){const im=$('card-prev');if(!im.src)return;$('pnl-img').src=im.src;$('pnl').hidden=false;document.body.style.overflow='hidden';$('pnl-x').focus()}
+function openPnl(){track('open_share_sheet');const im=$('card-prev');if(!im.src)return;$('pnl-img').src=im.src;$('pnl').hidden=false;document.body.style.overflow='hidden';$('pnl-x').focus()}
 function closePnl(){$('pnl').hidden=true;document.body.style.overflow='';$('share-open').focus()}
 $('share-open').addEventListener('click',openPnl);$('card-open').addEventListener('click',openPnl);$('pnl-x').addEventListener('click',closePnl);
 $('pnl').addEventListener('click',e=>{if(e.target===e.currentTarget)closePnl()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('pnl').hidden)closePnl()});
