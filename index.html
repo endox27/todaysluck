@@ -217,18 +217,15 @@ html.xmas,html.xmas body{background:#3f5fc4}
 #xm-ground{display:block;width:100%;height:auto;margin-top:6px}
 @media (prefers-reduced-motion:reduce){#xm-snow{display:none}#xm-lights i{animation:none}}
 
-/* ===== 100/100: the rare golden card (gold foil + rainbow holo shimmer) ===== */
-:is(html,.xmas) .fc[data-tier="gold"]{color:#3a2604;background:linear-gradient(115deg,rgba(255,255,255,0) 18%,rgba(255,110,190,.32) 30%,rgba(110,210,255,.34) 40%,rgba(150,255,170,.32) 50%,rgba(255,240,110,.34) 60%,rgba(255,255,255,0) 74%) 0% 0/300% 100%,repeating-linear-gradient(135deg,rgba(255,255,255,.07) 0 2px,rgba(0,0,0,0) 2px 7px),linear-gradient(150deg,#fff4c7 0%,#f7d46a 26%,#e0a52a 52%,#f8dc84 74%,#b27a18 100%);box-shadow:0 0 0 3px #fbe39a inset,0 0 0 6px rgba(122,74,0,.35) inset,0 24px 60px -16px rgba(255,190,60,.95),0 0 44px -6px rgba(255,214,100,.85);animation:holo 3.2s ease-in-out infinite alternate}
-@keyframes holo{from{background-position:0% 0,0 0,0 0}to{background-position:100% 0,0 0,0 0}}
-:is(html,.xmas) .fc[data-tier="gold"]::before{background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.75) 48%,transparent 60%);background-size:250% 100%}
-:is(html,.xmas) .fc[data-tier="gold"] .date,:is(html,.xmas) .fc[data-tier="gold"] .big small,:is(html,.xmas) .fc[data-tier="gold"] .brand{color:rgba(70,42,0,.78)}
-:is(html,.xmas) .fc[data-tier="gold"] .big span{background:linear-gradient(180deg,#7a4a00 0%,#3a2200 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 0 rgba(255,251,225,.9)) drop-shadow(0 0 14px rgba(255,255,255,.55))}
-:is(html,.xmas) .fc[data-tier="gold"] .chips div{background:rgba(255,250,228,.58)}
-:is(html,.xmas) .fc[data-tier="gold"] .chips div>span{color:#7a4b00}
+/* ===== 100/100: the rare golden card. Same card design, turned to gold foil with a rainbow holo shimmer ===== */
+.fc[data-tier="gold"]::before{border-radius:28px;-webkit-backdrop-filter:sepia(1) saturate(2.6) hue-rotate(-8deg) brightness(1.08) contrast(1.06);backdrop-filter:sepia(1) saturate(2.6) hue-rotate(-8deg) brightness(1.08) contrast(1.06);background:linear-gradient(115deg,rgba(255,255,255,0) 18%,rgba(255,110,190,.30) 30%,rgba(110,210,255,.32) 40%,rgba(150,255,170,.30) 50%,rgba(255,240,110,.32) 60%,rgba(255,255,255,0) 74%) 0 0/300% 100%;animation:holo 3.2s ease-in-out infinite alternate}
+@keyframes holo{from{background-position:0% 0}to{background-position:100% 0}}
+:is(html,.xmas) .fc[data-tier="gold"]{box-shadow:0 0 0 3px #fbe39a inset,0 0 0 6px rgba(122,74,0,.35) inset,0 24px 60px -16px rgba(255,190,60,.95),0 0 44px -6px rgba(255,214,100,.85)}
+html:not(.xmas) .fc[data-tier="gold"] .big span{background:linear-gradient(180deg,#7a4a00 0%,#3a2200 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .rare{display:inline-flex;align-items:center;gap:6px;width:max-content;margin-bottom:8px;padding:5px 12px;border-radius:999px;background:linear-gradient(100deg,#3a2200,#7a4a00);color:#ffe28a;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 0 0 1px rgba(255,226,138,.6),0 4px 14px -4px rgba(120,70,0,.7);animation:rarepulse 1.8s ease-in-out infinite alternate}
 @keyframes rarepulse{from{box-shadow:0 0 0 1px rgba(255,226,138,.6),0 4px 14px -4px rgba(120,70,0,.7)}to{box-shadow:0 0 0 1px rgba(255,236,170,.95),0 0 18px 2px rgba(255,214,90,.75)}}
 .pill.gold,.hi .pill.gold,.xmas .hi .pill.gold{background:linear-gradient(120deg,#fff1b8,#f2c14e 45%,#c98a1c);color:#3a2200;box-shadow:0 0 10px rgba(255,200,80,.7)}
-@media (prefers-reduced-motion:reduce){:is(html,.xmas) .fc[data-tier="gold"],.rare{animation:none}}
+@media (prefers-reduced-motion:reduce){.fc[data-tier="gold"]::before,.rare{animation:none}}
 
 .cardprev{margin:4px auto 0;width:min(72%,300px)}
 .cardprev img{display:block;width:100%;border-radius:18px;box-shadow:0 18px 40px -18px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.35)}
@@ -681,61 +678,41 @@ function drawXmas(g,L,F){
  g.fillStyle='#ffffff';g.beginPath();g.moveTo(0,1835);g.quadraticCurveTo(220,1805,440,1840);g.quadraticCurveTo(700,1870,880,1830);g.quadraticCurveTo(990,1810,W,1828);g.lineTo(W,H);g.lineTo(0,H);g.fill();
  g.fillStyle='#b3243c';g.font='700 36px '+F;g.fillText(SITE?SITE.replace(/^https?:\/\//,'').replace(/\/$/,''):'Your free daily luck',100,1895);
 }
-// 100/100: a rare golden foil card with a rainbow holo sheen (used in every month).
-function drawGold(g,L,F){
- const W=1080,H=1920,P=Math.PI,cx=W/2;
+// 100/100: the same card the user would get, turned to gold foil with a rainbow holo sheen, a gold frame and an Ultra rare badge.
+function goldify(g,L,F){
+ const W=1080,H=1920;
  const rp=(x,y,w,h,r)=>{g.beginPath();if(g.roundRect)g.roundRect(x,y,w,h,r);else g.rect(x,y,w,h)};
- const rr=(x,y,w,h,r)=>{rp(x,y,w,h,r);g.fill()};
  const sp=(x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.moveTo(x,y-r);g.quadraticCurveTo(x,y,x+r,y);g.quadraticCurveTo(x,y,x,y+r);g.quadraticCurveTo(x,y,x-r,y);g.quadraticCurveTo(x,y,x,y-r);g.fill()};
  const ls=v=>{try{g.letterSpacing=v}catch(e){}};
  let sd=977;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
- // gold foil base
- const bg=g.createLinearGradient(0,0,W,H);[[0,'#fff3c2'],[.22,'#f6d065'],[.45,'#dc9f27'],[.62,'#f8dc86'],[.82,'#c98d1e'],[1,'#8f5d0c']].forEach(([s,c])=>bg.addColorStop(s,c));g.fillStyle=bg;g.fillRect(0,0,W,H);
- // starburst behind the score
- g.save();g.translate(cx,640);for(let k=0;k<40;k++){g.rotate(P/20);g.fillStyle=k%2?'rgba(255,255,255,.14)':'rgba(255,236,170,.10)';g.beginPath();g.moveTo(0,0);g.lineTo(-60,-1500);g.lineTo(60,-1500);g.closePath();g.fill()}g.restore();
- const glow=g.createRadialGradient(cx,640,20,cx,640,560);glow.addColorStop(0,'rgba(255,255,240,.85)');glow.addColorStop(1,'rgba(255,255,240,0)');g.fillStyle=glow;g.fillRect(0,0,W,1300);
- // brushed-foil texture
- g.strokeStyle='rgba(255,255,255,.07)';g.lineWidth=2;for(let x=-H;x<W;x+=9){g.beginPath();g.moveTo(x,0);g.lineTo(x+H,H);g.stroke()}
+ g.save();
+ // gold tint that keeps the artwork's light and shade
+ g.globalCompositeOperation='color';const gc=g.createLinearGradient(0,0,W,H);gc.addColorStop(0,'#f2c14e');gc.addColorStop(.5,'#d99a1e');gc.addColorStop(1,'#e8b33a');g.fillStyle=gc;g.fillRect(0,0,W,H);
+ // foil shine
+ g.globalCompositeOperation='soft-light';const sh=g.createLinearGradient(0,0,W,H);[[0,'rgba(255,250,220,.9)'],[.35,'rgba(150,95,10,.6)'],[.55,'rgba(255,245,200,.85)'],[.8,'rgba(140,85,5,.6)'],[1,'rgba(255,240,190,.8)']].forEach(([a,c])=>sh.addColorStop(a,c));g.fillStyle=sh;g.fillRect(0,0,W,H);
  // rainbow holo bands
- g.save();g.globalCompositeOperation='overlay';[[-300,.55],[520,.45],[1250,.5]].forEach(([o,a])=>{const hg=g.createLinearGradient(o,0,o+900,900);[[0,'rgba(255,90,180,0)'],[.2,`rgba(255,90,180,${a})`],[.4,`rgba(90,200,255,${a})`],[.6,`rgba(120,255,150,${a})`],[.8,`rgba(255,235,90,${a})`],[1,'rgba(255,235,90,0)']].forEach(([s,c])=>hg.addColorStop(s,c));g.fillStyle=hg;g.fillRect(0,0,W,H)});g.restore();
- // double frame
- const fr=g.createLinearGradient(0,0,W,H);fr.addColorStop(0,'#fff6d0');fr.addColorStop(.5,'#b37a12');fr.addColorStop(1,'#fff0b8');g.strokeStyle=fr;g.lineWidth=14;rp(34,34,W-68,H-68,54);g.stroke();
- g.strokeStyle='rgba(90,52,0,.55)';g.lineWidth=3;rp(60,60,W-120,H-120,40);g.stroke();
- [[60,60],[W-60,60],[60,H-60],[W-60,H-60]].forEach(([x,y])=>{sp(x,y,26,'#fff8dc');sp(x,y,12,'#b37a12')});
- // sparkles
- const busy=(x,y)=>y>250&&y<1440&&x>110&&x<970;
- for(let i=0;i<70;i++){const x=80+rnd()*(W-160),y=90+rnd()*(H-180),r=6+rnd()*22;if(busy(x,y)&&r>12)continue;sp(x,y,r,`rgba(255,255,255,${.55+rnd()*.45})`)}
- // header: logo + name, rarity pill
- const lg=g.createLinearGradient(100,120,190,210);lg.addColorStop(0,'#fff1b8');lg.addColorStop(1,'#a66a0c');g.fillStyle=lg;rr(100,120,90,90,26);sp(145,165,26,'#fff');
- g.textAlign='left';g.fillStyle='#3a2200';g.font='800 50px '+F;g.fillText('Today’s Luck',212,182);
- const rt=T('Ultra rare').toUpperCase();g.font='800 30px '+F;ls('4px');const rw=g.measureText('★ '+rt).width+56;ls('0px');
- g.fillStyle='#3a2200';rr(W-100-rw,128,rw,64,32);g.strokeStyle='#ffe28a';g.lineWidth=3;rp(W-100-rw,128,rw,64,32);g.stroke();g.fillStyle='#ffe28a';ls('4px');g.fillText('★ '+rt,W-100-rw+28,171);ls('0px');
- // title + date
- g.textAlign='center';g.fillStyle='#5a3500';g.font='800 46px '+F;ls('10px');g.fillText(T('Golden luck').toUpperCase(),cx+5,330);ls('0px');
- g.fillStyle='rgba(58,34,0,.75)';g.font='600 34px '+F;g.fillText((isXmas?T('Merry Christmas')+' · ':'')+L.date,cx,385);
- // the 100
- g.font='800 300px '+F;const ng=g.createLinearGradient(0,470,0,730);ng.addColorStop(0,'#8a5600');ng.addColorStop(.55,'#3a2200');ng.addColorStop(1,'#6b4100');
- g.save();g.shadowColor='rgba(255,255,235,.95)';g.shadowBlur=40;g.fillStyle=ng;g.fillText('100',cx,720);g.restore();
- g.lineWidth=4;g.strokeStyle='rgba(255,248,215,.9)';g.strokeText('100',cx,720);
- g.fillStyle='#5a3500';g.font='700 48px '+F;g.fillText('/ 100',cx,795);
- // headline
- g.fillStyle='#2e1a00';g.font='800 64px '+F;{const lines=[];let line='';for(const word of L.h.split(' ')){const t=line?line+' '+word:word;if(g.measureText(t).width>860&&line){lines.push(line);line=word}else line=t}lines.push(line);lines.forEach((t,i)=>g.fillText(t,cx,905+i*76))}
- // info tiles
- g.textAlign='left';
- [['Lucky color',L.color],['Lucky numbers',L.nums],['Best time',L.hours],['Keyword',L.kw]].forEach(([a,b],i)=>{const x=100+(i%2)*450,y=1050+Math.floor(i/2)*180;g.fillStyle='rgba(255,250,228,.6)';rr(x,y,430,150,36);g.strokeStyle='rgba(255,255,255,.8)';g.lineWidth=2;rp(x,y,430,150,36);g.stroke();
-  g.fillStyle='#7a4b00';g.font='600 32px '+F;g.fillText(a,x+38,y+62);g.fillStyle='#2e1a00';g.font='700 46px '+F;g.fillText(b,x+38,y+120)});
- // stars + rarity line
- g.textAlign='center';[-2,-1,0,1,2].forEach(k=>{const x=cx+k*92,y=1500;sp(x,y,40,'#fff8dc');sp(x,y,26,'#e0a52a')});
- g.fillStyle='#3a2200';g.font='800 50px '+F;g.fillText(T('You pulled a golden card'),cx,1620);
- g.fillStyle='rgba(58,34,0,.78)';g.font='600 36px '+F;g.fillText(T('Share it before your luck runs out'),cx,1680);
- g.fillStyle='#3a2200';g.font='700 38px '+F;g.fillText(SITE?SITE.replace(/^https?:\/\//,'').replace(/\/$/,''):'Your free daily luck',cx,1800);
- g.textAlign='left';
+ g.globalCompositeOperation='overlay';[[-300,.5],[520,.4],[1250,.45]].forEach(([o,a])=>{const hg=g.createLinearGradient(o,0,o+900,900);[[0,'rgba(255,90,180,0)'],[.2,`rgba(255,90,180,${a})`],[.4,`rgba(90,200,255,${a})`],[.6,`rgba(120,255,150,${a})`],[.8,`rgba(255,235,90,${a})`],[1,'rgba(255,235,90,0)']].forEach(([t,c])=>hg.addColorStop(t,c));g.fillStyle=hg;g.fillRect(0,0,W,H)});
+ // brushed-foil texture
+ g.globalCompositeOperation='source-over';g.strokeStyle='rgba(255,255,255,.06)';g.lineWidth=2;for(let x=-H;x<W;x+=9){g.beginPath();g.moveTo(x,0);g.lineTo(x+H,H);g.stroke()}
+ g.restore();
+ // double gold frame
+ const fr=g.createLinearGradient(0,0,W,H);fr.addColorStop(0,'#fff6d0');fr.addColorStop(.5,'#b37a12');fr.addColorStop(1,'#fff0b8');g.strokeStyle=fr;g.lineWidth=14;rp(24,24,W-48,H-48,54);g.stroke();
+ g.strokeStyle='rgba(90,52,0,.55)';g.lineWidth=3;rp(48,48,W-96,H-96,40);g.stroke();
+ [[48,48],[W-48,48],[48,H-48],[W-48,H-48]].forEach(([x,y])=>{sp(x,y,26,'#fff8dc');sp(x,y,12,'#b37a12')});
+ // sparkles, kept small over the text
+ for(let i=0;i<46;i++){const x=70+rnd()*(W-140),y=80+rnd()*(H-160),r=6+rnd()*20,busy=x<940&&y>130&&y<1450;if(busy&&r>10)continue;sp(x,y,r,`rgba(255,255,255,${.6+rnd()*.4})`)}
+ // Ultra rare badge between the logo and the date
+ const t='★ '+T('Golden luck').toUpperCase()+' · '+T('Ultra rare').toUpperCase();g.textAlign='left';g.font='800 28px '+F;ls('3px');const w=g.measureText(t).width+52;
+ g.fillStyle='#3a2200';rp(100,284,w,60,30);g.fill();g.strokeStyle='#ffe28a';g.lineWidth=3;rp(100,284,w,60,30);g.stroke();g.fillStyle='#ffe28a';g.fillText(t,126,324);ls('0px');
 }
 async function makeImg(){
  try{await document.fonts.ready}catch{}
- if(lastR&&lastR.score===100){const c=document.createElement('canvas');c.width=1080;c.height=1920;drawGold(c.getContext('2d'),lastR,"'Plus Jakarta Sans',-apple-system,'Helvetica Neue',Arial,sans-serif");return new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error('image')),'image/png'))}
- if(cardTheme()==='xmas'){const c=document.createElement('canvas');c.width=1080;c.height=1920;drawXmas(c.getContext('2d'),lastR,"'Plus Jakarta Sans',-apple-system,'Helvetica Neue',Arial,sans-serif");return new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error('image')),'image/png'))}
  const c=document.createElement('canvas');c.width=1080;c.height=1920;const g=c.getContext('2d'),L=lastR,F="'Plus Jakarta Sans',-apple-system,'Helvetica Neue',Arial,sans-serif";
+ if(cardTheme()==='xmas')drawXmas(g,L,F);else drawPlain(g,L,F);
+ if(L.score===100)goldify(g,L,F);
+ return new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error('image')),'image/png'))
+}
+function drawPlain(g,L,F){
  const G=[['#d7f3ea','#d4e6ff','#e2d9ff'],['#cfe8ff','#d8d6ff','#f0d4ff'],['#ffd9c7','#ffc7dc','#dccfff'],['#ffe0a8','#ffc2b4','#ffb3d4']][L.tier];
  const gr=g.createLinearGradient(0,0,1080,1920);gr.addColorStop(0,G[0]);gr.addColorStop(.5,G[1]);gr.addColorStop(1,G[2]);g.fillStyle=gr;g.fillRect(0,0,1080,1920);
  const rg=g.createRadialGradient(900,260,10,900,260,520);rg.addColorStop(0,'rgba(255,255,255,.8)');rg.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=rg;g.fillRect(0,0,1080,1100);
@@ -752,7 +729,6 @@ async function makeImg(){
  {let line='',y=880;for(const word of L.h.split(' ')){const t=line?line+' '+word:word;if(g.measureText(t).width>880&&line){g.fillText(line,100,y);line=word;y+=90}else line=t}g.fillText(line,100,y)}
  [['Lucky color',L.color],['Lucky numbers',L.nums],['Best time',L.hours],['Keyword',L.kw]].forEach(([a,b],i)=>{const x=100+(i%2)*450,y=1120+Math.floor(i/2)*200;g.fillStyle='rgba(255,255,255,.65)';rr(x,y,430,170,40);g.fillStyle=soft;g.font='600 34px '+F;g.fillText(a,x+40,y+66);g.fillStyle=ink;g.font='700 52px '+F;g.fillText(b,x+40,y+132)});
  g.fillStyle=soft;g.font='700 38px '+F;g.fillText(SITE?SITE.replace(/^https?:\/\//,'').replace(/\/$/,''):'Your free daily luck',100,1780);
- return new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error('image')),'image/png'))
 }
 function showImg(blob,msg){const url=URL.createObjectURL(blob),img=$('share-img');img.src=url;img.hidden=false;const a=el('a');a.href=url;a.download='todays-luck.png';document.body.append(a);a.click();a.remove();note(msg)}
 const PHONE=matchMedia('(pointer:coarse)').matches;
