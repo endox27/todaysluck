@@ -290,7 +290,7 @@ html.xmas,html.xmas body{background:#3f5fc4}
 </div>
 <div id="f-res" hidden>
 <article class="fc frc">
-<canvas id="f-cv" class="fcv" width="480" height="480" role="img" aria-label="Your selfie with the points found on your face" hidden></canvas><img id="f-img2" alt="Your selfie" class="fph" hidden>
+<canvas id="f-cv" class="fcv" width="480" height="480" role="img" aria-label="Your selfie with your three face zones marked" hidden></canvas><img id="f-img2" alt="Your selfie" class="fph" hidden>
 <p class="date" style="margin-top:14px">Your face type</p>
 <h2 id="f-type"></h2>
 <p class="ftx" id="f-desc"></p>
@@ -727,7 +727,6 @@ function drawMesh(img,P){const cv=$('f-cv'),g=cv.getContext('2d'),iw=img.natural
  const cx=(x0+x1)/2*iw,cy=(y0+y1)/2*ih,sz=Math.max((x1-x0)*iw,(y1-y0)*ih)*1.35;
  g.clearRect(0,0,480,480);g.drawImage(img,cx-sz/2,cy-sz/2,sz,sz,0,0,480,480);g.fillStyle='rgba(31,29,58,.12)';g.fillRect(0,0,480,480);
  const X=q=>(q.x*iw-(cx-sz/2))/sz*480,Y=q=>(q.y*ih-(cy-sz/2))/sz*480;
- g.fillStyle='rgba(255,255,255,.95)';P.forEach((q,i)=>{if(i<468){g.beginPath();g.arc(X(q),Y(q),1.3,0,7);g.fill()}});
  g.strokeStyle='rgba(255,255,255,.7)';g.lineWidth=1.5;g.setLineDash([6,5]);[(P[105].y+P[334].y)/2,P[2].y].forEach(y=>{const yy=(y*ih-(cy-sz/2))/sz*480;g.beginPath();g.moveTo(20,yy);g.lineTo(460,yy);g.stroke()});g.setLineDash([]);
  cv.hidden=false;$('f-img2').hidden=true}
 function showFace(R,mode){$('f-type').textContent=R.type[0];$('f-desc').textContent=R.type[1];$('f-score').textContent=R.score+'/100';$('f-bal').textContent=R.bal+'/100';
@@ -739,7 +738,7 @@ $('f-go').addEventListener('click',async()=>{if(!fFile)return;$('f-go').disabled
   if(L){$('f-msg').textContent='Reading your face…';const {img}=await loadImg(fFile);const res=L.detect(img),P=res&&res.faceLandmarks&&res.faceLandmarks[0];
    if(!P){$('f-msg').textContent='No face found. Try a clear photo facing the camera, in good light.';$('f-go').disabled=false;return}
    const M=measure(P,img.naturalWidth,img.naturalHeight),I=interpret(M);drawMesh(img,P);
-   showFace({type:I.type,score:I.score,bal:M.bal,zones:I.out,lucky:I.lucky},'We found 478 points on your face and measured your proportions on this device.')}
+   showFace({type:I.type,score:I.score,bal:M.bal,zones:I.out,lucky:I.lucky},'We measured your face proportions on this device.')}
   else{const r=await faceRead(fFile);$('f-img2').src=r.url;$('f-img2').hidden=false;$('f-cv').hidden=true;
    showFace({type:r.type,score:r.score,bal:r.bal,zones:r.zones.map(([a,b,col,t])=>[a+' · '+b,col,'',t]),lucky:r.lucky},'The face reader could not load, so this is a basic reading. Try again on a stable connection.')}
  }catch{$('f-msg').textContent='Could not read this photo. Try another one.'}
