@@ -216,6 +216,26 @@ html.xmas,html.xmas body{background:#3f5fc4}
 
 .cardprev{margin:4px auto 0;width:min(72%,300px)}
 .cardprev img{display:block;width:100%;border-radius:18px;box-shadow:0 18px 40px -18px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.35)}
+
+/* share sheet like an exchange PnL card */
+.cardbtn{position:relative;display:block;width:100%;border:0;background:none;padding:0;cursor:pointer;border-radius:18px}
+.cardbtn:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.tapme{position:absolute;right:10px;bottom:12px;padding:6px 11px;border-radius:999px;background:rgba(20,24,60,.72);color:#fff;font-size:12px;font-weight:700;backdrop-filter:blur(4px)}
+.sharebig{display:flex;align-items:center;justify-content:center;gap:10px;width:min(100%,360px);margin:16px auto 6px;min-height:56px;font-size:18px}
+.pnl{position:fixed;inset:0;z-index:60;background:rgba(10,14,44,.74);backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;animation:pnlIn .2s ease-out}
+.pnl[hidden]{display:none}
+@keyframes pnlIn{from{opacity:0}to{opacity:1}}
+.pnl-sheet{position:relative;width:min(100%,480px);max-height:96vh;overflow:auto;background:linear-gradient(180deg,#1f2b70 0%,#2c2f7e 100%);border-radius:28px 28px 0 0;padding:20px 14px calc(18px + env(safe-area-inset-bottom));color:#fff;text-align:center;box-shadow:0 -24px 60px rgba(0,0,0,.45)}
+.pnl-sheet::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:rgba(255,255,255,.35);margin:-8px auto 12px}
+.pnl h2{font-size:18px;font-weight:800;margin:0 0 12px}
+.pnl-x{position:absolute;right:12px;top:10px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:26px;line-height:1;cursor:pointer}
+#pnl-img{display:block;height:min(56vh,540px);width:auto;max-width:100%;margin:0 auto;border-radius:18px;box-shadow:0 22px 50px -14px rgba(0,0,0,.75),0 0 0 3px rgba(255,255,255,.25)}
+.pnl .share{flex-wrap:nowrap;justify-content:flex-start;gap:12px;overflow-x:auto;padding:18px 4px 6px;scrollbar-width:none}
+.pnl .share::-webkit-scrollbar{display:none}
+.si{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:7px;width:60px;font-size:11.5px;font-weight:600;color:rgba(255,255,255,.88)}
+.pnl .ic{width:54px;height:54px;font-size:21px}
+.pnl .note{color:#ffe3a3;margin:10px 6px 0}
+.pnl #share-img{width:180px;margin:10px auto 0}
 </style>
 <meta name="google-adsense-account" content="ca-pub-9174877581329975">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9174877581329975" crossorigin="anonymous"></script>
@@ -262,13 +282,20 @@ html.xmas,html.xmas body{background:#3f5fc4}
 <div class="area"><span class="ti" style="--c:#1597a8"><i class="fa-solid fa-leaf"></i></span><div><b>Health</b><p id="t-health"></p></div></div>
 </div>
 <div class="slip"><span>Advice of the day</span><p id="t-adv"></p></div>
-<figure class="cardprev"><img id="card-prev" alt="Your shareable Today’s Luck card" hidden></figure>
-<p class="cap">Share your luck</p>
+<figure class="cardprev"><button type="button" class="cardbtn" id="card-open" aria-label="Share my luck card"><img id="card-prev" alt="Your shareable Today’s Luck card" hidden><span class="tapme">Tap to share</span></button></figure>
+<button type="button" class="go sharebig" id="share-open"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg>Share my luck card</button>
+</section>
+<div class="pnl" id="pnl" hidden role="dialog" aria-modal="true" aria-labelledby="pnl-t">
+<div class="pnl-sheet">
+<button type="button" class="pnl-x" id="pnl-x" aria-label="Close">&times;</button>
+<h2 id="pnl-t">Share your luck card</h2>
+<img id="pnl-img" alt="Your Today’s Luck card">
 <div class="share" id="share"></div>
 <p class="note" id="share-note" aria-live="polite" hidden></p>
 <img id="share-img" alt="Your Today’s Luck card as an image" hidden>
 <textarea id="share-text" rows="3" readonly hidden aria-label="Result text to copy"></textarea>
-</section>
+</div>
+</div>
 
 <section id="p-week" hidden>
 <div class="paper ov"><p id="w-range" style="color:var(--sub);font-size:13px;font-weight:600"></p><h3 id="w-head" style="font-size:22px;margin-top:4px"></h3><p id="w-sum"></p>
@@ -454,6 +481,7 @@ function buildShare(){
  NETS.filter(n=>SITE||n[0]!=='Facebook').forEach(([name,ic,f])=>{const a=el('a','ic');a.dataset.n=ic;a.href=f(resultText,SITE);a.target='_blank';a.rel='noopener';a.title=name;a.setAttribute('aria-label','Share on '+name);a.append(el('i','fa-brands fa-'+ic));a.addEventListener('click',e=>shareNet(e,name,a.href));s.append(a)});
  s.append(ib('Save image','fa-solid fa-download','',saveImg),ib('Copy','fa-solid fa-link','',copyText));
  if(navigator.share)s.append(ib('More','fa-solid fa-share-nodes','',nativeShare));
+ [...s.children].forEach(c=>{const w=el('div','si'),lb=el('span');lb.textContent=(c.getAttribute('title')||'').replace('Save image','Save').replace('Copy','Copy text');w.append(lb);s.insertBefore(w,c);w.prepend(c)});
 }
 let cardBlob=null,cardFile=null;
 async function prepCard(){cardBlob=cardFile=null;const im=$('card-prev');try{const b=await makeImg();cardBlob=b;cardFile=new File([b],'todays-luck.png',{type:'image/png'});if(im.dataset.u)URL.revokeObjectURL(im.dataset.u);im.dataset.u=URL.createObjectURL(b);im.src=im.dataset.u;im.hidden=false}catch{im.hidden=true}}
@@ -783,6 +811,12 @@ $('pay-go').addEventListener('click',()=>{if(PAY_URL){try{localStorage.setItem('
  if(u&&u.until>Date.now()){unlocked=true;$('m-relock').parentElement.hidden=true;if(paid){const n=$('note');n.textContent='Thank you! Your next 7 days are unlocked below.'}}}
 $('m-relock').addEventListener('click',e=>{e.preventDefault();unlocked=false;$('m-locked').hidden=false;$('m-open').hidden=true});
 
+
+document.body.append($('pnl'));
+function openPnl(){const im=$('card-prev');if(!im.src)return;$('pnl-img').src=im.src;$('pnl').hidden=false;document.body.style.overflow='hidden';$('pnl-x').focus()}
+function closePnl(){$('pnl').hidden=true;document.body.style.overflow='';$('share-open').focus()}
+$('share-open').addEventListener('click',openPnl);$('card-open').addEventListener('click',openPnl);$('pnl-x').addEventListener('click',closePnl);
+$('pnl').addEventListener('click',e=>{if(e.target===e.currentTarget)closePnl()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('pnl').hidden)closePnl()});
 let saved=null;try{saved=localStorage.getItem('birth')}catch{}
 const sb=parse(saved);if(sb){setVal(saved);show(sb)}
 }
