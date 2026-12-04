@@ -100,7 +100,7 @@ select{font:inherit;font-size:16px;font-weight:600;appearance:none;-webkit-appea
 #share-img{display:block;width:240px;-webkit-touch-callout:default;margin:0 auto;border-radius:14px}
 #share-text{width:100%;font:inherit;font-size:15px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px}
 
-/* 7 days */
+/* 14 days */
 .seven{text-align:center}
 .seven .mini{color:var(--sub);font-size:13px;font-weight:600}
 .seven h3{margin:4px 0 6px;font-size:22px}
@@ -359,9 +359,9 @@ html:not(.xmas) .fc[data-tier="gold"] .big span{background:linear-gradient(180de
 <section id="p-seven">
 <div class="paper seven" id="m-hero">
 <p class="mini" id="m-range"></p>
-<h3>Your next 7 days</h3>
+<h3>Your next 14 days</h3>
 <p>A full reading for each day, plus your best day to make a move.</p>
-<div id="m-locked"><button type="button" class="buy" id="m-buy">Unlock 7 days for $2.99</button><p class="fine">One-time purchase</p></div>
+<div id="m-locked"><button type="button" class="buy" id="m-buy">Unlock 14 days for $2.99</button><p class="fine">One-time purchase</p></div>
 <div id="m-open" hidden><div id="m-full" style="text-align:left;margin-top:12px"></div><p class="fine">Preview of the unlocked view. <a href="#" id="m-relock">Show locked view</a></p></div>
 </div>
 </section>
@@ -372,8 +372,8 @@ html:not(.xmas) .fc[data-tier="gold"] .big span{background:linear-gradient(180de
 
 <div class="modal" id="pay" hidden role="dialog" aria-modal="true" aria-labelledby="pay-h">
 <div class="sheet">
-<h2 id="pay-h">Your next 7 days</h2>
-<ul class="perks"><li>A full reading for each of the next 7 days</li><li>Your best day to make a move</li><li>Unlocks right after payment</li></ul>
+<h2 id="pay-h">Your next 14 days</h2>
+<ul class="perks"><li>A full reading for each of the next 14 days</li><li>Your best day to make a move</li><li>Unlocks right after payment</li></ul>
 <div id="pp-box" class="ppbox"></div>
 <p class="fine" id="pp-wait">Loading secure checkout…</p>
 <button type="button" class="buy" id="pay-go" hidden>Pay $2.99 on PayPal</button>
@@ -467,10 +467,10 @@ function render(birth){
  $('w-range').textContent=fmtD(days[0])+' – '+fmtD(days[6]);$('w-head').textContent=W.h;$('w-sum').textContent=W.s;
  $('w-kw').textContent=wp(KEYWORDS,'wkw');$('w-avg').textContent=Math.round(avg)+' / 100';
  AREAS.forEach(k=>$('w-'+k).textContent=wp(WTIPS[k],k));
- // next 7 days
+ // next 14 days
  const m0=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1);
- allM=[...Array(7)].map((_,i)=>{const d=new Date(m0.getFullYear(),m0.getMonth(),m0.getDate()+i),q=read(birth,d);return{d,s:q.score,c:q.love?'Love and dates':CAT[q.rel]}});
- $('m-range').textContent=fmtD(allM[0].d)+' – '+fmtD(allM[6].d);
+ allM=[...Array(14)].map((_,i)=>{const d=new Date(m0.getFullYear(),m0.getMonth(),m0.getDate()+i),q=read(birth,d);return{d,s:q.score,c:q.love?'Love and dates':CAT[q.rel]}});
+ $('m-range').textContent=fmtD(allM[0].d)+' – '+fmtD(allM[13].d);
  if(unlocked)showFull();
  // share
  resultText=(gold?T('I got the rare golden luck card!')+' ':'')+T(`My luck today: ${o.score}/100. ${o.h}. Keyword: ${o.kw}.`);shareText=withU(resultText,SITE);
@@ -867,9 +867,9 @@ function unlockNow(){$('pay').hidden=true;unlocked=true;if(curBirth)showFull();$
 $('pay-go').addEventListener('click',()=>{if(PAY_URL){try{localStorage.setItem('pendingPay',String(Date.now()))}catch{}location.href=PAY_URL;return}unlockNow()});
 // returning from checkout: ?paid=<checkout id>
 {const q=new URLSearchParams(location.search),paid=q.get('paid');
- if(paid&&/^[A-Za-z0-9_-]{6,80}$/.test(paid)){track('purchase_return',{value:2.99,currency:'USD'});const until=Date.now()+7*864e5;try{localStorage.setItem('unlock',JSON.stringify({id:paid,until}));localStorage.removeItem('pendingPay')}catch{}history.replaceState(null,'',location.pathname)}
+ if(paid&&/^[A-Za-z0-9_-]{6,80}$/.test(paid)){track('purchase_return',{value:2.99,currency:'USD'});const until=Date.now()+14*864e5;try{localStorage.setItem('unlock',JSON.stringify({id:paid,until}));localStorage.removeItem('pendingPay')}catch{}history.replaceState(null,'',location.pathname)}
  let u=null;try{u=JSON.parse(localStorage.getItem('unlock')||'null')}catch{}
- if(u&&u.until>Date.now()){unlocked=true;$('m-relock').parentElement.hidden=true;if(paid){const n=$('note');n.textContent='Thank you! Your next 7 days are unlocked below.'}}}
+ if(u&&u.until>Date.now()){unlocked=true;$('m-relock').parentElement.hidden=true;if(paid){const n=$('note');n.textContent='Thank you! Your next 14 days are unlocked below.'}}}
 $('m-relock').addEventListener('click',e=>{e.preventDefault();unlocked=false;$('m-locked').hidden=false;$('m-open').hidden=true});
 
 
