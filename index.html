@@ -300,7 +300,7 @@ html.xmas,html.xmas body{background:#3f5fc4}
 
 <section id="p-week" hidden>
 <div class="paper ov"><p id="w-range" style="color:var(--sub);font-size:13px;font-weight:600"></p><h3 id="w-head" style="font-size:22px;margin-top:4px"></h3><p id="w-sum"></p>
-<div class="kv"><div><span>Best day</span><b id="w-best"></b></div><div><span>Take it easy</span><b id="w-low"></b></div><div><span>Keyword</span><b id="w-kw"></b></div></div></div>
+<div class="kv"><div><span>Keyword</span><b id="w-kw"></b></div></div></div>
 <div class="paper areas">
 <div class="area"><span class="ti" style="--c:#1f9d5b"><i class="fa-solid fa-coins"></i></span><div><b>Money</b><p id="w-money"></p></div></div>
 <div class="area"><span class="ti" style="--c:#e03e6b"><i class="fa-solid fa-heart"></i></span><div><b>Love</b><p id="w-love"></p></div></div>
@@ -443,7 +443,7 @@ function render(birth){
  const ws=new Date(now.getFullYear(),now.getMonth(),now.getDate()-now.getDay()),days=[0,1,2,3,4,5,6].map(i=>new Date(ws.getFullYear(),ws.getMonth(),ws.getDate()+i)),sc=days.map(d=>read(birth,d).score),avg=sc.reduce((a,b)=>a+b,0)/7;
  const wk=birth.join('-')+'|w'+ws.getFullYear()+'-'+(ws.getMonth()+1)+'-'+ws.getDate(),wp=(arr,tag)=>arr[hsh(wk+'|'+tag)%arr.length],W=wp(WEEK[avg>=78.1?0:avg>=76.4?1:avg>=75?2:3],'h'),wd=d=>d.toLocaleDateString('en-US',{weekday:'long'});
  $('w-range').textContent=fmtD(days[0])+' – '+fmtD(days[6]);$('w-head').textContent=W.h;$('w-sum').textContent=W.s;
- {const t0=now.getDay(),rest=sc.map((v,i)=>[v,i]).filter(x=>x[1]>=t0),dn=i=>i===t0?'Today':i===t0+1?'Tomorrow':wd(days[i]);const bi=rest.reduce((a,b)=>b[0]>a[0]?b:a)[1],lo=rest.filter(x=>x[1]!==bi);$('w-best').textContent=dn(bi);$('w-low').textContent=lo.length?dn(lo.reduce((a,b)=>b[0]<a[0]?b:a)[1]):'—'}$('w-kw').textContent=wp(KEYWORDS,'wkw');
+ $('w-kw').textContent=wp(KEYWORDS,'wkw');
  AREAS.forEach(k=>$('w-'+k).textContent=wp(WTIPS[k],k));
  // next 7 days
  const m0=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1);
