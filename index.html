@@ -745,7 +745,7 @@ $('f-go').addEventListener('click',async()=>{if(!fFile)return;$('f-go').disabled
 $('f-again').addEventListener('click',()=>{$('f-res').hidden=true;$('f-in').value='';$('f-in').click()});
 
 // unlock (preview)
-// PayPal payment link. Its auto-return URL is https://endox27.github.io/todaysluck/?paid=paypal-7days
+// PayPal payment link. Its auto-return URL is https://todaysluck.app/?paid=paypal-7days
 const PAY_URL='https://www.paypal.com/ncp/payment/YYX8GZ4BT3RKJ';
 function closePay(){$('pay').hidden=true;$('m-buy').focus()}
 const PP_SRC='https://www.paypal.com/sdk/js?client-id=BAAujF2Ek_0Fe1DikR0E2vm8n7qZwZteCl7RiPodgS5TDSLqKt035oiKij0lUB1yJHWXIrh1FnWQHPJDMA&components=hosted-buttons&disable-funding=venmo&currency=USD',PP_ID='YYX8GZ4BT3RKJ';let ppState=0;
