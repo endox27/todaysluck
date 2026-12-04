@@ -218,7 +218,7 @@ html.xmas,html.xmas body{background:#3f5fc4}
 @media (prefers-reduced-motion:reduce){#xm-snow{display:none}#xm-lights i{animation:none}}
 
 /* ===== 100/100: the rare golden card. Same card design, turned to gold foil with a rainbow holo shimmer ===== */
-.fc[data-tier="gold"]::before{border-radius:28px;-webkit-backdrop-filter:sepia(1) saturate(2.6) hue-rotate(-8deg) brightness(1.08) contrast(1.06);backdrop-filter:sepia(1) saturate(2.6) hue-rotate(-8deg) brightness(1.08) contrast(1.06);background:linear-gradient(115deg,rgba(255,255,255,0) 18%,rgba(255,110,190,.30) 30%,rgba(110,210,255,.32) 40%,rgba(150,255,170,.30) 50%,rgba(255,240,110,.32) 60%,rgba(255,255,255,0) 74%) 0 0/300% 100%;animation:holo 3.2s ease-in-out infinite alternate}
+.fc[data-tier="gold"]::before{border-radius:28px;-webkit-backdrop-filter:sepia(1) saturate(2.6) hue-rotate(-8deg) brightness(1.08) contrast(1.06);backdrop-filter:sepia(1) saturate(2.6) hue-rotate(-8deg) brightness(1.08) contrast(1.06);background:linear-gradient(115deg,rgba(255,255,255,0) 18%,rgba(255,110,190,.30) 30%,rgba(255,255,255,.38) 40%,rgba(255,200,120,.32) 50%,rgba(255,240,110,.32) 60%,rgba(255,255,255,0) 74%) 0 0/300% 100%;animation:holo 3.2s ease-in-out infinite alternate}
 @keyframes holo{from{background-position:0% 0}to{background-position:100% 0}}
 :is(html,.xmas) .fc[data-tier="gold"]{box-shadow:0 0 0 3px #fbe39a inset,0 0 0 6px rgba(122,74,0,.35) inset,0 24px 60px -16px rgba(255,190,60,.95),0 0 44px -6px rgba(255,214,100,.85)}
 html:not(.xmas) .fc[data-tier="gold"] .big span{background:linear-gradient(180deg,#7a4a00 0%,#3a2200 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
@@ -528,12 +528,19 @@ function wrap(g,t,x,y,w,lh){let line='';for(const word of t.split(' ')){const te
 // Seasonal share cards: one theme per month. December = Christmas; other months use the default card for now.
 const CARD_THEMES={11:'xmas'};
 function cardTheme(){return CARD_THEMES[new Date().getMonth()]||''}
+// Bright glittering gold background for the 100/100 card.
+function goldBg(g,W,H){
+ const bg=g.createLinearGradient(0,0,W,H);[[0,'#fff3b8'],[.2,'#ffd862'],[.42,'#f6b93b'],[.6,'#ffe594'],[.8,'#f2ad2e'],[1,'#ffd56a']].forEach(([a,c])=>bg.addColorStop(a,c));g.fillStyle=bg;g.fillRect(0,0,W,H);
+ [[880,300,520],[180,1150,560],[760,1600,480]].forEach(([x,y,r])=>{const rg=g.createRadialGradient(x,y,10,x,y,r);rg.addColorStop(0,'rgba(255,255,235,.75)');rg.addColorStop(1,'rgba(255,255,235,0)');g.fillStyle=rg;g.fillRect(0,0,W,H)});
+ let sd=4242;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+ for(let i=0;i<1400;i++){const x=rnd()*W,y=rnd()*H,r=.8+rnd()*2.6,c=rnd()<.6?`rgba(255,255,255,${.35+rnd()*.6})`:`rgba(255,226,130,${.5+rnd()*.5})`;g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+}
 function drawXmas(g,L,F){
  const W=1080,H=1920,P=Math.PI;
  const rr=(x,y,w,h,r)=>{g.beginPath();if(g.roundRect)g.roundRect(x,y,w,h,r);else g.rect(x,y,w,h);g.fill()};
  const C=(x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill()};
  const E=(x,y,rx,ry,rot,c)=>{g.fillStyle=c;g.beginPath();g.ellipse(x,y,rx,ry,rot,0,7);g.fill()};
- const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#3f5fc4');bg.addColorStop(.5,'#5b6fd6');bg.addColorStop(1,'#8f8ce6');g.fillStyle=bg;g.fillRect(0,0,W,H);
+ const G100=L.score===100;if(G100)goldBg(g,W,H);else{const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#3f5fc4');bg.addColorStop(.5,'#5b6fd6');bg.addColorStop(1,'#8f8ce6');g.fillStyle=bg;g.fillRect(0,0,W,H)}
  let sd=L.score*97+13;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
  // moon
  const mg=g.createRadialGradient(870,290,50,870,290,300);mg.addColorStop(0,'rgba(255,236,170,.45)');mg.addColorStop(1,'rgba(255,236,170,0)');g.fillStyle=mg;g.fillRect(520,0,560,640);C(870,290,130,'#fff1c2');C(830,250,22,'rgba(230,210,150,.45)');C(905,330,14,'rgba(230,210,150,.45)');
@@ -543,7 +550,7 @@ function drawXmas(g,L,F){
  const busy=(x,y)=>(x>70&&x<680&&y>130&&y<260)||(x>70&&x<820&&y>400&&y<1350);
  for(let i=0;i<260&&i>-1;i++){const x=rnd()*W,y=rnd()*1700,r=10+rnd()*34;if(busy(x,y)){if(r<18)flake(x,y,r*.7,.35);continue}flake(x,y,r,.55+rnd()*.4)}
  for(let i=0;i<90;i++)C(rnd()*W,rnd()*1700,1.5+rnd()*3.5,`rgba(255,255,255,${.3+rnd()*.5})`);
- const gold='#f3d27a',white='#ffffff';
+ const gold='#f3d27a',white='#ffffff',tw=G100?'#3a2200':white,tg=G100?'#7a4b00':gold;
  // string lights across the top
  {const LC=['#ff5b6e','#ffd34d','#6fd3ff','#7dffb0','#c79bff'];g.strokeStyle='#1d2f6b';g.lineWidth=4;g.beginPath();g.moveTo(-10,20);for(let k=0;k<4;k++){const x0=-10+k*275;g.quadraticCurveTo(x0+137,95,x0+275,20)}g.stroke();
   for(let k=0;k<4;k++)for(let j=1;j<6;j++){const t=j/6,x0=-10+k*275,x=x0+275*t,y=20+2*(1-t)*t*75*2*0.5*2;const c=LC[(k*5+j)%5];
@@ -565,12 +572,12 @@ function drawXmas(g,L,F){
  // logo + text
  const lg=g.createLinearGradient(100,150,190,240);lg.addColorStop(0,'#f3d27a');lg.addColorStop(1,'#e23b4e');g.fillStyle=lg;rr(100,150,90,90,26);
  g.fillStyle='#fff';g.beginPath();g.moveTo(145,170);g.quadraticCurveTo(149,191,170,195);g.quadraticCurveTo(149,199,145,220);g.quadraticCurveTo(141,199,120,195);g.quadraticCurveTo(141,191,145,170);g.fill();
- g.textAlign='left';g.fillStyle=white;g.font='800 52px '+F;g.fillText('Today’s Luck',215,212);
- g.fillStyle=gold;g.font='700 40px '+F;g.fillText('Merry Christmas',100,460);g.fillStyle='rgba(255,255,255,.75)';g.font='600 36px '+F;g.fillText(L.date,100,510);
- g.save();g.shadowColor='rgba(0,0,0,.35)';g.shadowBlur=30;g.fillStyle=white;g.font='800 280px '+F;g.fillText(String(L.score),86,775);g.restore();
- g.font='800 280px '+F;const w2=g.measureText(String(L.score)).width;g.fillStyle=gold;g.font='700 52px '+F;g.fillText('/ 100',100+w2+10,775);
- g.fillStyle=white;g.font='800 68px '+F;{let line='',y=880;for(const word of L.h.split(' ')){const t=line?line+' '+word:word;if(g.measureText(t).width>880&&line){g.fillText(line,100,y);line=word;y+=80}else line=t}g.fillText(line,100,y)}
- [['Lucky color',L.color],['Lucky numbers',L.nums],['Best time',L.hours],['Keyword',L.kw]].forEach(([a,b],i)=>{const x=100+(i%2)*450,y=1010+Math.floor(i/2)*180;g.fillStyle='rgba(255,255,255,.15)';rr(x,y,430,150,36);g.fillStyle=gold;g.font='600 32px '+F;g.fillText(a,x+38,y+62);g.fillStyle=white;g.font='700 48px '+F;g.fillText(b,x+38,y+122);
+ g.textAlign='left';g.fillStyle=tw;g.font='800 52px '+F;g.fillText('Today’s Luck',215,212);
+ g.fillStyle=tg;g.font='700 40px '+F;g.fillText('Merry Christmas',100,460);g.fillStyle=G100?'rgba(58,34,0,.75)':'rgba(255,255,255,.75)';g.font='600 36px '+F;g.fillText(L.date,100,510);
+ g.save();g.shadowColor=G100?'rgba(255,255,235,.95)':'rgba(0,0,0,.35)';g.shadowBlur=30;g.fillStyle=tw;g.font='800 280px '+F;g.fillText(String(L.score),86,775);g.restore();
+ g.font='800 280px '+F;const w2=g.measureText(String(L.score)).width;g.fillStyle=tg;g.font='700 52px '+F;g.fillText('/ 100',100+w2+10,775);
+ g.fillStyle=tw;g.font='800 68px '+F;{let line='',y=880;for(const word of L.h.split(' ')){const t=line?line+' '+word:word;if(g.measureText(t).width>880&&line){g.fillText(line,100,y);line=word;y+=80}else line=t}g.fillText(line,100,y)}
+ [['Lucky color',L.color],['Lucky numbers',L.nums],['Best time',L.hours],['Keyword',L.kw]].forEach(([a,b],i)=>{const x=100+(i%2)*450,y=1010+Math.floor(i/2)*180;g.fillStyle=G100?'rgba(255,250,228,.55)':'rgba(255,255,255,.15)';rr(x,y,430,150,36);g.fillStyle=tg;g.font='600 32px '+F;g.fillText(a,x+38,y+62);g.fillStyle=tw;g.font='700 48px '+F;g.fillText(b,x+38,y+122);
   g.fillStyle='#fff';rr(x+14,y-8,402,20,10);for(let dx=26;dx<=404;dx+=26){const r=11+((dx*7)%9);C(x+dx,y+2-r*.45,r,'#fff')}C(x+30,y+14,9,'#fff');C(x+400,y+14,8,'#fff')});
  // snowy ground (back)
  g.fillStyle='#eef3fb';g.beginPath();g.moveTo(0,1700);g.quadraticCurveTo(200,1650,420,1712);g.quadraticCurveTo(700,1775,880,1705);g.quadraticCurveTo(990,1665,W,1690);g.lineTo(W,H);g.lineTo(0,H);g.fill();
@@ -687,11 +694,11 @@ function goldify(g,L,F){
  let sd=977;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
  g.save();
  // gold tint that keeps the artwork's light and shade
- g.globalCompositeOperation='color';const gc=g.createLinearGradient(0,0,W,H);gc.addColorStop(0,'#f2c14e');gc.addColorStop(.5,'#d99a1e');gc.addColorStop(1,'#e8b33a');g.fillStyle=gc;g.fillRect(0,0,W,H);
+ g.globalCompositeOperation='color';const gc=g.createLinearGradient(0,0,W,H);gc.addColorStop(0,'#f7b33c');gc.addColorStop(.5,'#ee9f24');gc.addColorStop(1,'#f5ab32');g.fillStyle=gc;g.fillRect(0,0,W,H);
  // foil shine
- g.globalCompositeOperation='soft-light';const sh=g.createLinearGradient(0,0,W,H);[[0,'rgba(255,250,220,.9)'],[.35,'rgba(150,95,10,.6)'],[.55,'rgba(255,245,200,.85)'],[.8,'rgba(140,85,5,.6)'],[1,'rgba(255,240,190,.8)']].forEach(([a,c])=>sh.addColorStop(a,c));g.fillStyle=sh;g.fillRect(0,0,W,H);
+ g.globalCompositeOperation='soft-light';const sh=g.createLinearGradient(0,0,W,H);[[0,'rgba(255,252,230,.9)'],[.35,'rgba(210,140,30,.35)'],[.55,'rgba(255,248,215,.9)'],[.8,'rgba(205,130,25,.35)'],[1,'rgba(255,244,200,.85)']].forEach(([a,c])=>sh.addColorStop(a,c));g.fillStyle=sh;g.fillRect(0,0,W,H);
  // rainbow holo bands
- g.globalCompositeOperation='overlay';[[-300,.5],[520,.4],[1250,.45]].forEach(([o,a])=>{const hg=g.createLinearGradient(o,0,o+900,900);[[0,'rgba(255,90,180,0)'],[.2,`rgba(255,90,180,${a})`],[.4,`rgba(90,200,255,${a})`],[.6,`rgba(120,255,150,${a})`],[.8,`rgba(255,235,90,${a})`],[1,'rgba(255,235,90,0)']].forEach(([t,c])=>hg.addColorStop(t,c));g.fillStyle=hg;g.fillRect(0,0,W,H)});
+ g.globalCompositeOperation='overlay';[[-300,.5],[520,.4],[1250,.45]].forEach(([o,a])=>{const hg=g.createLinearGradient(o,0,o+900,900);[[0,'rgba(255,120,190,0)'],[.25,`rgba(255,120,190,${a})`],[.5,`rgba(255,255,255,${a})`],[.75,`rgba(255,200,90,${a})`],[1,'rgba(255,200,90,0)']].forEach(([t,c])=>hg.addColorStop(t,c));g.fillStyle=hg;g.fillRect(0,0,W,H)});
  // brushed-foil texture
  g.globalCompositeOperation='source-over';g.strokeStyle='rgba(255,255,255,.06)';g.lineWidth=2;for(let x=-H;x<W;x+=9){g.beginPath();g.moveTo(x,0);g.lineTo(x+H,H);g.stroke()}
  g.restore();
@@ -714,8 +721,8 @@ async function makeImg(){
 }
 function drawPlain(g,L,F){
  const G=[['#d7f3ea','#d4e6ff','#e2d9ff'],['#cfe8ff','#d8d6ff','#f0d4ff'],['#ffd9c7','#ffc7dc','#dccfff'],['#ffe0a8','#ffc2b4','#ffb3d4']][L.tier];
- const gr=g.createLinearGradient(0,0,1080,1920);gr.addColorStop(0,G[0]);gr.addColorStop(.5,G[1]);gr.addColorStop(1,G[2]);g.fillStyle=gr;g.fillRect(0,0,1080,1920);
- const rg=g.createRadialGradient(900,260,10,900,260,520);rg.addColorStop(0,'rgba(255,255,255,.8)');rg.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=rg;g.fillRect(0,0,1080,1100);
+ if(L.score===100)goldBg(g,1080,1920);else{const gr=g.createLinearGradient(0,0,1080,1920);gr.addColorStop(0,G[0]);gr.addColorStop(.5,G[1]);gr.addColorStop(1,G[2]);g.fillStyle=gr;g.fillRect(0,0,1080,1920);
+ const rg=g.createRadialGradient(900,260,10,900,260,520);rg.addColorStop(0,'rgba(255,255,255,.8)');rg.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=rg;g.fillRect(0,0,1080,1100)}
  const rr=(x,y,w,h,r)=>{g.beginPath();if(g.roundRect)g.roundRect(x,y,w,h,r);else g.rect(x,y,w,h);g.fill()};
  const ink='#1f1d3a',soft='rgba(31,29,58,.6)';
  // logo badge
