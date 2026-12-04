@@ -403,7 +403,7 @@ const fmtD=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
 let curBirth=null,allM=[],unlocked=false,lastR=null,resultText='',shareText='';
 const SITE=(location.protocol==='https:'&&!/claude/.test(location.hostname))?location.origin+location.pathname:'';
 const E=encodeURIComponent,withU=(t,u)=>t+(u?' '+u:'');
-const NETS=[['X','x-twitter',(t,u)=>'https://x.com/intent/tweet?text='+E(t)+(u?'&url='+E(u):'')],['Threads','threads',(t,u)=>'https://www.threads.net/intent/post?text='+E(withU(t,u))],['WhatsApp','whatsapp',(t,u)=>'https://wa.me/?text='+E(withU(t,u))],['Facebook','facebook-f',(t,u)=>'https://www.facebook.com/sharer/sharer.php?u='+E(u)],['Reddit','reddit-alien',(t,u)=>'https://www.reddit.com/submit?title='+E(t)+(u?'&url='+E(u):'')],['Telegram','telegram',(t,u)=>'https://t.me/share/url?url='+E(u||'')+'&text='+E(t)]];
+const NETS=[['X','x-twitter',(t,u)=>'https://x.com/intent/tweet?text='+E(t)+(u?'&url='+E(u):'')],['Threads','threads',(t,u)=>'https://www.threads.com/intent/post?text='+E(withU(t,u))],['WhatsApp','whatsapp',(t,u)=>'https://wa.me/?text='+E(withU(t,u))],['Facebook','facebook-f',(t,u)=>'https://www.facebook.com/sharer/sharer.php?u='+E(u)],['Reddit','reddit-alien',(t,u)=>'https://www.reddit.com/submit?title='+E(t)+(u?'&url='+E(u):'')],['Telegram','telegram',(t,u)=>'https://t.me/share/url?url='+E(u||'')+'&text='+E(t)]];
 
 function render(birth){
  curBirth=birth;const now=new Date(),o=daily(birth,now);
@@ -451,7 +451,7 @@ function note(t){$('share-note').textContent=t;$('share-note').hidden=false}
 function buildShare(){
  const s=$('share'),ib=(label,cls,n,fn)=>{const b=el('button','ic');b.type='button';b.title=label;b.setAttribute('aria-label',label);if(n)b.dataset.n=n;b.append(el('i',cls));b.addEventListener('click',fn);return b};
  s.replaceChildren(ib('Instagram','fa-brands fa-instagram','instagram',()=>shareImg('Instagram')),ib('TikTok','fa-brands fa-tiktok','tiktok',()=>shareImg('TikTok')));
- NETS.filter(n=>SITE||n[0]!=='Facebook').forEach(([name,ic,f])=>{const a=el('a','ic');a.dataset.n=ic;a.href=f(resultText,SITE);a.target='_blank';a.rel='noopener';a.title=name;a.setAttribute('aria-label','Share on '+name);a.append(el('i','fa-brands fa-'+ic));s.append(a)});
+ NETS.filter(n=>SITE||n[0]!=='Facebook').forEach(([name,ic,f])=>{const a=el('a','ic');a.dataset.n=ic;a.href=f(resultText,SITE);a.target='_blank';a.rel='noopener';a.title=name;a.setAttribute('aria-label','Share on '+name);a.append(el('i','fa-brands fa-'+ic));a.addEventListener('click',e=>shareNet(e,name,a.href));s.append(a)});
  s.append(ib('Save image','fa-solid fa-download','',saveImg),ib('Copy','fa-solid fa-link','',copyText));
  if(navigator.share)s.append(ib('More','fa-solid fa-share-nodes','',nativeShare));
 }
@@ -461,6 +461,15 @@ async function getCard(){if(!cardBlob)await prepCard();return cardBlob}
 function canShareFile(){return !!(cardFile&&navigator.share&&navigator.canShare&&navigator.canShare({files:[cardFile]}))}
 function storyHelp(app){const n=$('share-note');n.hidden=false;n.replaceChildren();const t=el('span');t.textContent=`Picture saved? Open ${app}, tap + and choose Story, then pick this picture. `;n.append(t);
  if(app==='Instagram'){const a=el('a');a.href='instagram://story-camera';a.textContent='Open Instagram';a.style.fontWeight='700';a.style.color='#fff';n.append(a)}}
+// Share the card picture itself to a network. Phones: share sheet with the image and caption (pick the app there).
+// Computers: networks can't take a picture through a link, so the card is saved first and the post window opens with the text.
+function shareNet(e,name,href){
+ if(PHONE&&canShareFile()){e.preventDefault();
+  navigator.share({files:[cardFile],text:shareText}).then(()=>note(`Shared! If ${name} didn't open, pick it in the share menu next time.`)).catch(err=>{if(err&&err.name==='AbortError')return;window.open(href,'_blank','noopener')});
+  note(`Choose ${name} in the share menu to post your card.`);return}
+ if(!PHONE&&cardBlob){const u=URL.createObjectURL(cardBlob),d=el('a');d.href=u;d.download='todays-luck.png';document.body.append(d);d.click();d.remove();
+  note(`Your card image was saved. Attach it to your ${name} post with the photo button.`)}
+}
 function copyText(){const fail=()=>{const t=$('share-text');t.value=shareText;t.hidden=false;t.select();note('Select and copy the text above.')};
  try{navigator.clipboard.writeText(shareText).then(()=>note('Copied.'),fail)}catch{fail()}}
 function wrap(g,t,x,y,w,lh){let line='';for(const word of t.split(' ')){const test=line?line+' '+word:word;if(g.measureText(test).width>w&&line){g.fillText(line,x,y);line=word;y+=lh}else line=test}g.fillText(line,x,y)}
