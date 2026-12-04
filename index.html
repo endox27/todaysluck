@@ -207,6 +207,9 @@ html.xmas,html.xmas body{background:#3f5fc4}
 .xmas .hi .pill{background:linear-gradient(100deg,#e0303f,#ff7a59)}
 #xm-ground{display:block;width:100%;height:auto;margin-top:6px}
 @media (prefers-reduced-motion:reduce){#xm-snow{display:none}#xm-lights i{animation:none}}
+
+.cardprev{margin:4px auto 0;width:min(72%,300px)}
+.cardprev img{display:block;width:100%;border-radius:18px;box-shadow:0 18px 40px -18px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.35)}
 </style>
 </head>
 <body>
@@ -251,6 +254,7 @@ html.xmas,html.xmas body{background:#3f5fc4}
 <div class="area"><span class="ti" style="--c:#1597a8"><i class="fa-solid fa-leaf"></i></span><div><b>Health</b><p id="t-health"></p></div></div>
 </div>
 <div class="slip"><span>Advice of the day</span><p id="t-adv"></p></div>
+<figure class="cardprev"><img id="card-prev" alt="Your shareable Today’s Luck card" hidden></figure>
 <p class="cap">Share your luck</p>
 <div class="share" id="share"></div>
 <p class="note" id="share-note" aria-live="polite" hidden></p>
@@ -412,7 +416,7 @@ function render(birth){
  // share
  resultText=`My luck today: ${o.score}/100. ${o.h}. Keyword: ${o.kw}.`;shareText=withU(resultText,SITE);
  lastR={tier:tierOf(o.score),hours:o.hours,score:o.score,h:o.h,kw:o.kw,color:o.color[0],nums:o.nums,date:now.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})};
- buildShare();$('share-img').hidden=true;$('share-text').hidden=true;$('share-note').hidden=true;
+ buildShare();prepCard();$('share-img').hidden=true;$('share-text').hidden=true;$('share-note').hidden=true;
 }
 function monthLocked(){
  $('m-list').replaceChildren(...allM.map((x,i)=>{const r=el('div','row'),l=el('div','two');
@@ -443,6 +447,12 @@ function buildShare(){
  s.append(ib('Save image','fa-solid fa-download','',saveImg),ib('Copy','fa-solid fa-link','',copyText));
  if(navigator.share)s.append(ib('More','fa-solid fa-share-nodes','',nativeShare));
 }
+let cardBlob=null,cardFile=null;
+async function prepCard(){cardBlob=cardFile=null;const im=$('card-prev');try{const b=await makeImg();cardBlob=b;cardFile=new File([b],'todays-luck.png',{type:'image/png'});if(im.dataset.u)URL.revokeObjectURL(im.dataset.u);im.dataset.u=URL.createObjectURL(b);im.src=im.dataset.u;im.hidden=false}catch{im.hidden=true}}
+async function getCard(){if(!cardBlob)await prepCard();return cardBlob}
+function canShareFile(){return !!(cardFile&&navigator.share&&navigator.canShare&&navigator.canShare({files:[cardFile]}))}
+function storyHelp(app){const n=$('share-note');n.hidden=false;n.replaceChildren();const t=el('span');t.textContent=`Picture saved? Open ${app}, tap + and choose Story, then pick this picture. `;n.append(t);
+ if(app==='Instagram'){const a=el('a');a.href='instagram://story-camera';a.textContent='Open Instagram';a.style.fontWeight='700';a.style.color='#fff';n.append(a)}}
 function copyText(){const fail=()=>{const t=$('share-text');t.value=shareText;t.hidden=false;t.select();note('Select and copy the text above.')};
  try{navigator.clipboard.writeText(shareText).then(()=>note('Copied.'),fail)}catch{fail()}}
 function wrap(g,t,x,y,w,lh){let line='';for(const word of t.split(' ')){const test=line?line+' '+word:word;if(g.measureText(test).width>w&&line){g.fillText(line,x,y);line=word;y+=lh}else line=test}g.fillText(line,x,y)}
@@ -624,14 +634,13 @@ async function makeImg(){
 function showImg(blob,msg){const url=URL.createObjectURL(blob),img=$('share-img');img.src=url;img.hidden=false;const a=el('a');a.href=url;a.download='todays-luck.png';document.body.append(a);a.click();a.remove();note(msg)}
 const PHONE=matchMedia('(pointer:coarse)').matches;
 function showOnly(blob,msg){const img=$('share-img');img.src=URL.createObjectURL(blob);img.hidden=false;note(msg)}
-async function saveImg(){try{const blob=await makeImg();
- if(PHONE){const f=new File([blob],'todays-luck.png',{type:'image/png'});
-  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});note('Tap “Save Image” (iPhone) or “Save to Photos/Gallery” to keep it in your photos.');return}catch(e){if(e&&e.name==='AbortError'){showOnly(blob,'Press and hold the picture below to save it to your photos.');return}}}
-  showOnly(blob,'Press and hold the picture below and choose “Save to Photos”.');return}
- showImg(blob,'Image saved to your downloads.')}catch{note('Could not create the image on this device.')}}
-async function shareImg(app){try{const blob=await makeImg(),f=new File([blob],'todays-luck.png',{type:'image/png'});
- if(navigator.share&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Today’s Luck',text:shareText});note(`Pick ${app} in the share menu to post it to your story.`);return}catch(e){if(e&&e.name==='AbortError')return}}
- showImg(blob,`Save the picture, then open ${app} and post it to your story.`)}catch{note('Could not create the image on this device.')}}
+function saveImg(){
+ if(PHONE&&canShareFile()){navigator.share({files:[cardFile]}).then(()=>note('Tap “Save Image” (iPhone) or “Save to Photos/Gallery” to keep it in your photos.')).catch(e=>{if(e&&e.name==='AbortError')return;getCard().then(b=>showOnly(b,'Press and hold the picture below and choose “Save to Photos”.'))});return}
+ getCard().then(b=>{if(PHONE)showOnly(b,'Press and hold the picture below and choose “Save to Photos”.');else showImg(b,'Image saved to your downloads.')}).catch(()=>note('Could not create the image on this device.'))}
+function shareImg(app){
+ if(canShareFile()){navigator.share({files:[cardFile]}).then(()=>note(`Posted? If you picked ${app}, choose Story to share it there.`)).catch(e=>{if(e&&e.name==='AbortError')return;fallbackStory(app)});return}
+ fallbackStory(app)}
+async function fallbackStory(app){try{const blob=await getCard();if(PHONE){showOnly(blob,'');storyHelp(app);const n=$('share-note');n.prepend(el('span'));n.firstChild.textContent='Press and hold the picture below to save it. '}else{showImg(blob,'');storyHelp(app)}}catch{note('Could not create the image on this device.')}}
 async function nativeShare(){try{const data={title:'Today’s Luck',text:shareText};
  try{const f=new File([await makeImg()],'todays-luck.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]}))data.files=[f];else if(SITE)data.url=SITE}catch{}
  await navigator.share(data)}catch(e){if(e&&e.name==='AbortError')return;note('Sharing is not available here.')}}
