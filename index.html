@@ -218,7 +218,7 @@ html.xmas,html.xmas body{background:#3f5fc4}
 @media (prefers-reduced-motion:reduce){#xm-snow{display:none}#xm-lights i{animation:none}}
 
 /* ===== 100/100: the rare golden card. Same card design, turned to gold foil with a rainbow holo shimmer ===== */
-.fc[data-tier="gold"]::before{border-radius:28px;-webkit-backdrop-filter:sepia(1) saturate(2.6) hue-rotate(-8deg) brightness(1.08) contrast(1.06);backdrop-filter:sepia(1) saturate(2.6) hue-rotate(-8deg) brightness(1.08) contrast(1.06);background:linear-gradient(115deg,rgba(255,255,255,0) 18%,rgba(255,110,190,.30) 30%,rgba(255,255,255,.38) 40%,rgba(255,200,120,.32) 50%,rgba(255,240,110,.32) 60%,rgba(255,255,255,0) 74%) 0 0/300% 100%;animation:holo 3.2s ease-in-out infinite alternate}
+.fc[data-tier="gold"]::before{border-radius:28px;-webkit-backdrop-filter:sepia(1) saturate(3.4) hue-rotate(-10deg) brightness(.98) contrast(1.1);backdrop-filter:sepia(1) saturate(3.4) hue-rotate(-10deg) brightness(.98) contrast(1.1);background:linear-gradient(115deg,rgba(255,255,255,0) 18%,rgba(255,110,190,.30) 30%,rgba(255,255,255,.38) 40%,rgba(255,200,120,.32) 50%,rgba(255,240,110,.32) 60%,rgba(255,255,255,0) 74%) 0 0/300% 100%;animation:holo 3.2s ease-in-out infinite alternate}
 @keyframes holo{from{background-position:0% 0}to{background-position:100% 0}}
 :is(html,.xmas) .fc[data-tier="gold"]{box-shadow:0 0 0 3px #fbe39a inset,0 0 0 6px rgba(122,74,0,.35) inset,0 24px 60px -16px rgba(255,190,60,.95),0 0 44px -6px rgba(255,214,100,.85)}
 html:not(.xmas) .fc[data-tier="gold"] .big span{background:linear-gradient(180deg,#7a4a00 0%,#3a2200 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
@@ -530,8 +530,8 @@ const CARD_THEMES={11:'xmas'};
 function cardTheme(){return CARD_THEMES[new Date().getMonth()]||''}
 // Bright glittering gold background for the 100/100 card.
 function goldBg(g,W,H){
- const bg=g.createLinearGradient(0,0,W,H);[[0,'#fff3b8'],[.2,'#ffd862'],[.42,'#f6b93b'],[.6,'#ffe594'],[.8,'#f2ad2e'],[1,'#ffd56a']].forEach(([a,c])=>bg.addColorStop(a,c));g.fillStyle=bg;g.fillRect(0,0,W,H);
- [[880,300,520],[180,1150,560],[760,1600,480]].forEach(([x,y,r])=>{const rg=g.createRadialGradient(x,y,10,x,y,r);rg.addColorStop(0,'rgba(255,255,235,.75)');rg.addColorStop(1,'rgba(255,255,235,0)');g.fillStyle=rg;g.fillRect(0,0,W,H)});
+ const bg=g.createLinearGradient(0,0,W,H);[[0,'#ffe07a'],[.2,'#f5b52a'],[.42,'#dc9410'],[.6,'#f6c444'],[.8,'#d08408'],[1,'#eeae2c']].forEach(([a,c])=>bg.addColorStop(a,c));g.fillStyle=bg;g.fillRect(0,0,W,H);
+ [[880,300,520],[180,1150,560],[760,1600,480]].forEach(([x,y,r])=>{const rg=g.createRadialGradient(x,y,10,x,y,r);rg.addColorStop(0,'rgba(255,240,190,.5)');rg.addColorStop(1,'rgba(255,240,190,0)');g.fillStyle=rg;g.fillRect(0,0,W,H)});
  let sd=4242;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
  for(let i=0;i<1400;i++){const x=rnd()*W,y=rnd()*H,r=.8+rnd()*2.6,c=rnd()<.6?`rgba(255,255,255,${.35+rnd()*.6})`:`rgba(255,226,130,${.5+rnd()*.5})`;g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
 }
@@ -694,9 +694,9 @@ function goldify(g,L,F){
  let sd=977;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
  g.save();
  // gold tint that keeps the artwork's light and shade
- g.globalCompositeOperation='color';const gc=g.createLinearGradient(0,0,W,H);gc.addColorStop(0,'#f7b33c');gc.addColorStop(.5,'#ee9f24');gc.addColorStop(1,'#f5ab32');g.fillStyle=gc;g.fillRect(0,0,W,H);
+ g.globalCompositeOperation='color';const gc=g.createLinearGradient(0,0,W,H);gc.addColorStop(0,'#eea51e');gc.addColorStop(.5,'#dc8c0c');gc.addColorStop(1,'#e99c18');g.fillStyle=gc;g.fillRect(0,0,W,H);
  // foil shine
- g.globalCompositeOperation='soft-light';const sh=g.createLinearGradient(0,0,W,H);[[0,'rgba(255,252,230,.9)'],[.35,'rgba(210,140,30,.35)'],[.55,'rgba(255,248,215,.9)'],[.8,'rgba(205,130,25,.35)'],[1,'rgba(255,244,200,.85)']].forEach(([a,c])=>sh.addColorStop(a,c));g.fillStyle=sh;g.fillRect(0,0,W,H);
+ g.globalCompositeOperation='soft-light';const sh=g.createLinearGradient(0,0,W,H);[[0,'rgba(255,240,190,.6)'],[.35,'rgba(190,115,10,.45)'],[.55,'rgba(255,236,170,.6)'],[.8,'rgba(180,105,5,.45)'],[1,'rgba(255,232,160,.55)']].forEach(([a,c])=>sh.addColorStop(a,c));g.fillStyle=sh;g.fillRect(0,0,W,H);
  // rainbow holo bands
  g.globalCompositeOperation='overlay';[[-300,.5],[520,.4],[1250,.45]].forEach(([o,a])=>{const hg=g.createLinearGradient(o,0,o+900,900);[[0,'rgba(255,120,190,0)'],[.25,`rgba(255,120,190,${a})`],[.5,`rgba(255,255,255,${a})`],[.75,`rgba(255,200,90,${a})`],[1,'rgba(255,200,90,0)']].forEach(([t,c])=>hg.addColorStop(t,c));g.fillStyle=hg;g.fillRect(0,0,W,H)});
  // brushed-foil texture
