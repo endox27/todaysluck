@@ -829,5 +829,6 @@ let saved=null;try{saved=localStorage.getItem('birth')}catch{}
 const sb=parse(saved);if(sb){setVal(saved);show(sb)}
 }
 </script>
+<script>try{if(localStorage.getItem('tl_owner')==='1'){var h=document.querySelector('header'),sel=document.createElement('select');sel.className='lang';sel.setAttribute('data-noi18n','');sel.setAttribute('aria-label','Language');[['en','EN'],['ko','한국어'],['zh-Hant','繁中'],['zh-Hans','简中']].forEach(function(o){sel.add(new Option(o[1],o[0]))});sel.value=window.LANG||'en';sel.onchange=function(){setLang(sel.value)};h.appendChild(sel)}}catch(e){}</script>
 </body>
 </html>
