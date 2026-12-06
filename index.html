@@ -767,7 +767,7 @@ function show(b){render(b);$('res').hidden=false}
 $('form').addEventListener('submit',e=>{e.preventDefault();const v=val(),b=parse(v);
  if(!b){$('note').textContent='Please choose a valid month, day and year.';return}
  try{localStorage.setItem('birth',v)}catch{}
- $('note').textContent='Your birthday stays on this device.';show(b)});
+ $('note').textContent='Your birthday stays on this device.';show(b);tab('today')});
 document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.p)));
 
 // face reading (runs only in the browser)
@@ -887,6 +887,6 @@ let saved=null;try{saved=localStorage.getItem('birth')}catch{}
 const sb=parse(saved);if(sb){setVal(saved);show(sb)}
 }
 </script>
-<script>try{(function(){var h1=document.querySelector('header h1');function home(){try{window.scrollTo(0,0)}catch(e){}location.href=location.pathname}var lg=h1&&h1.previousElementSibling;if(lg&&lg.tagName.toLowerCase()==='svg'){lg.style.cursor='pointer';lg.addEventListener('click',home)}if(h1){h1.style.cursor='pointer';h1.addEventListener('click',home)}})();if(localStorage.getItem('tl_owner')==='1'||/(^|; )tl_owner=1/.test(document.cookie)){var h=document.querySelector('header'),sel=document.createElement('select');sel.className='lang';sel.setAttribute('data-noi18n','');sel.setAttribute('aria-label','Language');[['en','EN'],['ko','한국어'],['zh-Hant','繁中'],['zh-Hans','简中']].forEach(function(o){sel.add(new Option(o[1],o[0]))});sel.value=window.LANG||'en';sel.onchange=function(){setLang(sel.value)};h.appendChild(sel)}}catch(e){}</script>
+<script>try{(function(){var h1=document.querySelector('header h1');function home(){try{localStorage.removeItem('birth')}catch(e){}try{window.scrollTo(0,0)}catch(e){}location.href=location.pathname}var lg=h1&&h1.previousElementSibling;if(lg&&lg.tagName.toLowerCase()==='svg'){lg.style.cursor='pointer';lg.addEventListener('click',home)}if(h1){h1.style.cursor='pointer';h1.addEventListener('click',home)}})();if(localStorage.getItem('tl_owner')==='1'||/(^|; )tl_owner=1/.test(document.cookie)){var h=document.querySelector('header'),sel=document.createElement('select');sel.className='lang';sel.setAttribute('data-noi18n','');sel.setAttribute('aria-label','Language');[['en','EN'],['ko','한국어'],['zh-Hant','繁中'],['zh-Hans','简中']].forEach(function(o){sel.add(new Option(o[1],o[0]))});sel.value=window.LANG||'en';sel.onchange=function(){setLang(sel.value)};h.appendChild(sel)}}catch(e){}</script>
 </body>
 </html>
