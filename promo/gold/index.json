@@ -1,0 +1,452 @@
+{
+ "2026-12-07-gold-a": {
+  "date": "December 7, 2026",
+  "score": 100,
+  "headline": "A day of support",
+  "lucky_color": "White",
+  "lucky_numbers": "6, 7",
+  "best_time": "5 PM\u20137 PM",
+  "keyword": "Lightness"
+ },
+ "2026-12-07-gold-b": {
+  "date": "December 7, 2026",
+  "score": 100,
+  "headline": "A day for results",
+  "lucky_color": "Silver",
+  "lucky_numbers": "8, 9",
+  "best_time": "9 AM\u201311 AM",
+  "keyword": "Courage"
+ },
+ "2026-12-08-gold-a": {
+  "date": "December 8, 2026",
+  "score": 100,
+  "headline": "A day to team up",
+  "lucky_color": "Coral",
+  "lucky_numbers": "4, 8",
+  "best_time": "11 AM\u20131 PM",
+  "keyword": "Preparation"
+ },
+ "2026-12-08-gold-b": {
+  "date": "December 8, 2026",
+  "score": 100,
+  "headline": "A day to speak up",
+  "lucky_color": "Yellow",
+  "lucky_numbers": "1, 4",
+  "best_time": "7 PM\u20139 PM",
+  "keyword": "Trust"
+ },
+ "2026-12-09-gold-a": {
+  "date": "December 9, 2026",
+  "score": 100,
+  "headline": "A day of support",
+  "lucky_color": "Black",
+  "lucky_numbers": "1, 2",
+  "best_time": "9 AM\u201311 AM",
+  "keyword": "Courage"
+ },
+ "2026-12-09-gold-b": {
+  "date": "December 9, 2026",
+  "score": 100,
+  "headline": "A day of support",
+  "lucky_color": "Lavender",
+  "lucky_numbers": "3, 7",
+  "best_time": "7 PM\u20139 PM",
+  "keyword": "Steadiness"
+ },
+ "2026-12-10-gold-a": {
+  "date": "December 10, 2026",
+  "score": 100,
+  "headline": "A day to speak up",
+  "lucky_color": "Mint",
+  "lucky_numbers": "2, 6",
+  "best_time": "1 PM\u20133 PM",
+  "keyword": "Rest"
+ },
+ "2026-12-10-gold-b": {
+  "date": "December 10, 2026",
+  "score": 100,
+  "headline": "A day for results",
+  "lucky_color": "Sky blue",
+  "lucky_numbers": "1, 4",
+  "best_time": "3 PM\u20135 PM",
+  "keyword": "Growth"
+ },
+ "2026-12-11-gold-a": {
+  "date": "December 11, 2026",
+  "score": 100,
+  "headline": "A day to speak up",
+  "lucky_color": "Sky blue",
+  "lucky_numbers": "1, 7",
+  "best_time": "7 AM\u20139 AM",
+  "keyword": "Rhythm"
+ },
+ "2026-12-11-gold-b": {
+  "date": "December 11, 2026",
+  "score": 100,
+  "headline": "A day for results",
+  "lucky_color": "Brown",
+  "lucky_numbers": "1, 6",
+  "best_time": "3 PM\u20135 PM",
+  "keyword": "Resilience"
+ },
+ "2026-12-12-gold-a": {
+  "date": "December 12, 2026",
+  "score": 100,
+  "headline": "A day for results",
+  "lucky_color": "Navy",
+  "lucky_numbers": "1, 6",
+  "best_time": "7 PM\u20139 PM",
+  "keyword": "Honesty"
+ },
+ "2026-12-12-gold-b": {
+  "date": "December 12, 2026",
+  "score": 100,
+  "headline": "A day to team up",
+  "lucky_color": "Gold",
+  "lucky_numbers": "2, 7",
+  "best_time": "9 AM\u201311 AM",
+  "keyword": "Honesty"
+ },
+ "2026-12-13-gold-a": {
+  "date": "December 13, 2026",
+  "score": 100,
+  "headline": "A day for results",
+  "lucky_color": "Ivory",
+  "lucky_numbers": "3, 7",
+  "best_time": "11 AM\u20131 PM",
+  "keyword": "Rest"
+ },
+ "2026-12-13-gold-b": {
+  "date": "December 13, 2026",
+  "score": 100,
+  "headline": "A day to speak up",
+  "lucky_color": "Coral",
+  "lucky_numbers": "1, 8",
+  "best_time": "3 PM\u20135 PM",
+  "keyword": "Harmony"
+ },
+ "2026-12-14-gold-a": {
+  "date": "December 14, 2026",
+  "score": 100,
+  "headline": "A day to speak up",
+  "lucky_color": "Lavender",
+  "lucky_numbers": "3, 4",
+  "best_time": "7 PM\u20139 PM",
+  "keyword": "Trust"
+ },
+ "2026-12-14-gold-b": {
+  "date": "December 14, 2026",
+  "score": 100,
+  "headline": "A day of support",
+  "lucky_color": "Red",
+  "lucky_numbers": "7, 9",
+  "best_time": "7 PM\u20139 PM",
+  "keyword": "Resilience"
+ },
+ "2026-12-15-gold-a": {
+  "date": "December 15, 2026",
+  "score": 100,
+  "headline": "A day for results",
+  "lucky_color": "Black",
+  "lucky_numbers": "4, 9",
+  "best_time": "9 AM\u201311 AM",
+  "keyword": "Steadiness"
+ },
+ "2026-12-15-gold-b": {
+  "date": "December 15, 2026",
+  "score": 100,
+  "headline": "A day to speak up",
+  "lucky_color": "Sky blue",
+  "lucky_numbers": "7, 9",
+  "best_time": "9 AM\u201311 AM",
+  "keyword": "Trust"
+ },
+ "2026-12-16-gold-a": {
+  "date": "December 16, 2026",
+  "score": 100,
+  "headline": "A day for results",
+  "lucky_color": "Red",
+  "lucky_numbers": "2, 9",
+  "best_time": "3 PM\u20135 PM",
+  "keyword": "Trust"
+ },
+ "2026-12-16-gold-b": {
+  "date": "December 16, 2026",
+  "score": 100,
+  "headline": "A day to team up",
+  "lucky_color": "Teal",
+  "lucky_numbers": "3, 6",
+  "best_time": "1 PM\u20133 PM",
+  "keyword": "Warmth"
+ },
+ "2026-12-17-gold-a": {
+  "date": "December 17, 2026",
+  "score": 100,
+  "headline": "A day to stay steady",
+  "lucky_color": "Lavender",
+  "lucky_numbers": "1, 6",
+  "best_time": "9 AM\u201311 AM",
+  "keyword": "Clarity"
+ },
+ "2026-12-17-gold-b": {
+  "date": "December 17, 2026",
+  "score": 100,
+  "headline": "A day to stay steady",
+  "lucky_color": "Teal",
+  "lucky_numbers": "2, 3",
+  "best_time": "7 PM\u20139 PM",
+  "keyword": "Openness"
+ },
+ "2026-12-18-gold-a": {
+  "date": "December 18, 2026",
+  "score": 100,
+  "headline": "A day to stay steady",
+  "lucky_color": "Yellow",
+  "lucky_numbers": "6, 7",
+  "best_time": "7 AM\u20139 AM",
+  "keyword": "Honesty"
+ },
+ "2026-12-18-gold-b": {
+  "date": "December 18, 2026",
+  "score": 100,
+  "headline": "A day to speak up",
+  "lucky_color": "Teal",
+  "lucky_numbers": "6, 9",
+  "best_time": "7 AM\u20139 AM",
+  "keyword": "Rest"
+ },
+ "2026-12-19-gold-a": {
+  "date": "December 19, 2026",
+  "score": 100,
+  "headline": "A day to stay steady",
+  "lucky_color": "Brown",
+  "lucky_numbers": "2, 7",
+  "best_time": "7 PM\u20139 PM",
+  "keyword": "Renewal"
+ },
+ "2026-12-19-gold-b": {
+  "date": "December 19, 2026",
+  "score": 100,
+  "headline": "A day to team up",
+  "lucky_color": "Navy",
+  "lucky_numbers": "3, 5",
+  "best_time": "5 PM\u20137 PM",
+  "keyword": "Warmth"
+ },
+ "2026-12-20-gold-a": {
+  "date": "December 20, 2026",
+  "score": 100,
+  "headline": "A day to team up",
+  "lucky_color": "Teal",
+  "lucky_numbers": "2, 7",
+  "best_time": "1 PM\u20133 PM",
+  "keyword": "Growth"
+ },
+ "2026-12-20-gold-b": {
+  "date": "December 20, 2026",
+  "score": 100,
+  "headline": "A day to team up",
+  "lucky_color": "Beige",
+  "lucky_numbers": "1, 9",
+  "best_time": "7 PM\u20139 PM",
+  "keyword": "Curiosity"
+ },
+ "2026-12-21-gold-a": {
+  "date": "December 21, 2026",
+  "score": 100,
+  "headline": "A day to team up",
+  "lucky_color": "Silver",
+  "lucky_numbers": "3, 7",
+  "best_time": "1 PM\u20133 PM",
+  "keyword": "Hope"
+ },
+ "2026-12-21-gold-b": {
+  "date": "December 21, 2026",
+  "score": 100,
+  "headline": "A day for results",
+  "lucky_color": "Teal",
+  "lucky_numbers": "1, 3",
+  "best_time": "3 PM\u20135 PM",
+  "keyword": "Discipline"
+ },
+ "2026-12-22-gold-a": {
+  "date": "December 22, 2026",
+  "score": 100,
+  "headline": "A day for results",
+  "lucky_color": "White",
+  "lucky_numbers": "1, 9",
+  "best_time": "9 AM\u201311 AM",
+  "keyword": "Listening"
+ },
+ "2026-12-22-gold-b": {
+  "date": "December 22, 2026",
+  "score": 100,
+  "headline": "A day to stay steady",
+  "lucky_color": "Burgundy",
+  "lucky_numbers": "1, 5",
+  "best_time": "11 AM\u20131 PM",
+  "keyword": "Kindness"
+ },
+ "2026-12-23-gold-a": {
+  "date": "December 23, 2026",
+  "score": 100,
+  "headline": "A day to stay steady",
+  "lucky_color": "Teal",
+  "lucky_numbers": "1, 9",
+  "best_time": "5 PM\u20137 PM",
+  "keyword": "Timing"
+ },
+ "2026-12-23-gold-b": {
+  "date": "December 23, 2026",
+  "score": 100,
+  "headline": "A day to stay steady",
+  "lucky_color": "Teal",
+  "lucky_numbers": "2, 4",
+  "best_time": "5 PM\u20137 PM",
+  "keyword": "Focus"
+ },
+ "2026-12-24-gold-a": {
+  "date": "December 24, 2026",
+  "score": 100,
+  "headline": "A day for results",
+  "lucky_color": "Coral",
+  "lucky_numbers": "7, 9",
+  "best_time": "11 AM\u20131 PM",
+  "keyword": "Harmony"
+ },
+ "2026-12-24-gold-b": {
+  "date": "December 24, 2026",
+  "score": 100,
+  "headline": "A day to speak up",
+  "lucky_color": "Red",
+  "lucky_numbers": "2, 7",
+  "best_time": "5 PM\u20137 PM",
+  "keyword": "Honesty"
+ },
+ "2026-12-25-gold-a": {
+  "date": "December 25, 2026",
+  "score": 100,
+  "headline": "A day to speak up",
+  "lucky_color": "Burgundy",
+  "lucky_numbers": "3, 4",
+  "best_time": "7 AM\u20139 AM",
+  "keyword": "Renewal"
+ },
+ "2026-12-25-gold-b": {
+  "date": "December 25, 2026",
+  "score": 100,
+  "headline": "A day for results",
+  "lucky_color": "White",
+  "lucky_numbers": "1, 4",
+  "best_time": "1 PM\u20133 PM",
+  "keyword": "Curiosity"
+ },
+ "2026-12-26-gold-a": {
+  "date": "December 26, 2026",
+  "score": 100,
+  "headline": "A day for results",
+  "lucky_color": "Gold",
+  "lucky_numbers": "1, 6",
+  "best_time": "1 PM\u20133 PM",
+  "keyword": "Trust"
+ },
+ "2026-12-26-gold-b": {
+  "date": "December 26, 2026",
+  "score": 100,
+  "headline": "A day to team up",
+  "lucky_color": "Teal",
+  "lucky_numbers": "3, 9",
+  "best_time": "9 AM\u201311 AM",
+  "keyword": "Resilience"
+ },
+ "2026-12-27-gold-a": {
+  "date": "December 27, 2026",
+  "score": 100,
+  "headline": "A day to stay steady",
+  "lucky_color": "Yellow",
+  "lucky_numbers": "1, 8",
+  "best_time": "5 PM\u20137 PM",
+  "keyword": "Balance"
+ },
+ "2026-12-27-gold-b": {
+  "date": "December 27, 2026",
+  "score": 100,
+  "headline": "A day to team up",
+  "lucky_color": "Gold",
+  "lucky_numbers": "6, 7",
+  "best_time": "1 PM\u20133 PM",
+  "keyword": "Simplicity"
+ },
+ "2026-12-28-gold-a": {
+  "date": "December 28, 2026",
+  "score": 100,
+  "headline": "A day to speak up",
+  "lucky_color": "Coral",
+  "lucky_numbers": "5, 6",
+  "best_time": "5 PM\u20137 PM",
+  "keyword": "Timing"
+ },
+ "2026-12-28-gold-b": {
+  "date": "December 28, 2026",
+  "score": 100,
+  "headline": "A day for results",
+  "lucky_color": "Orange",
+  "lucky_numbers": "7, 8",
+  "best_time": "11 AM\u20131 PM",
+  "keyword": "Warmth"
+ },
+ "2026-12-29-gold-a": {
+  "date": "December 29, 2026",
+  "score": 100,
+  "headline": "A day to speak up",
+  "lucky_color": "Brown",
+  "lucky_numbers": "7, 9",
+  "best_time": "9 PM\u201311 PM",
+  "keyword": "Lightness"
+ },
+ "2026-12-29-gold-b": {
+  "date": "December 29, 2026",
+  "score": 100,
+  "headline": "A day to stay steady",
+  "lucky_color": "Silver",
+  "lucky_numbers": "2, 3",
+  "best_time": "7 AM\u20139 AM",
+  "keyword": "Generosity"
+ },
+ "2026-12-30-gold-a": {
+  "date": "December 30, 2026",
+  "score": 100,
+  "headline": "A day for results",
+  "lucky_color": "Ivory",
+  "lucky_numbers": "7, 8",
+  "best_time": "7 AM\u20139 AM",
+  "keyword": "Rhythm"
+ },
+ "2026-12-30-gold-b": {
+  "date": "December 30, 2026",
+  "score": 100,
+  "headline": "A day to team up",
+  "lucky_color": "Black",
+  "lucky_numbers": "1, 5",
+  "best_time": "9 AM\u201311 AM",
+  "keyword": "Play"
+ },
+ "2026-12-31-gold-a": {
+  "date": "December 31, 2026",
+  "score": 100,
+  "headline": "A day to stay steady",
+  "lucky_color": "Lavender",
+  "lucky_numbers": "7, 8",
+  "best_time": "7 PM\u20139 PM",
+  "keyword": "Lightness"
+ },
+ "2026-12-31-gold-b": {
+  "date": "December 31, 2026",
+  "score": 100,
+  "headline": "A day to team up",
+  "lucky_color": "White",
+  "lucky_numbers": "2, 8",
+  "best_time": "11 AM\u20131 PM",
+  "keyword": "Warmth"
+ }
+}
