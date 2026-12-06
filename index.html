@@ -122,10 +122,14 @@ select{font:inherit;font-size:16px;font-weight:600;appearance:none;-webkit-appea
 
 /* face reading */
 .face{text-align:center}.face>p{color:var(--sub)}
-.upl{display:flex;flex-direction:column;align-items:center;gap:10px;margin:16px 0 4px;cursor:pointer}
+.upl{display:flex;flex-direction:column;align-items:center;gap:10px;margin:16px 0 4px}
 .ring{width:150px;height:150px;border-radius:50%;display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--fill);border:2px dashed #d4d1e6}
 .ring img{width:100%;height:100%;object-fit:cover}
 .pick{font-weight:700;color:var(--accent)}
+.picks{display:flex;gap:10px;justify-content:center;margin:12px 0 4px;flex-wrap:wrap}
+.pk{display:inline-flex;align-items:center;gap:7px;padding:11px 18px;border-radius:999px;border:2px solid var(--accent);color:var(--accent);font-weight:700;font-size:15px;cursor:pointer;background:transparent;min-height:44px}
+.pk.main{background:var(--accent);color:#fff}
+.pk:focus-within{outline:3px solid rgba(120,100,255,.35);outline-offset:2px}
 .face .fine{font-size:13px}
 .buy:disabled{opacity:.45;cursor:default}
 .frc{text-align:center}
@@ -329,11 +333,11 @@ html:not(.xmas) .fc[data-tier="gold"] .big span{background:linear-gradient(180de
 <div class="paper face">
 <h3>Face reading</h3>
 <p>Upload a selfie. We measure your face and read it the way traditional face readers do.</p>
-<label class="upl" for="f-in">
-<span class="ring"><img id="f-img" alt="Your selfie" hidden><svg id="f-ph" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#8a86a8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
-<span class="pick" id="f-pick">Take or choose a selfie</span>
-</label>
-<input type="file" id="f-in" accept="image/*" capture="user" class="sr">
+<div class="upl" id="f-up"><span class="ring"><img id="f-img" alt="Your selfie" hidden><svg id="f-ph" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#8a86a8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
+</div>
+<div class="picks"><label class="pk main" for="f-cam"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Take a selfie</span></label><label class="pk" for="f-in"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg><span>Choose a photo</span></label></div>
+<input type="file" id="f-cam" accept="image/*" capture="user" class="sr">
+<input type="file" id="f-in" accept="image/*" class="sr">
 <p class="safe"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Relax: your photo isn’t saved or uploaded.</p>
 <p class="fine">Face the camera in good light.</p>
 <button type="button" class="buy" id="f-go" disabled>Read my face</button>
@@ -775,8 +779,9 @@ const FZ=[['Forehead','Career','#4a5bd6',['In face reading, a forehead like your
 ['Chin','Later life','#24a3b5',['Your chin suggests a comfortable, well-supported later life.','Face readers connect a chin like yours with a strong circle of family and friends.','Your chin points to patience that pays off a little more each year.','A chin like yours is linked to a home that is always full of visitors.']]];
 const FLUCK=['Your eyes','Your smile','Your forehead','Your eyebrows','Your cheeks'];
 let fFile=null;
-$('f-in').addEventListener('change',()=>{const f=$('f-in').files&&$('f-in').files[0];if(!f)return;if(!/^image\//.test(f.type)){$('f-msg').textContent='Please choose a photo file.';return}
- fFile=f;const u=URL.createObjectURL(f);$('f-img').src=u;$('f-img').hidden=false;$('f-ph').style.display='none';$('f-pick').textContent='Change photo';$('f-go').disabled=false;$('f-msg').textContent=''});
+function fPicked(inp){const f=inp.files&&inp.files[0];if(!f)return;if(!/^image\//.test(f.type)){$('f-msg').textContent='Please choose a photo file.';return}
+ fFile=f;const u=URL.createObjectURL(f);$('f-img').src=u;$('f-img').hidden=false;$('f-ph').style.display='none';$('f-go').disabled=false;$('f-msg').textContent=''}
+['f-cam','f-in'].forEach(id=>$(id).addEventListener('change',()=>fPicked($(id))));
 async function faceRead(file){
  const url=URL.createObjectURL(file),img=new Image();await new Promise((r,j)=>{img.onload=r;img.onerror=j;img.src=url});
  const S=96,c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d'),m=Math.min(img.width,img.height);
@@ -847,7 +852,7 @@ $('f-go').addEventListener('click',async()=>{if(!fFile)return;$('f-go').disabled
    showFace({type:r.type,score:r.score,bal:r.bal,zones:r.zones.map(([a,b,col,t])=>[a+' · '+b,col,'',t]),lucky:r.lucky},'The face reader could not load, so this is a basic reading. Try again on a stable connection.')}
  }catch{$('f-msg').textContent='Could not read this photo. Try another one.'}
  $('f-go').disabled=false});
-$('f-again').addEventListener('click',()=>{$('f-res').hidden=true;$('f-in').value='';$('f-in').click()});
+$('f-again').addEventListener('click',()=>{$('f-res').hidden=true;$('f-in').value='';$('f-cam').value='';$('f-up').scrollIntoView({block:'center'})});
 
 // unlock (preview)
 // PayPal payment link. Its auto-return URL is https://todaysluck.app/?paid=paypal-7days
