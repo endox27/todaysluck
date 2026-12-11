@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261206110541">
+<meta name="build" content="20261212013000">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Today’s Luck</title>
 <script src="i18n.js?v=20261206110541"></script>
@@ -879,10 +879,10 @@ $('f-go').addEventListener('click',async()=>{if(!fFile)return;$('f-go').disabled
 $('f-again').addEventListener('click',()=>{$('f-res').hidden=true;$('f-in').value='';$('f-cam').value='';$('f-up').scrollIntoView({block:'center'})});
 
 // unlock (preview)
-// PayPal payment link. Its auto-return URL is https://todaysluck.app/?paid=paypal-7days
-const PAY_URL='https://www.paypal.com/ncp/payment/YYX8GZ4BT3RKJ';
+// PayPal payment link (14 days, $2.99). Its auto-return URL is https://todaysluck.app/?paid=paypal-14days
+const PAY_URL='https://www.paypal.com/ncp/payment/6JBNTXQHYLW2W';
 function closePay(){$('pay').hidden=true;$('m-buy').focus()}
-const PP_SRC='https://www.paypal.com/sdk/js?client-id=BAAujF2Ek_0Fe1DikR0E2vm8n7qZwZteCl7RiPodgS5TDSLqKt035oiKij0lUB1yJHWXIrh1FnWQHPJDMA&components=hosted-buttons&disable-funding=venmo&currency=USD',PP_ID='YYX8GZ4BT3RKJ';let ppState=0;
+const PP_SRC='https://www.paypal.com/sdk/js?client-id=BAAujF2Ek_0Fe1DikR0E2vm8n7qZwZteCl7RiPodgS5TDSLqKt035oiKij0lUB1yJHWXIrh1FnWQHPJDMA&components=hosted-buttons&disable-funding=venmo&currency=USD',PP_ID='6JBNTXQHYLW2W';let ppState=0;
 function ppFail(){ppState=2;$('pp-wait').hidden=true;$('pay-go').hidden=false}
 function loadPP(){if(ppState)return;ppState=1;const sc=document.createElement('script');sc.src=PP_SRC;
  sc.onload=()=>{try{Promise.resolve(window.paypal.HostedButtons({hostedButtonId:PP_ID}).render('#pp-box')).then(()=>{$('pp-wait').hidden=true}).catch(ppFail)}catch(e){ppFail()}};
