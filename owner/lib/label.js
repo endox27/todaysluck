@@ -52,4 +52,9 @@ window.readLabel=async u=>{const im=new Image();im.src=u;await im.decode();const
  let co=company;if(!psa&&ny&&!/BRG|CGC|BGS|SGC|TAG/.test(co)){const q=document.createElement('canvas');q.width=Z*.45+30;q.height=hz*2.6+20;const g=q.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,q.width,q.height);g.drawImage(c0,0,ny-hz*1,Z*.45,hz*2.6,15,10,Z*.45,hz*2.6);const s=(await run(q,{tessedit_pageseg_mode:'7'})).flatMap(n=>n.ws).map(k=>k.t).join(' ');co=/brg/i.test(s)?'BRG':/cgc/i.test(s)?'CGC':/sgc/i.test(s)?'SGC':co}
  const cert=got.find((n,i)=>got.indexOf(n)!==i)||'';
  return{...none,kind:name||cert?'slab':'none',company:co,cert,grade,special:/PRISTINE/.test(U)?'pristine':'',name,variety,number,set,year,language:/KOREAN|\bKOR\b|\bKR\b/.test(set.toUpperCase())?'korean':/JAPANESE|\bJPN?\b/.test(set.toUpperCase())?'japanese':'english'}};
-window.readLabel.ready=ready})();
+window.readLabel.ready=ready;
+/* where long numbers are printed, as shares of the picture, so that they can be covered */
+window.labelNums=async(u,small)=>{const im=new Image();im.src=u;await im.decode();const W=im.naturalWidth,H=im.naturalHeight,o=[],put=(x,y,w,h)=>{const m=.03;if(h>m){y+=h-m;h=m}o.push([x,y,w,h])};for(const [y,h,m] of [[0,.36,'11'],[0,.36,'6'],[.84,.16,'11']]){const c=even(cut(im,0,H*y,W,H*h,1300)),k=1300/W;for(const n of await run(c,{tessedit_pageseg_mode:m}))for(const q of n.ws)if((q.t.match(/\d/g)||[]).length>=5)put((q.x0-8)/k/W,y+(q.y0-6)/k/H,(q.x1-q.x0+16)/k/W,(q.y1-q.y0+12)/k/H)}
+ /* small numbers on the lower edge of the label, as BRG prints them */
+ if(small&&!o.length)for(const [y,h,z,m] of [[.12,.055,560,'7'],[.105,.075,500,'6'],[.13,.055,560,'7'],[.105,.075,900,'6'],[.095,.06,560,'7']]){const x=.68,c=cut(im,W*x,H*y,W*(1-x),H*h,z),k=z/(1-x);for(const n of await run(c,{tessedit_pageseg_mode:m,tessedit_char_whitelist:'0123456789'}))for(const q of n.ws)if(/^\d{6,10}$/.test(q.t))put(x+(q.x0-8)/k,y+(q.y0-6)/(z/(W*(1-x)))/H,(q.x1-q.x0+16)/k,(q.y1-q.y0+12)/(z/(W*(1-x)))/H);if(o.length)break}
+ return o}})();
