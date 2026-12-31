@@ -226,6 +226,8 @@ body{overflow-wrap:break-word}button,.btn,nav.foot,.bdg,.rr5{overflow-wrap:norma
 .ct13{position:fixed;right:12px;top:var(--t13,14px);z-index:35;pointer-events:none;display:flex;align-items:center;gap:6px;background:var(--ink);color:#fff;border:2px solid var(--gold);border-radius:99px;padding:4px 14px;font-weight:700;font-size:14px;white-space:nowrap;box-shadow:0 6px 18px rgba(10,2,40,.5)}
 .ct13 b{position:relative;display:inline-grid;overflow:hidden;color:#ffd66b;font-size:21px;line-height:1.25;min-width:1ch;text-align:center;font-variant-numeric:tabular-nums}.ct13 b i{grid-area:1/1;font-style:normal;display:block}
 @media(max-width:350px){.ct13{padding:4px 10px;font-size:12px;gap:4px}.ct13 b{font-size:17px}.alb5 .ce5>b{font-size:9.4px;letter-spacing:-.02em}}
+
+@media(max-height:480px){#rv .up13{padding:8px 18px;min-width:0;gap:0}#rv .cv13{display:none}#rv.ld13 .inf{gap:4px}#rv.ld13 .inf h2{font-size:18px}#rv.ld13 .stz{display:none}}
 </style>
 </head>
 <body>
@@ -1636,7 +1638,7 @@ at(bs*.7,()=>{st=1.5;w.classList.add('spin');[330,392,494,587,740,880].forEach((
 const showCard=(c,fresh,btn,after,land)=>{reveal({card:c,ty:c.img,photo:c.photo,slab:true,name:c.name,sub:c.set,grade:c.grade,rar:rrOf(c),cert:c.cert,gen:c.owners.length,fresh,btn,after,land});if(land)setTimeout(()=>{if(document.getElementById('rv'))prep13(land)},950)};
 /* the album side: an empty pocket waits for the card, the card flies in from below, the pocket lights up and the count goes up by one */
 const cell13=i=>document.querySelector(`.di5 a.ce5[href="#stage-${CSS.escape(i)}"]`);
-const aim13=(a,sm)=>{if(!a)return;const bh=sm?'smooth':'instant',p=$('pgs'),bx=a.closest('.di5');if(p?.contains(a)){const g=a.closest('.pg5'),w=p.clientWidth||1,x=Math.round((g.offsetLeft-p.firstElementChild.offsetLeft)/w)*w;if(Math.abs(p.scrollLeft-x)>2)p.scrollTo({left:x,behavior:bh});ui.pg=Math.round(x/w)}
+const aim13=(a,sm)=>{if(!a)return;const bh=sm?'smooth':'instant',p=$('pgs'),bx=a.closest('.di5');if(p?.contains(a)){const g=a.closest('.pg5'),w=p.clientWidth||1,x=Math.floor((g.offsetLeft-p.firstElementChild.offsetLeft)/w+.05)*w;if(Math.abs(p.scrollLeft-x)>2)p.scrollTo({left:x,behavior:bh});ui.pg=Math.round(x/w)}
  const r=a.getBoundingClientRect(),T=(document.querySelector('body>header')?.offsetHeight||60)+14,f=$('foot')?.getBoundingClientRect(),B=f&&f.top>innerHeight*.6&&f.height?f.top:innerHeight,y0=bx.getBoundingClientRect().top-T,y=r.bottom-y0<=B-12?y0:r.bottom-(B-16);if(Math.abs(y)>2)scrollTo({top:Math.max(0,scrollY+y),behavior:bh})};
 const prep13=l=>{if(location.hash!=='#my')return;ui.ld=new Set(l);ui.rf=null;ui.acc=false;draw();aim13(cell13(l[0]),false)};
 const land13=async l=>{const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,all=()=>S.cards.filter(mine).length;let off=location.hash!=='#my',n=all()-l.length;
