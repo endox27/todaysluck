@@ -39,9 +39,11 @@ window.readLabel=async u=>{const im=new Image();im.src=u;await im.decode();const
  /* the lines of the label, without bar code noise */
  const ok=t=>{const s=t.replace(/[^A-Za-z]/g,'');return s.length>1&&(s.match(/[AEIOUYaeiouy]/)||/^(V|VMAX|EX|GX|MT|LV)/i.test(s))},body=rows.map(q=>({t:clean(q.l),h:q.t,c:q.l.length?q.l.reduce((s,k)=>s+k.c*k.t.length,0)/q.l.reduce((s,k)=>s+k.t.length,0):0,y:q.y})).filter((q,i)=>!i||q.c>58&&ok(q.t)&&!/^(PSA|BRG|BA)$/i.test(q.t)&&q.y<rows[0].y+hz*5.2);
  const year=y0.t.match(YR)[1],head=body[0].t.slice(Math.max(0,body[0].t.indexOf(year)));let set=head,name='',variety='',number=n1?n1[1]:'';const rest=body.slice(1);
- if(company==='PSA'||!company){let i=rest.findIndex(q=>known(fix(q.t)));if(i<0||i>1)i=0;if(i===1)set=(set+' '+rest[0].t).trim();name=rest[i]?.t||'';variety=word(rest[i+1]?.t||'')}
- else{const k=rest.findIndex(q=>known(fix(q.t))),i=k<0?rest.length-1:k;name=rest[i]?.t||'';set=[head,...rest.filter((_,j)=>j<i).map(q=>q.t)].join(' ');const m=set.match(/\s*#\s*([A-Z]{0,4}\d+[A-Z]?)\b/i);if(m){number=m[1];set=set.replace(m[0],'').trim()}}
- name=name.split(' ').map(fix).join(' ');set=word(set);
+ /* BRG prints set, then "... #91", then the name on a line of its own */
+ const hr=psa?-1:rest.findIndex((q,j)=>j<2&&rest[j+1]&&/#\s*[A-Z]{0,4}\d+[A-Z]?$/i.test(q.t));
+ if((company==='PSA'||!company)&&hr<0){let i=rest.findIndex(q=>known(fix(q.t)));if(i<0||i>1)i=0;if(i===1)set=(set+' '+rest[0].t).trim();name=rest[i]?.t||'';variety=word(rest[i+1]?.t||'')}
+ else{const k=rest.findIndex(q=>known(fix(q.t))),i=hr>=0?hr+1:k<0?rest.length-1:k;name=rest[i]?.t||'';set=[head,...rest.filter((_,j)=>j<i).map(q=>q.t)].join(' ');const m=set.match(/\s*#\s*([A-Z]{0,4}\d+[A-Z]?)\b/i);if(m){number=m[1];set=set.replace(m[0],'').trim()}}
+ name=name.split(' ').map(fix).join(' ');set=word(set).replace(/\b8V(?=\d)/g,'SV');
  /* grade: the word and the figure must not disagree */
  const wd=WORD.find(([q])=>q.test(rt))?.[1]||(company!=='PSA'&&WORD.find(([q])=>q.test(U.replace(name.toUpperCase(),'')))?.[1])||'',fg=rows.slice(1).flatMap(q=>q.r).map(q=>q.t.replace(/[Oo]/g,'0').replace(/[Il|]/g,'1')).filter(t=>/^(10|[1-9](\.5)?)$/.test(t)),tn=!psa&&rows.some(q=>/^1 ?0$/.test(clean(q.r))||/#\w+ 1 0$/.test(clean([...q.l,...q.r]))),grade=['PSA','BRG',''].includes(company)?wd||(tn?'10':fg[0]||''):fg[0]||wd;
  /* certification number: read twice, kept only when both readings agree */
