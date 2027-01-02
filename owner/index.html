@@ -1037,7 +1037,8 @@ if(!LIVE&&!S.v14){S.v14=1;const w=S.show;if(w&&w.bg==='moon')w.bg='';if(w&&w.fx=
 if(!LIVE)document.documentElement.classList.add('web11');
 const BG6={},AV6={};
 let fs13=0,tp13=-1e4;for(const k of['click','submit','change'])addEventListener(k,()=>{tp13=performance.now()},true);
-const KP13=['paid','show','decks','follow','likes','plikes','clikes','hid','me','user','face','posts'],js13=v=>JSON.stringify(v,(k,x)=>typeof x==='string'&&x.startsWith('blob:')?LT14.get(x)||'':x),pack13=()=>({...S,cards:S.cards.filter(c=>!c.z),posts:(S.posts||[]).filter(p=>!p.z)});
+const day43=()=>{let n=0;for(const[a,b]of[['likes','lat'],['plikes','pat']])for(const k in S[a]||{})if(S[a][k]&&!S[b]?.[k]){(S[b]=S[b]||{})[k]=HDAY();n++}return n};
+const KP13=['paid','show','decks','follow','likes','plikes','clikes','lat','pat','hid','me','user','face','posts'],js13=v=>JSON.stringify(v,(k,x)=>typeof x==='string'&&x.startsWith('blob:')?LT14.get(x)||'':x),pack13=()=>({...S,cards:S.cards.filter(c=>!c.z),posts:(S.posts||[]).filter(p=>!p.z)});
 const sec13=()=>Object.fromEntries(KP13.map(k=>[k,js13(k==='posts'?(S.posts||[]).filter(p=>p.nick==='@me'&&!p.z):S[k]??null)]));
 let last13=null,keep13=null,was13=null;try{last13=localStorage.getItem(KEY)}catch{}const had13=!!last13;
 const merge13=()=>{let q=null;try{q=localStorage.getItem(KEY)}catch{}if(LIVE||!q||!last13||q===last13)return false;let D,B;try{D=JSON.parse(q);B=JSON.parse(last13)}catch{return false}const M=pack13();let ch=false;
@@ -1051,7 +1052,7 @@ const cloud13=()=>{if(LIVE||!window.claude?.use)return;let ref=null,ok=false,bus
  const pull=async()=>{if(!ref){const db=await lim(window.claude.use('db'));if(!db)throw new Error('no db');ref=db.doc('keep/me')}const sn=await lim(ref.get());if(!sn.exists){if(sn.metadata?.fromCache)throw new Error('cache');return null}
   const d=sn.data(),q=JSON.parse(d.s),T=d.t?JSON.parse(d.t):{},ct=k=>T[k]??(d.at||0),n0=sec13(),sat=Object.fromEntries(KP13.map(k=>[k,age13(k)]));let ch=false;
   for(const k of KP13)if(k in q&&ct(k)>sat[k]){sat[k]=ct(k);if(js13(q[k])===n0[k])continue;ch=true;if(k==='posts')S.posts=[...(S.posts||[]).filter(p=>/^b17987(70000003|71000004)$/.test(p.id)&&!(q.posts||[]).some(x=>x.id===p.id)),...(q.posts||[]).filter(p=>card(p.card)),...(S.posts||[]).filter(p=>p.nick!=='@me')];else if(q[k]===null)delete S[k];else S[k]=q[k]}
-  S.sat=sat;S.at=Math.max(...Object.values(sat));if(ch){S.show=S.show||{};S.decks=S.decks||[];was13=sec13();save();late()}return ct};
+  S.sat=sat;S.at=Math.max(...Object.values(sat));if(ch){S.show=S.show||{};S.decks=S.decks||[];day43();was13=sec13();save();late()}return ct};
  const go=async()=>{clearTimeout(tm);if(run||!ok||!dirty)return;run=true;dirty=false;try{const ct=await pull();if(!ct||KP13.some(k=>age13(k)>ct(k))){const o=Object.fromEntries(Object.entries(sec13()).map(([k,v])=>[k,JSON.parse(v)]));let t=js13(o);if(t.length>8e4){delete o.face;t=js13(o)}if(t.length>8e4){delete o.posts;t=js13(o)}await lim(ref.set({at:S.at||Date.now(),s:t,t:js13(Object.fromEntries(Object.keys(o).map(k=>[k,age13(k)])))}))}run=false;if(dirty)keep13()}catch{run=false;dirty=true;tm=setTimeout(go,5000)}};
  const first=async()=>{clearTimeout(rt);if(ok||busy)return;busy=true;try{const ct=await pull();ok=true;busy=false;document.documentElement.classList.remove('w16');if(!ct&&had13&&!S.at){S.at=Date.now();S.sat=all13(S.at);save()}if(!ct?S.at:KP13.some(k=>age13(k)>ct(k))){dirty=true;go()}}catch{busy=false;rt=setTimeout(first,[800,1500,3000,6000,12000][n++]??30000)}};
  keep13=()=>{dirty=true;clearTimeout(tm);tm=setTimeout(go,250)};document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')go();else first()});addEventListener('online',first);first()};
@@ -2487,7 +2488,7 @@ if(LIVE){$('trl').hidden=true;$('foott').textContent='OWNER';$('app').innerHTML=
  const auto=/^b17987(70000003|71000004)$/;S.posts=(S.posts||[]).filter(p=>!p.z&&!auto.test(p.id));wipe5();for(const c of S.cards){c.likes=0;delete c.z}S.likes={};S.plikes={};S.lat={};S.pat={};S.hid={};S.decks=[];S.odecks={};S.mv={};S.adm={users:0,cards:0,wait:[]};S.sales={};S.trade=null;
  const real=['c1798700000085','c1798764000003','c1798771000004','c1798869000091'].filter(i=>card(i)),w=S.show||{};S.show={...w,likes:0,ids:[...real,...S.cards.filter(c=>mine(c)&&!real.includes(c.id)).map(c=>c.id)],top:real.slice(0,3),cover:undefined,st:3,off:[],bgs:Object.fromEntries(Object.entries(w.bgs||{}).filter(([i])=>card(i)))};for(const i in S.paid||{})if(!card(i))delete S.paid[i];
  ui.f15=null;if(had13){S.at=Date.now();S.sat=all13(S.at)}save()}
-if(SIM){SIM.cz();save()}draw();was13=sec13();cloud13();all14()}
+if(SIM){SIM.cz();if(!LIVE)day43();save()}draw();was13=sec13();cloud13();all14()}
 
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&matchMedia('(hover:hover)').matches)document.addEventListener('pointermove',ev=>{const t=ev.target.closest?.('.tilt');if(!t)return;const b=t.getBoundingClientRect(),x=(ev.clientX-b.left)/b.width,y=(ev.clientY-b.top)/b.height;t.style.transform=`perspective(1100px) rotateY(${(x-.5)*14}deg) rotateX(${(.5-y)*10}deg)`;t.style.setProperty('--x',x*100+'%')});
 const tip=(t,x,y,k=1)=>{t.style.setProperty('--ry',((x-.5)*30*k).toFixed(1)+'deg');t.style.setProperty('--rx',((.5-y)*16*k).toFixed(1)+'deg');t.style.setProperty('--mx',Math.min(1,Math.max(0,x)).toFixed(3));t.style.setProperty('--my',Math.min(1,Math.max(0,y)).toFixed(3));t.style.setProperty('--ho','.75')},rest3=t=>['--ry','--rx','--mx','--my','--ho'].forEach(k=>t.style.removeProperty(k));
